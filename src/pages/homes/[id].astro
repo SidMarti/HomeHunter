@@ -73,7 +73,7 @@ const facts: [string, string][] = l.record
             </div>
             <button class="hh-save-btn" type="button" data-save={l.id} aria-pressed="false">Save home</button>
           </div>
-          <p class="hh-stats" data-stats={l.id} hidden aria-label="Activity on House Hunt"></p>
+          <p class="hh-stats" data-stats={l.id} hidden aria-label="Activity on House Hunter"></p>
 
           <h2>{l.record ? 'About this sale' : 'About this home'}</h2>
           <p>{l.description}</p>
@@ -141,7 +141,7 @@ const facts: [string, string][] = l.record
       var el = document.querySelector('[data-stats]'); if (!el) return;
       var id = el.getAttribute('data-stats'), n = function (v) { return Number(v).toLocaleString('en-US'); };
       function render(d) {
-        el.innerHTML = '<span><b>' + (d.days === 0 ? 'Today' : n(d.days)) + '</b> ' + (d.days === 0 ? 'first seen on House Hunt' : (d.days === 1 ? 'day' : 'days') + ' on House Hunt') + '</span>' +
+        el.innerHTML = '<span><b>' + (d.days === 0 ? 'Today' : n(d.days)) + '</b> ' + (d.days === 0 ? 'first seen on House Hunter' : (d.days === 1 ? 'day' : 'days') + ' on House Hunter') + '</span>' +
           '<span><b>' + n(d.views) + '</b> ' + (d.views === 1 ? 'view' : 'views') + '</span>' +
           '<span><b>' + n(d.saves) + '</b> ' + (d.saves === 1 ? 'save' : 'saves') + '</span>';
         el.hidden = false;

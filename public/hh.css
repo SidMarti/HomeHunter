@@ -1,4 +1,4 @@
-/* House Hunt additions on top of the THC design system (styles.css). Uses its tokens. */
+/* House Hunter additions on top of the THC design system (styles.css). Uses its tokens. */
 .hh-brand{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:1.65rem;color:var(--navy);letter-spacing:.01em;line-height:1;display:inline-flex;align-items:center;gap:.4rem}
 .hh-brand span{color:var(--thc-gold)}
 .hh-crumbs{background:var(--stone-2);border-bottom:1px solid rgba(126,138,153,.18);font-size:.85rem;color:var(--muted)}

@@ -1,4 +1,4 @@
-# House Hunt: before we go live
+# House Hunter: before we go live
 
 Running list. Tick items off as they are done. Run `npm run prelaunch` for the automatic part.
 Anything marked **ASK** is something Claude should raise with Sid again before launch.
@@ -54,7 +54,7 @@ Anything marked **ASK** is something Claude should raise with Sid again before l
 - [ ] Replace sample listings with the feed. Update `worker/stats.js` to accept real listing IDs.
 - [ ] Add the MLS name and required IDX disclaimer (`mlsName`, `idxDisclaimer`).
 - [ ] Turn off `showSampleListings`.
-- [ ] Show MLS days on market separately from "days on House Hunt".
+- [ ] Show MLS days on market separately from "days on House Hunter".
 - [ ] Replace seeded neighborhood content with verified, real local content.
 - [ ] Triangle market pages with sourced data.
 - [ ] Production map tiles (set `PUBLIC_MAP_TILES`); OpenStreetMap's free tiles are not for production traffic.

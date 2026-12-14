@@ -44,7 +44,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
           <a class="hh-vlink" href={t.href} aria-current={isActive(t.href) ? 'page' : undefined} data-menu={t.menu} aria-haspopup={t.menu ? 'true' : undefined}>{t.label}</a>
         ))}
       </nav>
-      <a class="hh-brand" href="/" aria-label={`${site.brand} home`}>House<span>Hunt</span></a>
+      <a class="hh-brand" href="/" aria-label={`${site.brand} home`}>House<span>Hunter</span></a>
       <nav class="hh-vlinks hh-vlinks-right" aria-label="Account and tools">
         {tabs.filter((t) => t.label !== 'Home').slice(3).map((t) => (
           <a class="hh-vlink" href={t.href} aria-current={isActive(t.href) ? 'page' : undefined} data-menu={t.menu} aria-haspopup={t.menu ? 'true' : undefined}>{t.label}{t.saved && <span class="hh-saved-count" data-saved-count hidden></span>}</a>
@@ -56,7 +56,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   </div>
   <div class="hh-topbar">
     <div class="container hh-topbar-inner">
-      <a class="hh-brand" href="/" aria-label={`${site.brand} home`}>House<span>Hunt</span></a>
+      <a class="hh-brand" href="/" aria-label={`${site.brand} home`}>House<span>Hunter</span></a>
       <div class="hh-topbar-actions">
         <a class="hh-signin" href="/account/signin/" data-auth-link>Sign in</a>
         <a class="hh-cta" href="/find-a-realtor/">Find a Local Realtor</a>

@@ -1,5 +1,5 @@
 {
-  "brand": "House Hunt",
+  "brand": "House Hunter",
   "tagline": "Local home search for Cary, Apex and Raleigh",
   "brokerage": "Choice Residential",
   "indexable": false,
@@ -12,7 +12,7 @@
   "idxDisclaimer": "FILL IN: required IDX disclaimer text from your MLS. Listing data is not displayed until your feed is approved.",
   "showSampleListings": true,
   "emailDomain": "FILL IN: the domain you will send email from, e.g. househunt.com (not set yet)",
-  "emailFrom": "FILL IN: e.g. House Hunt <hello@yourdomain.com> (must match EMAIL_FROM in Cloudflare)",
+  "emailFrom": "FILL IN: e.g. House Hunter <hello@yourdomain.com> (must match EMAIL_FROM in Cloudflare)",
   "leadNotifyEmail": "FILL IN: where new-lead alerts go (must match LEAD_NOTIFY_EMAIL in Cloudflare)",
   "dataset": "records"
 }

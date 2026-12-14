@@ -42,11 +42,21 @@ async function createSession(env, userId) {
 export async function getUser(request, env) {
   const token = readCookie(request);
   if (!token || !env.DB) return null;
-  const row = await env.DB.prepare(
-    `SELECT u.id, u.email, u.name, u.role, u.email_verified_at FROM sessions s JOIN users u ON u.id = s.user_id
-     WHERE s.token_hash = ? AND s.expires_at > ?`
-  ).bind(await sha256(token), new Date().toISOString()).first();
-  return row || null;
+  const hash = await sha256(token);
+  const now = new Date().toISOString();
+  try {
+    return (await env.DB.prepare(
+      `SELECT u.id, u.email, u.name, u.role, u.email_verified_at FROM sessions s JOIN users u ON u.id = s.user_id
+       WHERE s.token_hash = ? AND s.expires_at > ?`
+    ).bind(hash, now).first()) || null;
+  } catch (err) {
+    // Database not migrated for email yet (no email_verified_at column): still sign people in.
+    if (!/no such column/i.test(String(err))) throw err;
+    return (await env.DB.prepare(
+      `SELECT u.id, u.email, u.name, u.role FROM sessions s JOIN users u ON u.id = s.user_id
+       WHERE s.token_hash = ? AND s.expires_at > ?`
+    ).bind(hash, now).first()) || null;
+  }
 }
 
 // Cross-site request guard for state-changing calls (on top of SameSite=Lax).

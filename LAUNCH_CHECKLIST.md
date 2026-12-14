@@ -1,0 +1,61 @@
+# House Hunt: before we go live
+
+Running list. Tick items off as they are done. Run `npm run prelaunch` for the automatic part.
+Anything marked **ASK** is something Claude should raise with Sid again before launch.
+
+## Email (don't forget this one)
+- [ ] **ASK: choose and buy the email domain.** Placeholder: `emailDomain` in `src/data/site.json` (currently unset).
+- [ ] Create the Resend account and verify the domain (add its DNS records in Cloudflare).
+- [ ] Add `RESEND_API_KEY` (Secret), `EMAIL_FROM` and `LEAD_NOTIFY_EMAIL` in Cloudflare Variables and Secrets.
+- [ ] Run `migrations/0005_email.sql` in the D1 console (done only when Sid confirms).
+- [ ] Send a real test: sign up, confirm the email arrives, use "Forgot password", submit a lead and get the alert.
+- [ ] Check emails do not land in spam (SPF, DKIM and DMARC records set up with the domain).
+
+## Database (D1 console, run once each)
+- [x] `schema.sql` base tables
+- [x] `migrations/0002_add_lead_details.sql`
+- [x] `migrations/0003_accounts.sql`
+- [ ] `migrations/0004_listing_stats.sql` (listing views and saves)
+- [ ] `migrations/0005_email.sql`
+
+## Legal and compliance (needs broker and an NC real estate attorney)
+- [ ] **ASK:** Broker-in-charge approval for the site and for taking leads.
+- [ ] Attorney review of the "Find a Local Realtor" consent (shares info with independent agents).
+- [ ] Attorney review of the Financing form consent ("mortgage lenders it works with").
+- [ ] Decide the lead-sale structure (flat fee vs referral fee) before any agent is charged. NC and RESPA rules apply.
+- [ ] No money or anything of value for lender referrals until the structure is approved (RESPA).
+- [ ] Review and finalize Privacy, Terms and Fair Housing pages. Add account data (email, saved homes, sessions) to Privacy.
+- [ ] Review `/how-we-work/` so it matches the real compensation arrangements.
+- [ ] Review the Learn guides (esp. agent compensation and NC earnest money wording).
+- [ ] Add the required brokerage name, license numbers and disclosures to the footer.
+
+## Listings and content
+- [ ] **ASK:** Start the MLS / IDX feed approval with Choice Residential (can take weeks).
+- [ ] Replace sample listings with the feed. Update `worker/stats.js` to accept real listing IDs.
+- [ ] Add the MLS name and required IDX disclaimer (`mlsName`, `idxDisclaimer`).
+- [ ] Turn off `showSampleListings`.
+- [ ] Show MLS days on market separately from "days on House Hunt".
+- [ ] Replace seeded neighborhood content with verified, real local content.
+- [ ] Triangle market pages with sourced data.
+- [ ] Production map tiles (set `PUBLIC_MAP_TILES`); OpenStreetMap's free tiles are not for production traffic.
+- [ ] Real school-zone data for the school lookup.
+
+## Site settings
+- [ ] Fill in every `FILL IN` in `src/data/site.json` (agent name, license numbers, email, etc.).
+- [ ] Confirm the phone number (currently THC's number).
+- [ ] Buy and connect the production domain; set `SITE_URL` to it.
+- [ ] Confirm the Worker name in `wrangler.toml` matches the Cloudflare project.
+- [ ] Set up Turnstile (bot protection): `PUBLIC_TURNSTILE_SITEKEY` build variable and `TURNSTILE_SECRET` secret.
+- [ ] Add rate limiting on sign-in (Cloudflare rate limiting rule or Turnstile).
+- [ ] Optional: `CRM_WEBHOOK_URL` if leads should also go to a CRM.
+
+## Launch day
+- [ ] Set `indexable: true` in `src/data/site.json` and replace `public/robots.txt` with an allow rule plus the sitemap line.
+- [ ] Re-run `npm run prelaunch` and make sure nothing is open.
+- [ ] Test on a phone: search, save, sign up, find-a-realtor, financing, for-agents.
+- [ ] Submit the sitemap in Google Search Console.
+
+## Later (not blockers)
+- [ ] Agent accounts and a lead dashboard.
+- [ ] Agent-facing lead marketplace (only after legal sign-off).
+- [ ] Bank/lender partnership (the bank owner): needs attorney review first.

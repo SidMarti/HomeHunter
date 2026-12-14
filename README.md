@@ -100,3 +100,7 @@ Used for password reset, email confirmation and new-lead alerts.
 4. Run `migrations/0005_email.sql` once in the D1 console (adds email confirmation and reset tokens).
 
 Until these are set, "Forgot password" says email is not set up, and nothing is sent. Everything else keeps working.
+
+## Before launch
+
+Keep `LAUNCH_CHECKLIST.md` up to date and run `npm run prelaunch` to list what is still open.

@@ -120,3 +120,10 @@ Keep `LAUNCH_CHECKLIST.md` up to date and run `npm run prelaunch` to list what i
 - Refresh: download `Qualified_Sales_Past_24Months.xlsx` from https://services.wake.gov/realdata_extracts/ then run `python3 scripts/import_wake_sales.py path/to/file.xlsx 60` (needs `pip install openpyxl`). It writes `src/data/listings.records.json` (60 most recent sales each for Cary, Apex and Raleigh, one per parcel). No owner names are in the file or the output.
 - To go back to the demo homes, set `"dataset": "sample"`. When the MLS feed is ready, add an `mls` dataset in `src/data/listings.js` and set `"dataset": "mls"`.
 - Map pins need coordinates. Geocode the addresses (for example with the US Census geocoder) and fill `lat`/`lng`; the map turns on by itself once any home has coordinates.
+
+## UI refresh notes
+
+- Home hero, desktop dropdown menus (Search Homes, Financing, Home Value) and a mobile bottom bar (Search, Saved, Learn, Agent, Account). Menus are defined in `src/components/Header.astro`.
+- Search shows 24 homes at a time with a "Show more" button.
+- The hero uses a built-in skyline graphic. To use a real Triangle photo later, add it as `public/hero.jpg` and tell Claude to switch the hero to it (use a photo you own or have a license for).
+- Footer shows the Equal Housing notice and the agent/brokerage license line once the `FILL IN` values in `site.json` are filled.

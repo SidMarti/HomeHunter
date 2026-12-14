@@ -70,7 +70,9 @@ const tools = [
     </details>
   </div>
   <div class="container">
-    <p class="footer-text" style="margin-top:1.5rem">Equal Housing Opportunity. {site.idxDisclaimer}</p>
+    <p class="footer-text" style="margin-top:1.5rem"><strong>Equal Housing Opportunity.</strong> We follow federal, state and local fair housing laws and do not discriminate based on race, color, religion, sex, disability, familial status, national origin or any other protected status. <a href="/fair-housing/">Fair housing information</a>.</p>
+    <p class="footer-text">{[site.agentName, site.agentLicense, site.brokerage, site.brokerageLicense].filter((v) => v && !String(v).startsWith('FILL IN')).length > 1 ? [site.agentName && !String(site.agentName).startsWith('FILL IN') ? site.agentName : '', site.agentLicense && !String(site.agentLicense).startsWith('FILL IN') ? `NC license ${site.agentLicense}` : '', site.brokerage, site.brokerageLicense && !String(site.brokerageLicense).startsWith('FILL IN') ? `Brokerage license ${site.brokerageLicense}` : ''].filter(Boolean).join(' · ') : ''}</p>
+    {site.idxDisclaimer && !String(site.idxDisclaimer).startsWith('FILL IN') && <p class="footer-text">{site.idxDisclaimer}</p>}
     <div class="footer-bottom">
       <p>&copy; {year} {site.brand}. {site.brokerage}.</p>
       <p><a href="/privacy/">Privacy</a> &nbsp;·&nbsp; <a href="/terms/">Terms</a> &nbsp;·&nbsp; <a href="/fair-housing/">Fair Housing</a> &nbsp;·&nbsp; <a href="/about/">About</a></p>

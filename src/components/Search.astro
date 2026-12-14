@@ -43,6 +43,7 @@ const fmt = (n: number) => '$' + n.toLocaleString('en-US');
         {notice && <p class="hh-pending">{notice}</p>}
       </div>
       <div id="results" class="hh-results"></div>
+      <p class="hh-more" id="more-wrap" hidden><button type="button" class="btn btn-secondary" id="more"></button></p>
       <div id="empty" class="hh-empty" hidden>
         <h2>No homes match those filters</h2>
         <p>Try widening the price range or clearing a filter.</p>
@@ -68,6 +69,9 @@ const fmt = (n: number) => '$' + n.toLocaleString('en-US');
   const results = document.getElementById('results');
   const empty = document.getElementById('empty');
   const count = document.getElementById('count');
+  const PAGE = 24;
+  let shown = PAGE;
+  let lastList = [];
   const FIELDS = ['q', 'town', 'minPrice', 'maxPrice', 'beds', 'baths', 'type', 'sort'].filter((f) => form.elements[f]);
 
   // ---- map ----
@@ -109,7 +113,12 @@ const fmt = (n: number) => '$' + n.toLocaleString('en-US');
     const s = state();
     const list = listings.filter((l) => matches(l, s)).sort(sorters[s.sort] || sorters.new);
 
-    results.innerHTML = list.map(cardHTML).join('');
+    if (fit) shown = PAGE;
+    results.innerHTML = list.slice(0, shown).map(cardHTML).join('');
+    lastList = list;
+    const left = list.length - shown;
+    document.getElementById('more-wrap').hidden = left <= 0;
+    document.getElementById('more').textContent = `Show ${Math.min(PAGE, left)} more homes (${left} left)`;
     empty.hidden = list.length > 0;
     count.textContent = `${list.length} ${list.length === 1 ? 'home' : 'homes'}`;
 
@@ -147,6 +156,7 @@ const fmt = (n: number) => '$' + n.toLocaleString('en-US');
     if (c) highlight(c.dataset.id, false);
   });
 
+  document.getElementById('more').addEventListener('click', () => { shown += PAGE; render(false); });
   form.addEventListener('input', () => render(true));
   form.addEventListener('submit', (e) => e.preventDefault());
   document.getElementById('reset').addEventListener('click', () => {

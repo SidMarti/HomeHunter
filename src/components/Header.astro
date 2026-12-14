@@ -5,13 +5,35 @@ const path = Astro.url.pathname;
 
 const tabs = [
   { label: 'Home', href: '/' },
-  { label: 'Search Homes', href: '/homes/' },
+  { label: 'Search Homes', href: '/homes/', menu: 'search' },
   { label: 'New Construction', href: '/new-construction/' },
-  { label: 'Financing', href: '/financing/' },
-  { label: 'Home Value', href: '/tools/home-value/' },
+  { label: 'Financing', href: '/financing/', menu: 'financing' },
+  { label: 'Home Value', href: '/tools/home-value/', menu: 'sell' },
   { label: 'Calculator', href: '/tools/mortgage-calculator/' },
   { label: 'Saved', href: '/saved/', saved: true },
 ];
+// Dropdowns (desktop only). Every page in them is also in the footer and reachable without a mouse.
+const menus: Record<string, { title: string; links: [string, string, string][] }> = {
+  search: { title: 'Find a home', links: [
+    ['All recent sales', '/homes/', 'Search every home in the data'],
+    ['Cary', '/cary-nc/homes-for-sale/', 'Recent sales in Cary'],
+    ['Apex', '/apex-nc/homes-for-sale/', 'Recent sales in Apex'],
+    ['Raleigh', '/raleigh-nc/homes-for-sale/', 'Recent sales in Raleigh'],
+    ['Saved homes', '/saved/', 'Homes you saved'],
+  ] },
+  financing: { title: 'Money and mortgages', links: [
+    ['Financing overview', '/financing/', 'Loan types and how to compare lenders'],
+    ['Payment calculator', '/tools/mortgage-calculator/', 'Monthly payment with taxes and PMI'],
+    ['Cash to close', '/tools/cash-to-close/', 'What you need on closing day'],
+    ['Honest guides', '/learn/', 'Costs, contracts and how agents get paid'],
+  ] },
+  sell: { title: 'Selling', links: [
+    ['Home value request', '/tools/home-value/', 'A local agent\'s opinion of value'],
+    ['Seller net estimator', '/tools/seller-net/', 'What you keep after costs'],
+    ['What it costs to sell in NC', '/learn/selling-costs-nc/', 'The full cost list'],
+    ['Find a local realtor', '/find-a-realtor/', 'Talk to a person'],
+  ] },
+};
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 <header class="hh-header">
@@ -27,14 +49,28 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   <nav class="hh-tabs" aria-label="Main">
     <div class="container hh-tabs-inner" data-tabs>
       {tabs.map((t) => (
-        <a class="hh-tab" href={t.href} aria-current={isActive(t.href) ? 'page' : undefined}>
+        <a class="hh-tab" href={t.href} aria-current={isActive(t.href) ? 'page' : undefined} data-menu={t.menu} aria-haspopup={t.menu ? 'true' : undefined}>
           {t.label}
+          {t.menu && <svg class="hh-caret" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>}
           {t.saved && <span class="hh-saved-count" data-saved-count hidden></span>}
         </a>
       ))}
     </div>
   </nav>
+  {Object.entries(menus).map(([key, m]) => (
+    <div class="hh-menu" data-menu-for={key} hidden>
+      <p class="hh-menu-title">{m.title}</p>
+      {m.links.map(([label, href, hint]) => <a href={href}><b>{label}</b><span>{hint}</span></a>)}
+    </div>
+  ))}
 </header>
+<nav class="hh-bottombar" aria-label="Quick links">
+  <a href="/homes/" data-bb="/homes/"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4-4"/></svg><span>Search</span></a>
+  <a href="/saved/" data-bb="/saved/"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg><span>Saved</span></a>
+  <a href="/learn/" data-bb="/learn/"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zm16 0h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg><span>Learn</span></a>
+  <a href="/find-a-realtor/" data-bb="/find-a-realtor/"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 8a8 8 0 0 1 16 0"/></svg><span>Agent</span></a>
+  <a href="/account/signin/" data-bb="/account/" data-auth-link><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 12h14M5 6h14M5 18h14"/></svg><span>Account</span></a>
+</nav>
 <script is:inline>
   // Keep the active tab in view when the tab bar scrolls sideways on small screens.
   (function () {
@@ -47,8 +83,47 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 <script is:inline>
   fetch('/api/auth/me').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
     if (d && d.user) {
-      var a = document.querySelector('[data-auth-link]');
-      if (a) { a.textContent = 'Account'; a.setAttribute('href', '/account/'); }
+      document.querySelectorAll('[data-auth-link]').forEach(function (a) {
+        a.setAttribute('href', '/account/');
+        if (a.classList.contains('hh-signin')) a.textContent = 'Account';
+      });
     }
   }).catch(function () {});
+</script>
+<script is:inline>
+  // Desktop dropdowns: open on hover or keyboard focus, close on Escape or when the pointer leaves.
+  (function () {
+    if (!window.matchMedia('(min-width: 901px) and (hover: hover)').matches) return;
+    var header = document.querySelector('.hh-header'), timer;
+    var menus = {}; document.querySelectorAll('[data-menu-for]').forEach(function (m) { menus[m.getAttribute('data-menu-for')] = m; });
+    function closeAll() { Object.keys(menus).forEach(function (k) { menus[k].hidden = true; }); document.querySelectorAll('[data-menu]').forEach(function (t) { t.removeAttribute('aria-expanded'); }); }
+    function open(tab) {
+      var m = menus[tab.getAttribute('data-menu')]; if (!m) return;
+      closeAll(); clearTimeout(timer);
+      var r = tab.getBoundingClientRect(), h = header.getBoundingClientRect();
+      m.style.top = (h.bottom - 4) + 'px';
+      m.style.left = Math.max(8, Math.min(r.left, window.innerWidth - 328)) + 'px';
+      m.hidden = false; tab.setAttribute('aria-expanded', 'true');
+    }
+    function later() { clearTimeout(timer); timer = setTimeout(closeAll, 180); }
+    document.querySelectorAll('[data-menu]').forEach(function (tab) {
+      tab.addEventListener('mouseenter', function () { open(tab); });
+      tab.addEventListener('focus', function () { open(tab); });
+      tab.addEventListener('mouseleave', later);
+    });
+    document.querySelectorAll('[data-menu], .hh-tab:not([data-menu])').forEach(function (t) { if (!t.hasAttribute('data-menu')) t.addEventListener('mouseenter', closeAll); });
+    Object.keys(menus).forEach(function (k) {
+      menus[k].addEventListener('mouseenter', function () { clearTimeout(timer); });
+      menus[k].addEventListener('mouseleave', later);
+      menus[k].addEventListener('focusin', function () { clearTimeout(timer); });
+      menus[k].addEventListener('focusout', later);
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+    window.addEventListener('scroll', closeAll, { passive: true });
+  })();
+  // Highlight the current page in the bottom bar.
+  (function () {
+    var p = location.pathname;
+    document.querySelectorAll('[data-bb]').forEach(function (a) { var h = a.getAttribute('data-bb'); if (p.indexOf(h) === 0 || (h === '/homes/' && p.indexOf('/homes/') === 0)) a.setAttribute('aria-current', 'page'); });
+  })();
 </script>

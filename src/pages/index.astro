@@ -26,17 +26,25 @@ const tools = [
   <section class="hh-hero">
     <div class="container">
       <p class="eyebrow">Cary · Apex · Raleigh</p>
-      <h1>Find your home in the Triangle</h1>
-      <p class="lead">Search homes, explore neighborhoods and talk to a local agent.</p>
+      <h1>Real homes. Real numbers. Straight answers.</h1>
+      <p class="lead">See what homes in the Triangle really sell for, what buying really costs, and talk to a local agent who will be honest with you.</p>
       <form class="hh-hero-search" action="/homes/" method="get" role="search">
         <label class="hh-sr" for="hero-q">Search homes</label>
-        <input id="hero-q" type="search" name="q" placeholder="City, neighborhood or address" />
+        <input id="hero-q" type="search" name="q" placeholder="Enter a town, street or address" />
         <button class="btn btn-primary" type="submit">Search</button>
       </form>
       <div class="hh-chips">
         {towns.map((t) => <a href={`/${t.slug}/homes-for-sale/`}>{t.name}</a>)}
         <a href="/new-construction/">New construction</a>
       </div>
+    </div>
+  </section>
+
+  <section class="hh-values">
+    <div class="container hh-values-grid">
+      <div><b>Honest numbers</b><span>Real sale prices from county records, with the source shown.</span></div>
+      <div><b>No pressure</b><span>Compare lenders and agents. We tell you to.</span></div>
+      <div><b>Real local agents</b><span>Talk to a licensed agent who knows Cary, Apex and Raleigh.</span></div>
     </div>
   </section>
 

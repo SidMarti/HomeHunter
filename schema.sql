@@ -32,7 +32,8 @@ CREATE TABLE IF NOT EXISTS users (
   pw_salt TEXT NOT NULL,
   role TEXT NOT NULL DEFAULT 'user',
   created_at TEXT NOT NULL,
-  terms_accepted_at TEXT NOT NULL
+  terms_accepted_at TEXT NOT NULL,
+  email_verified_at TEXT
 );
 CREATE TABLE IF NOT EXISTS sessions (
   token_hash TEXT PRIMARY KEY,
@@ -53,3 +54,13 @@ CREATE TABLE IF NOT EXISTS listing_stats (
   views INTEGER NOT NULL DEFAULT 0,
   saves INTEGER NOT NULL DEFAULT 0
 );
+-- (existing databases: run the ALTER in migrations/0005_email.sql)
+CREATE TABLE IF NOT EXISTS email_tokens (
+  token_hash TEXT PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id),
+  kind TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  expires_at TEXT NOT NULL,
+  used_at TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_email_tokens_user ON email_tokens(user_id, kind, created_at);

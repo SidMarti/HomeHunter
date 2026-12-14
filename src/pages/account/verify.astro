@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+<Base title="Confirm Email" description="Confirm your email address.">
+  <meta slot="head" name="robots" content="noindex" />
+  <meta slot="head" name="referrer" content="no-referrer" />
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Confirm email' }]} />
+  <section class="page-hero section-pad-sm"><div class="container"><p class="eyebrow">Account</p><h1>Confirming your email</h1></div></section>
+  <section class="page-section"><div class="page-container hh-auth"><p id="v-msg" role="status">Checking your link...</p></div></section>
+  <script is:inline>
+    (function () {
+      var el = document.getElementById('v-msg'), token = new URLSearchParams(location.search).get('token') || '';
+      if (!token) { el.textContent = 'This link is invalid. Please request a new confirmation email from your account page.'; return; }
+      fetch('/api/auth/verify', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: token }) })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (x) { el.innerHTML = x.ok ? 'Your email is confirmed. <a href="/account/">Go to your account</a>.' : 'This link is invalid or has expired. You can request a new one from your <a href="/account/">account page</a>.'; })
+        .catch(function () { el.textContent = 'Something went wrong. Please try again.'; });
+    })();
+  </script>
+</Base>

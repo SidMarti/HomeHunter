@@ -11,6 +11,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
       <div class="contact-form contact-form-card" id="acct" hidden>
         <div class="hh-account-row"><span>Name</span><strong id="a-name"></strong></div>
         <div class="hh-account-row"><span>Email</span><strong id="a-email"></strong></div>
+        <div class="hh-account-row"><span>Email status</span><span id="a-ver"></span></div>
         <div class="hh-account-row"><span>Saved homes</span><a href="/saved/"><strong>View your saved homes</strong></a></div>
         <p style="margin-top:1rem"><button class="btn btn-primary" id="signout" type="button">Sign out</button></p>
       </div>
@@ -23,6 +24,14 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
         if (!d.user) { document.getElementById('acct-out').hidden = false; return; }
         document.getElementById('a-name').textContent = d.user.name;
         document.getElementById('a-email').textContent = d.user.email;
+        var ver = document.getElementById('a-ver');
+        if (d.user.verified) { ver.innerHTML = '<strong>Confirmed</strong>'; }
+        else {
+          ver.innerHTML = 'Not confirmed. <button type="button" id="resend" class="link-btn" style="background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit">Send confirmation email</button>';
+          document.getElementById('resend').addEventListener('click', function () {
+            fetch('/api/auth/resend-verification', { method: 'POST' }).then(function (r) { ver.textContent = r.ok ? 'Confirmation email sent. Check your inbox.' : 'Email is not available right now. Please try again later.'; });
+          });
+        }
         document.getElementById('acct').hidden = false;
       }).catch(function () { document.getElementById('acct-out').hidden = false; });
       document.getElementById('signout').addEventListener('click', function () {

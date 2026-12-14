@@ -1,3 +1,4 @@
+import { sendEmail, leadEmail } from './email.js';
 // Lead capture handler for POST /api/lead (called from worker/index.js)
 // Bindings/vars (wrangler.toml / dashboard): DB (D1), TURNSTILE_SECRET (secret), CRM_WEBHOOK_URL (optional)
 
@@ -80,6 +81,13 @@ export async function handleLead(ctx) {
       body: JSON.stringify({ ...lead, createdAt: now, consent: true }),
     }).catch(() => {});
     if (ctx.waitUntil) ctx.waitUntil(push);
+  }
+
+  // Email a summary to you (optional): set LEAD_NOTIFY_EMAIL plus the email settings in Cloudflare.
+  if (env.LEAD_NOTIFY_EMAIL && ctx.waitUntil) {
+    let detailsObj = {};
+    try { detailsObj = lead.details ? JSON.parse(lead.details) : {}; } catch { /* ignore */ }
+    ctx.waitUntil(sendEmail(env, { to: env.LEAD_NOTIFY_EMAIL, ...leadEmail({ ...lead, detailsObj }) }));
   }
 
   return json({ ok: true });

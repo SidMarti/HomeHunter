@@ -86,3 +86,17 @@ Every form requires an unchecked-by-default consent checkbox. The exact wording 
 - A browser counts as one view per home per day; known bots are ignored. Saves count anyone who saves a home, signed in or not.
 - `worker/stats.js` only accepts IDs from the sample listings. When the MLS feed goes live, load the real listing IDs there.
 - "Days on House Hunt" is not the MLS "days on market". Keep the MLS days-on-market from the feed shown separately, and label both clearly.
+
+## Email (Resend)
+
+Used for password reset, email confirmation and new-lead alerts.
+
+1. Create a free account at resend.com and add your sending domain (add the DNS records it shows you in Cloudflare).
+2. Create an API key.
+3. In Cloudflare, Workers > homehunter > Settings > Variables and Secrets, add:
+   - `RESEND_API_KEY` (type: Secret) = your key
+   - `EMAIL_FROM` (type: Text) = `House Hunt <hello@yourdomain.com>` (must be on the verified domain)
+   - `LEAD_NOTIFY_EMAIL` (type: Text, optional) = where you want new-lead alerts
+4. Run `migrations/0005_email.sql` once in the D1 console (adds email confirmation and reset tokens).
+
+Until these are set, "Forgot password" says email is not set up, and nothing is sent. Everything else keeps working.

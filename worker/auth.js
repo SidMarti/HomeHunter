@@ -1,5 +1,6 @@
 // Accounts: email + password, server-side sessions in D1, HttpOnly cookie.
 // Passwords are hashed with PBKDF2-SHA256 (100k iterations is the Workers maximum) and a per-user salt.
+import { sendEmail, emailConfigured, resetEmail, verifyEmail } from './email.js';
 const COOKIE = 'hh_session';
 const SESSION_DAYS = 30;
 const enc = new TextEncoder();
@@ -42,7 +43,7 @@ export async function getUser(request, env) {
   const token = readCookie(request);
   if (!token || !env.DB) return null;
   const row = await env.DB.prepare(
-    `SELECT u.id, u.email, u.name, u.role FROM sessions s JOIN users u ON u.id = s.user_id
+    `SELECT u.id, u.email, u.name, u.role, u.email_verified_at FROM sessions s JOIN users u ON u.id = s.user_id
      WHERE s.token_hash = ? AND s.expires_at > ?`
   ).bind(await sha256(token), new Date().toISOString()).first();
   return row || null;
@@ -62,13 +63,33 @@ async function readJson(request) {
   try { return await request.json(); } catch { return null; }
 }
 
-export async function handleAuth({ request, env, path }) {
+async function issueToken(env, userId, kind, hours) {
+  const token = toHex(crypto.getRandomValues(new Uint8Array(32)));
+  const now = new Date();
+  await env.DB.prepare('INSERT INTO email_tokens (token_hash, user_id, kind, created_at, expires_at) VALUES (?, ?, ?, ?, ?)')
+    .bind(await sha256(token), userId, kind, now.toISOString(), new Date(now.getTime() + hours * 3600000).toISOString()).run();
+  return token;
+}
+
+// Looks up a still-valid, unused token of the given kind.
+async function findToken(env, token, kind) {
+  if (!token || typeof token !== 'string') return null;
+  return env.DB.prepare('SELECT token_hash, user_id FROM email_tokens WHERE token_hash = ? AND kind = ? AND used_at IS NULL AND expires_at > ?')
+    .bind(await sha256(token), kind, new Date().toISOString()).first();
+}
+
+async function sendVerification(env, origin, user) {
+  const token = await issueToken(env, user.id, 'verify', 72);
+  return sendEmail(env, { to: user.email, ...verifyEmail(user.name, `${origin}/account/verify/?token=${token}`) });
+}
+
+export async function handleAuth({ request, env, path, waitUntil = () => {} }) {
   if (!env.DB) return json({ error: 'not_configured' }, 503);
   const method = request.method;
 
   if (path === '/api/auth/me' && method === 'GET') {
     const u = await getUser(request, env);
-    return json({ user: u ? { name: u.name, email: u.email } : null });
+    return json({ user: u ? { name: u.name, email: u.email, verified: Boolean(u.email_verified_at) } : null });
   }
 
   if (method !== 'POST' && method !== 'PUT') return json({ error: 'method_not_allowed' }, 405);
@@ -88,7 +109,9 @@ export async function handleAuth({ request, env, path }) {
       const res = await env.DB.prepare(
         'INSERT INTO users (email, name, pw_hash, pw_salt, role, created_at, terms_accepted_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
       ).bind(email, name, await hashPassword(password, salt), toHex(salt), 'user', now, now).run();
-      const cookie = await createSession(env, res.meta.last_row_id);
+      const id = res.meta.last_row_id;
+      const cookie = await createSession(env, id);
+      if (emailConfigured(env)) waitUntil(sendVerification(env, new URL(request.url).origin, { id, email, name }).catch(() => {}));
       return json({ ok: true, user: { name, email } }, 200, { 'set-cookie': cookie });
     } catch (err) {
       if (/UNIQUE/i.test(String(err))) return json({ error: 'email_taken' }, 409);
@@ -112,6 +135,65 @@ export async function handleAuth({ request, env, path }) {
     const token = readCookie(request);
     if (token) await env.DB.prepare('DELETE FROM sessions WHERE token_hash = ?').bind(await sha256(token)).run();
     return json({ ok: true }, 200, { 'set-cookie': cookieHeader('', 0) });
+  }
+
+  if (path === '/api/auth/forgot' && method === 'POST') {
+    if (!emailConfigured(env)) return json({ error: 'email_not_configured' }, 503);
+    const d = await readJson(request);
+    const email = clean(d?.email, 200).toLowerCase();
+    if (EMAIL_RE.test(email)) {
+      const u = await env.DB.prepare('SELECT id, name, email FROM users WHERE email = ?').bind(email).first();
+      if (u) {
+        // At most 3 reset emails per hour per account.
+        const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM email_tokens WHERE user_id = ? AND kind = 'reset' AND created_at > ?")
+          .bind(u.id, new Date(Date.now() - 3600000).toISOString()).first();
+        if (recent.n < 3) {
+          const token = await issueToken(env, u.id, 'reset', 1);
+          waitUntil(sendEmail(env, { to: u.email, ...resetEmail(u.name, `${new URL(request.url).origin}/account/reset/?token=${token}`) }));
+        }
+      }
+    }
+    // Same answer whether or not the account exists.
+    return json({ ok: true });
+  }
+
+  if (path === '/api/auth/reset' && method === 'POST') {
+    const d = await readJson(request);
+    const password = String(d?.password ?? '');
+    if (password.length < 10 || password.length > 200) return json({ error: 'password_length' }, 400);
+    const t = await findToken(env, d?.token, 'reset');
+    if (!t) return json({ error: 'token_invalid' }, 400);
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    await env.DB.batch([
+      env.DB.prepare('UPDATE users SET pw_hash = ?, pw_salt = ? WHERE id = ?').bind(await hashPassword(password, salt), toHex(salt), t.user_id),
+      env.DB.prepare('UPDATE email_tokens SET used_at = ? WHERE token_hash = ?').bind(new Date().toISOString(), t.token_hash),
+      env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(t.user_id),
+    ]);
+    return json({ ok: true });
+  }
+
+  if (path === '/api/auth/verify' && method === 'POST') {
+    const d = await readJson(request);
+    const t = await findToken(env, d?.token, 'verify');
+    if (!t) return json({ error: 'token_invalid' }, 400);
+    const now = new Date().toISOString();
+    await env.DB.batch([
+      env.DB.prepare('UPDATE users SET email_verified_at = ? WHERE id = ?').bind(now, t.user_id),
+      env.DB.prepare('UPDATE email_tokens SET used_at = ? WHERE token_hash = ?').bind(now, t.token_hash),
+    ]);
+    return json({ ok: true });
+  }
+
+  if (path === '/api/auth/resend-verification' && method === 'POST') {
+    if (!emailConfigured(env)) return json({ error: 'email_not_configured' }, 503);
+    const u = await getUser(request, env);
+    if (!u) return json({ error: 'unauthorized' }, 401);
+    if (u.email_verified_at) return json({ ok: true });
+    const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM email_tokens WHERE user_id = ? AND kind = 'verify' AND created_at > ?")
+      .bind(u.id, new Date(Date.now() - 3600000).toISOString()).first();
+    if (recent.n >= 3) return json({ error: 'too_many' }, 429);
+    waitUntil(sendVerification(env, new URL(request.url).origin, u));
+    return json({ ok: true });
   }
 
   return json({ error: 'not_found' }, 404);

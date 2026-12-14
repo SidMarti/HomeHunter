@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+<Base title="Choose a New Password" description="Choose a new House Hunt password.">
+  <meta slot="head" name="robots" content="noindex" />
+  <meta slot="head" name="referrer" content="no-referrer" />
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Reset password' }]} />
+  <section class="page-hero section-pad-sm"><div class="container"><p class="eyebrow">Account</p><h1>Choose a new password</h1></div></section>
+  <section class="page-section">
+    <div class="page-container hh-auth">
+      <form class="contact-form contact-form-card" id="reset" novalidate>
+        <label for="rs-pw">New password (10+ characters)<input type="password" id="rs-pw" name="password" autocomplete="new-password" minlength="10" required /></label>
+        <button class="btn btn-primary" type="submit">Save new password</button>
+        <p class="msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+  <script is:inline>
+    (function () {
+      var MSG = { password_length: "Password must be at least 10 characters.", token_invalid: "This link is invalid or has expired. Please request a new one.", email_not_configured: "Email is not set up yet, so we cannot send a reset link. Please contact us." };
+      var f = document.getElementById('reset'), msg = f.querySelector('.msg');
+      var token = new URLSearchParams(location.search).get('token') || '';
+      if (!token) { msg.className = 'msg err'; msg.textContent = MSG.token_invalid; }
+      f.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        msg.className = 'msg'; msg.textContent = 'Saving...';
+        try {
+          var res = await fetch('/api/auth/reset', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ token: token, password: new FormData(f).get('password') }) });
+          var d = await res.json();
+          if (!res.ok) { msg.className = 'msg err'; msg.textContent = MSG[d.error] || 'Something went wrong. Please try again.'; return; }
+          msg.className = 'msg ok'; msg.innerHTML = 'Password updated. <a href="/account/signin/">Sign in</a>.';
+          f.querySelector('button').disabled = true;
+        } catch (err) { msg.className = 'msg err'; msg.textContent = 'Something went wrong. Please try again.'; }
+      });
+    })();
+  </script>
+</Base>

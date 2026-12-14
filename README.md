@@ -67,3 +67,10 @@ Every form requires an unchecked-by-default consent checkbox. The exact wording 
 
 - Guides live in `src/data/guides.json` (add an entry and it gets a page at `/learn/<slug>/`). Edit them to match what you tell clients; have your broker review the compensation and NC contract wording.
 - `/how-we-work/` states who runs the site and how it is paid. Make it match your real arrangement before launch.
+
+## Accounts
+
+- Email + password sign-up at `/account/signup/`, sign-in at `/account/signin/`, profile at `/account/`. Sessions are server-side in D1 (HttpOnly cookie, 30 days). Saved homes sync to the account when signed in.
+- Run `migrations/0003_accounts.sql` once in the D1 console (tables: users, sessions, saved_homes).
+- **Not built yet:** password reset and email verification (both need an email provider such as Resend), login rate limiting (add Cloudflare rate limiting or Turnstile on the sign-in form), and agent accounts.
+- Update `/privacy/` to cover account data before launch.

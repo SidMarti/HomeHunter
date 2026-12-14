@@ -14,7 +14,7 @@ function resolveSite() {
 export default defineConfig({
   site: resolveSite(),
   // Sample homes and per-visitor pages stay out of the sitemap. Remove this filter once real listings are connected.
-  integrations: [sitemap({ filter: (page) => !/\/(homes|saved)\//.test(page) })],
+  integrations: [sitemap({ filter: (page) => !/\/(homes|saved|account)\//.test(page) })],
   trailingSlash: 'always',
   build: { format: 'directory' },
 });

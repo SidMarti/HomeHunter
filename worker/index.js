@@ -1,5 +1,6 @@
 // Static site is served by Workers Assets. Only /api/* runs this code.
 import { handleLead } from './lead.js';
+import { handleAuth, handleSaved } from './auth.js';
 
 export default {
   async fetch(request, env, ctx) {
@@ -10,6 +11,8 @@ export default {
       }
       return handleLead({ request, env, waitUntil: (p) => ctx.waitUntil(p) });
     }
+    if (url.pathname.startsWith('/api/auth/')) return handleAuth({ request, env, path: url.pathname });
+    if (url.pathname === '/api/account/saved') return handleSaved({ request, env });
     return env.ASSETS.fetch(request);
   },
 };

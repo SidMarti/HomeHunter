@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+<Base title="Create an Account" description="Create a free House Hunt account to save homes and come back to them on any device.">
+  <meta slot="head" name="robots" content="noindex" />
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Create account' }]} />
+  <section class="page-hero section-pad-sm"><div class="container"><p class="eyebrow">Account</p><h1>Create your free account</h1><p class="lead-dark">Save homes and keep them on every device.</p></div></section>
+  <section class="page-section">
+    <div class="page-container hh-auth">
+      <form class="contact-form contact-form-card" id="signup" novalidate>
+        <label for="su-name">Name<input type="text" id="su-name" name="name" autocomplete="name" required /></label>
+        <label for="su-email">Email<input type="email" id="su-email" name="email" autocomplete="email" required /></label>
+        <label for="su-pw">Password (10+ characters)<input type="password" id="su-pw" name="password" autocomplete="new-password" minlength="10" required /></label>
+        <label class="consent-row" style="display:flex;gap:10px;align-items:flex-start;font-weight:400">
+          <input type="checkbox" name="terms" required style="margin-top:4px" />
+          <span>I agree to the <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</span>
+        </label>
+        <button class="btn btn-primary" type="submit">Create account</button>
+        <p class="msg" role="status" aria-live="polite"></p>
+        <p class="form-note">Already have an account? <a href="/account/signin/">Sign in</a>. Creating an account does not sign you up to be contacted by agents.</p>
+      </form>
+    </div>
+  </section>
+  <script is:inline>
+    (function () {
+      var MSG = { name_required: "Please enter your name.", email_invalid: "Please enter a valid email.", password_length: "Password must be at least 10 characters.", terms_required: "Please accept the terms to create an account.", email_taken: "An account with that email already exists. Try signing in.", invalid_credentials: "Email or password is incorrect.", not_configured: "Accounts are not available yet.", bad_request: "Something was wrong with that request." };
+      var f = document.getElementById('signup'), msg = f.querySelector('.msg');
+      f.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var fd = new FormData(f);
+        msg.className = 'msg'; msg.textContent = 'Creating account...';
+        try {
+          var res = await fetch('/api/auth/signup', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: fd.get('name'), email: fd.get('email'), password: fd.get('password'), terms: !!fd.get('terms') }) });
+          var d = await res.json();
+          if (!res.ok) { msg.className = 'msg err'; msg.textContent = MSG[d.error] || 'Something went wrong. Please try again.'; return; }
+          location.href = '/account/';
+        } catch (err) { msg.className = 'msg err'; msg.textContent = 'Something went wrong. Please try again.'; }
+      });
+    })();
+  </script>
+</Base>

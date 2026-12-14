@@ -1,4 +1,28 @@
-// Saved homes live in the visitor's own browser (localStorage). Nothing is sent anywhere.
+// Saved homes live in the visitor's browser (localStorage). If the visitor is signed in, they also sync to their account.
+let signedIn = false;
+async function pushSaved(list) {
+  if (!signedIn) return;
+  try { await fetch('/api/account/saved', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ids: list }) }); } catch { /* offline */ }
+}
+async function syncWithAccount() {
+  try {
+    const me = await (await fetch('/api/auth/me')).json();
+    if (!me.user) return;
+    signedIn = true;
+    const res = await fetch('/api/account/saved');
+    if (!res.ok) return;
+    const server = (await res.json()).ids || [];
+    // First sync on this browser: combine local and account lists. After that the account is the source of truth.
+    let first = true;
+    try { first = localStorage.getItem('hh.synced') !== me.user.email; } catch { /* ignore */ }
+    const merged = first ? [...new Set([...getSaved(), ...server])] : server;
+    setSaved(merged);
+    try { localStorage.setItem('hh.synced', me.user.email); } catch { /* ignore */ }
+    if (merged.length !== server.length) await pushSaved(merged);
+    refreshSaved();
+    window.dispatchEvent(new CustomEvent('hh:saved-changed', { detail: {} }));
+  } catch { /* offline or not configured */ }
+}
 const KEY = 'hh.saved';
 
 export function getSaved() {
@@ -30,9 +54,11 @@ export function initSaved() {
     const saved = getSaved();
     const next = saved.includes(id) ? saved.filter((x) => x !== id) : [...saved, id];
     setSaved(next);
+    pushSaved(next);
     refreshSaved();
     window.dispatchEvent(new CustomEvent('hh:saved-changed', { detail: { id } }));
   });
   window.addEventListener('hh:refresh-saved', refreshSaved);
   refreshSaved();
+  syncWithAccount();
 }

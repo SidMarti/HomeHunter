@@ -26,6 +26,15 @@ Anything marked **ASK** is something Claude should raise with Sid again before l
 - [ ] Test it with real questions on a phone; confirm it never invents homes or quotes rates.
 - [ ] Switch it to real listings when the MLS feed replaces the sample homes (`search_homes` in `worker/chat.js`).
 
+## Findable by AI assistants (so ChatGPT, Claude, Perplexity and Google AI can read and cite the site)
+- [ ] **ASK:** Build this before launch (suggested as the next step after the AI helper).
+- [ ] Structured data (schema.org) on pages: organization and agent, real estate listings, FAQ and guide articles.
+- [ ] `llms.txt` file that tells AI assistants what the site is and where the best pages are.
+- [ ] `robots.txt` rules that allow the AI search crawlers you want (and block any you do not), switched on at launch with the rest of the indexing changes.
+- [ ] Clean sitemap and page descriptions, with canonical URLs on the final domain.
+- [ ] Guides and market pages written as clear, citable answers, with sources and update dates.
+- [ ] Later: a public AI-readable data feed or MCP endpoint (listings, market stats, cost estimates).
+
 ## Legal and compliance (needs broker and an NC real estate attorney)
 - [ ] **ASK:** Broker-in-charge approval for the site and for taking leads.
 - [ ] Attorney review of the "Find a Local Realtor" consent (shares info with independent agents).
@@ -64,7 +73,7 @@ Anything marked **ASK** is something Claude should raise with Sid again before l
 - [ ] Submit the sitemap in Google Search Console.
 
 ## Later (not blockers)
-- [ ] More AI: make the site findable by AI assistants (structured data, llms.txt), an AI-readable data feed / MCP endpoint, AI tools for realtors.
+- [ ] More AI: AI-readable data feed / MCP endpoint, AI tools for realtors (AI findability is in the pre-launch list above).
 - [ ] Agent accounts and a lead dashboard.
 - [ ] Agent-facing lead marketplace (only after legal sign-off).
 - [ ] Bank/lender partnership (the bank owner): needs attorney review first.

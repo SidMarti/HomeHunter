@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
+<Base title="About" description={`About ${site.brand} and ${site.brokerage}.`}>
+  <section class="page-hero section-pad-sm">
+    <div class="container"><p class="eyebrow">About</p><h1>About {site.brand}</h1></div>
+  </section>
+  <section class="page-section">
+    <div class="page-container hh-prose">
+      <p>{site.brand} is a local home-search resource operated by {site.agentName}, a licensed real estate broker with {site.brokerage}.</p>
+      <p class="hh-pending">Add your bio, photo and service areas here.</p>
+    </div>
+  </section>
+</Base>

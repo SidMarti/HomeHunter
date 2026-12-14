@@ -1,0 +1,51 @@
+/* House Hunt additions on top of the THC design system (styles.css). Uses its tokens. */
+.hh-brand{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:1.65rem;color:var(--navy);letter-spacing:.01em;line-height:1;display:inline-flex;align-items:center;gap:.4rem}
+.hh-brand span{color:var(--thc-gold)}
+.hh-crumbs{background:var(--stone-2);border-bottom:1px solid rgba(126,138,153,.18);font-size:.85rem;color:var(--muted)}
+.hh-crumbs .container{padding:10px 0}
+.hh-crumbs a{color:var(--navy);font-weight:600}
+.page-hero.section-pad-sm{min-height:0;padding:clamp(2.5rem,5vw,4rem) 0}
+.page-hero.section-pad-sm h1{font-size:clamp(2rem,4vw,3rem);letter-spacing:.02em;margin-bottom:14px}
+
+.hh-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin:0 0 1.25rem}
+.hh-pending{background:rgba(var(--thc-gold-rgb),.1);border:1px solid rgba(var(--thc-gold-rgb),.35);border-left:4px solid var(--thc-gold);border-radius:12px;padding:12px 16px;color:var(--navy);font-size:.92rem;margin:0 0 1.5rem}
+.hh-facts{width:100%;border-collapse:collapse;background:var(--white);border:1px solid rgba(126,138,153,.18);border-radius:14px;overflow:hidden}
+.hh-facts th,.hh-facts td{text-align:left;padding:13px 16px;border-bottom:1px solid rgba(126,138,153,.16)}
+.hh-facts th{width:42%;color:var(--muted);font-weight:700}
+.hh-facts tr:last-child th,.hh-facts tr:last-child td{border-bottom:0}
+.hh-prose{max-width:760px;margin:0 auto}
+.hh-prose h2{text-align:left;margin:2rem 0 .75rem}
+.hh-prose p,.hh-prose li{color:var(--muted)}
+.hh-narrow{max-width:620px;margin:0 auto}
+
+/* Lead form */
+.lead-form{max-width:620px;margin:0 auto}
+.lead-form h3{font-family:Georgia,serif;font-size:1.4rem;margin-bottom:1rem}
+.lead-form .consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--muted);font-size:.82rem;line-height:1.5;margin:6px 0 16px}
+.lead-form .consent input{width:auto;margin-top:3px;flex:0 0 auto}
+.lead-form .consent span{font-weight:400}
+.lead-form .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.lead-form .msg{margin:12px 0 0;font-weight:700}
+.lead-form .msg.ok{color:#1f7a4d}
+.lead-form .msg.err{color:#a32020}
+.lead-form .form-note a{text-decoration:underline}
+
+/* Calculator */
+.hh-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.5rem,3vw,3rem);align-items:start}
+@media(max-width:900px){.hh-calc{grid-template-columns:1fr}}
+.hh-calc-results{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hh-calc-results .stat-card:first-child{grid-column:1/-1;background:var(--navy);border-color:var(--navy)}
+.hh-calc-results .stat-card:first-child .stat-value{color:var(--thc-gold);font-size:2.8rem}
+.hh-calc-results .stat-card:first-child .stat-label{color:rgba(255,255,255,.75)}
+
+/* Location cards are dark in the THC design system; keep their titles readable */
+.location-card strong{color:#fff!important}
+.location-card a.text-link{color:var(--thc-gold)}
+
+/* Footer bottom row: let the legal links wrap on small screens */
+@media(max-width:768px){
+  .footer-bottom{flex-direction:column;align-items:flex-start;gap:.6rem}
+  .footer-bottom p{line-height:1.5}
+  .footer-bottom a{white-space:normal}
+  .hh-brand{padding-left:1rem}
+}

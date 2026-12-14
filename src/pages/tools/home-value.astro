@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import LeadForm from '../../components/LeadForm.astro';
+---
+<Base title="What Is My Home Worth?" description="Request a local agent's opinion of value for your Cary, Apex or Raleigh home.">
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Home value' }]} />
+  <section class="page-hero section-pad-sm">
+    <div class="container"><p class="eyebrow">Sellers</p><h1>What is my home worth?</h1><p class="lead-dark">Automated estimates miss a lot. Tell us the address and a local agent will send you an opinion of value based on recent nearby sales.</p></div>
+  </section>
+  <section class="page-section">
+    <div class="page-container">
+      <LeadForm intent="home-value" askAddress heading="Request a home value" button="Request My Value" />
+    </div>
+  </section>
+</Base>

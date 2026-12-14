@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
+<Base title="Fair Housing Statement">
+  <section class="page-hero section-pad-sm"><div class="container"><p class="eyebrow">Legal</p><h1>Fair housing statement</h1></div></section>
+  <section class="page-section">
+    <div class="page-container hh-prose">
+      <p class="hh-pending">Template text. Have your broker review before launch.</p>
+      <p>{site.brokerage} and {site.brand} support equal housing opportunity. We do not discriminate on the basis of race, color, religion, sex, handicap, familial status, national origin, or any other characteristic protected by federal, state or local law.</p>
+    </div>
+  </section>
+</Base>

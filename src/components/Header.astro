@@ -1,0 +1,18 @@
+---
+import site from '../data/site.json';
+import towns from '../data/towns.json';
+const tel = site.phone.replace(/\D/g, '');
+const hasPhone = tel.length >= 10;
+---
+<header class="site-header" data-header>
+  <div class="container nav-wrap">
+    <a class="brand hh-brand" href="/" aria-label={`${site.brand} home`}>House<span>Hunt</span></a>
+    <nav class="main-nav" data-nav aria-label="Main navigation">
+      {towns.map((t) => <a href={`/${t.slug}/`}>{t.name}</a>)}
+      <a href="/new-construction/">New Construction</a>
+      <a href="/tools/home-value/">Home Value</a>
+    </nav>
+    {hasPhone ? <a class="nav-phone" href={`tel:+1${tel}`}>{site.phone}</a> : <a class="nav-phone" href="/tools/home-value/">Get in touch</a>}
+    <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-nav-toggle><span></span><span></span><span></span></button>
+  </div>
+</header>

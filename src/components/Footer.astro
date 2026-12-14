@@ -1,0 +1,71 @@
+---
+import site from '../data/site.json';
+import towns from '../data/towns.json';
+const year = new Date().getFullYear();
+const tel = site.phone.replace(/\D/g, '');
+const hasPhone = tel.length >= 10;
+const explore = towns.map((t) => ({ name: `${t.name}, NC`, href: `/${t.slug}/` }));
+const tools = [
+  { name: 'Payment Calculator', href: '/tools/mortgage-calculator/' },
+  { name: 'Home Value Request', href: '/tools/home-value/' },
+  { name: 'New Construction', href: '/new-construction/' },
+  { name: 'School Lookup', href: '/tools/school-lookup/' },
+];
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="footer-heading">{site.brand}</p>
+      <ul>
+        <li><span class="footer-text">Operated by {site.agentName}</span></li>
+        <li><span class="footer-text">Licensed with {site.brokerage}</span></li>
+        <li><span class="footer-text">Agent license: {site.agentLicense}</span></li>
+        <li><span class="footer-text">Firm license: {site.brokerageLicense}</span></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-heading">Areas</p>
+      <ul>{explore.map((l) => <li><a href={l.href}>{l.name}</a></li>)}</ul>
+    </div>
+    <div>
+      <p class="footer-heading">Tools</p>
+      <ul>{tools.map((l) => <li><a href={l.href}>{l.name}</a></li>)}</ul>
+    </div>
+    <div>
+      <p class="footer-heading">Contact</p>
+      <ul>
+        {hasPhone && <li><a href={`tel:+1${tel}`}>{site.phone}</a></li>}
+        <li><span class="footer-text">{site.email}</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container mobile-footer-accordions">
+    <details class="mobile-footer-group"><summary>{site.brand}</summary>
+      <ul>
+        <li><span class="footer-text">Operated by {site.agentName}</span></li>
+        <li><span class="footer-text">Licensed with {site.brokerage}</span></li>
+        <li><span class="footer-text">Agent license: {site.agentLicense}</span></li>
+        <li><span class="footer-text">Firm license: {site.brokerageLicense}</span></li>
+      </ul>
+    </details>
+    <details class="mobile-footer-group"><summary>Areas</summary>
+      <ul>{explore.map((l) => <li><a href={l.href}>{l.name}</a></li>)}</ul>
+    </details>
+    <details class="mobile-footer-group"><summary>Tools</summary>
+      <ul>{tools.map((l) => <li><a href={l.href}>{l.name}</a></li>)}</ul>
+    </details>
+    <details class="mobile-footer-group"><summary>Contact</summary>
+      <ul>
+        {hasPhone && <li><a href={`tel:+1${tel}`}>{site.phone}</a></li>}
+        <li><span class="footer-text">{site.email}</span></li>
+      </ul>
+    </details>
+  </div>
+  <div class="container">
+    <p class="footer-text" style="margin-top:1.5rem">Equal Housing Opportunity. {site.idxDisclaimer}</p>
+    <div class="footer-bottom">
+      <p>&copy; {year} {site.brand}. {site.brokerage}.</p>
+      <p><a href="/privacy/">Privacy</a> &nbsp;·&nbsp; <a href="/terms/">Terms</a> &nbsp;·&nbsp; <a href="/fair-housing/">Fair Housing</a> &nbsp;·&nbsp; <a href="/about/">About</a></p>
+    </div>
+  </div>
+</footer>

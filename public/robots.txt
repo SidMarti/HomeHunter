@@ -1,0 +1,4 @@
+# Site is noindex until site.json "indexable" is set to true.
+# Update this file at launch.
+User-agent: *
+Disallow: /

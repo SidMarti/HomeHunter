@@ -1,0 +1,83 @@
+---
+import site from '../data/site.json';
+interface Props {
+  intent?: string;
+  heading?: string;
+  button?: string;
+  askAddress?: boolean;
+  town?: string;
+  neighborhood?: string;
+}
+const {
+  intent = 'general',
+  heading = 'Talk to a local agent',
+  button = 'Send',
+  askAddress = false,
+  town = '',
+  neighborhood = '',
+} = Astro.props;
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY;
+const consentText = `By checking this box, I agree that ${site.brokerage} and its agents may contact me by phone, text (including automated dialing or messaging) and email at the details above about real estate services. Consent is not a condition of any purchase or service. Message and data rates may apply. Reply STOP to opt out of texts.`;
+const formId = `lead-${intent}-${Math.random().toString(36).slice(2, 7)}`;
+---
+<form class="lead-form contact-form contact-form-card" id={formId} data-intent={intent} data-town={town} data-neighborhood={neighborhood} novalidate>
+  <h3>{heading}</h3>
+  <label for={`${formId}-name`}>Name
+    <input type="text" id={`${formId}-name`} name="name" autocomplete="name" required />
+  </label>
+  <label for={`${formId}-email`}>Email
+    <input type="email" id={`${formId}-email`} name="email" autocomplete="email" required />
+  </label>
+  <label for={`${formId}-phone`}>Phone
+    <input type="tel" id={`${formId}-phone`} name="phone" autocomplete="tel" required />
+  </label>
+  {askAddress && (
+    <label for={`${formId}-addr`}>Property address
+      <input type="text" id={`${formId}-addr`} name="address" autocomplete="street-address" required />
+    </label>
+  )}
+  <div class="hp" aria-hidden="true">
+    <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <label class="consent">
+    <input type="checkbox" name="consent" required />
+    <span data-consent-text>{consentText}</span>
+  </label>
+  {siteKey && <div class="cf-turnstile" data-sitekey={siteKey}></div>}
+  <button class="btn btn-primary" type="submit">{button}</button>
+  <p class="msg" role="status" aria-live="polite"></p>
+  <p class="form-note">See our <a href="/privacy/">privacy policy</a>.</p>
+</form>
+{siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.lead-form').forEach((form) => {
+    if (form.dataset.bound) return;
+    form.dataset.bound = '1';
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = form.querySelector<HTMLElement>('.msg')!;
+      const fd = new FormData(form);
+      const consent = (form.querySelector('input[name=consent]') as HTMLInputElement).checked;
+      if (!consent) { msg.className = 'msg err'; msg.textContent = 'Please check the consent box so we can contact you.'; return; }
+      if (!form.checkValidity()) { msg.className = 'msg err'; msg.textContent = 'Please fill in every field.'; return; }
+      msg.className = 'msg'; msg.textContent = 'Sending...';
+      const payload = {
+        name: fd.get('name'), email: fd.get('email'), phone: fd.get('phone'),
+        address: fd.get('address') || '', website: fd.get('website') || '',
+        intent: form.dataset.intent, town: form.dataset.town, neighborhood: form.dataset.neighborhood,
+        sourceUrl: location.href,
+        consent: true,
+        consentText: form.querySelector('[data-consent-text]')!.textContent,
+        turnstile: fd.get('cf-turnstile-response') || '',
+      };
+      try {
+        const res = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        msg.className = 'msg ok'; msg.textContent = 'Thanks! We will be in touch shortly.';
+      } catch {
+        msg.className = 'msg err'; msg.textContent = 'Something went wrong. Please try again or call us.';
+      }
+    });
+  });
+</script>

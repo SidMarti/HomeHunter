@@ -1,0 +1,26 @@
+---
+interface Crumb { name: string; href?: string }
+const { items } = Astro.props as { items: Crumb[] };
+const base = Astro.site?.href.replace(/\/$/, '') ?? '';
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.name,
+    ...(c.href ? { item: base + c.href } : {}),
+  })),
+};
+---
+<nav class="hh-crumbs" aria-label="Breadcrumb">
+  <div class="container">
+    {items.map((c, i) => (
+      <>
+        {c.href ? <a href={c.href}>{c.name}</a> : <span>{c.name}</span>}
+        {i < items.length - 1 && ' / '}
+      </>
+    ))}
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</nav>

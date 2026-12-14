@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import LeadForm from '../../components/LeadForm.astro';
+---
+<Base title="School Assignment Lookup" description="Find the assigned schools for an address in Wake County.">
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'School lookup' }]} />
+  <section class="page-hero section-pad-sm">
+    <div class="container"><p class="eyebrow">Coming soon</p><h1>School assignment lookup</h1></div>
+  </section>
+  <section class="page-section">
+    <div class="page-container hh-narrow">
+      <p class="hh-pending">This tool will use county GIS boundary data. Always confirm assignments with the school district before making decisions.</p>
+    </div>
+  </section>
+  <section class="page-section dark-bg">
+    <div class="page-container">
+      <LeadForm intent="school-lookup" heading="Get notified when it launches" button="Notify Me" />
+    </div>
+  </section>
+</Base>

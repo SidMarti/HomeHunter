@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+<Base title="Mortgage and Payment Calculator" description="Estimate a monthly payment including property tax, insurance and HOA dues.">
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Payment calculator' }]} />
+  <section class="page-hero section-pad-sm">
+    <div class="container"><p class="eyebrow">Tools</p><h1>Payment calculator</h1><p class="lead-dark">All starting values are examples. Enter the real numbers for the home you are looking at.</p></div>
+  </section>
+  <section class="page-section">
+    <div class="page-container hh-calc">
+      <form class="contact-form contact-form-card" id="calc" onsubmit="return false">
+        <label for="price">Home price ($)<input type="number" id="price" value="500000" min="0" step="1000" /></label>
+        <label for="down">Down payment (%)<input type="number" id="down" value="10" min="0" max="100" step="0.5" /></label>
+        <label for="rate">Interest rate (%)<input type="number" id="rate" value="6.5" min="0" step="0.05" /></label>
+        <label for="term">Loan term (years)<select id="term"><option>30</option><option>20</option><option>15</option></select></label>
+        <label for="tax">Property tax rate (% of value per year)<input type="number" id="tax" value="0.9" min="0" step="0.01" /></label>
+        <label for="ins">Homeowners insurance ($ per year)<input type="number" id="ins" value="1800" min="0" step="50" /></label>
+        <label for="hoa">HOA dues ($ per month)<input type="number" id="hoa" value="0" min="0" step="10" /></label>
+      </form>
+      <div>
+        <div class="hh-calc-results">
+          <div class="stat-card"><div class="stat-value" id="total">&mdash;</div><div class="stat-label">Estimated monthly payment</div></div>
+          <div class="stat-card"><div class="stat-value" id="pi">&mdash;</div><div class="stat-label">Principal and interest</div></div>
+          <div class="stat-card"><div class="stat-value" id="tx">&mdash;</div><div class="stat-label">Property tax</div></div>
+          <div class="stat-card" style="grid-column:1/-1"><div class="stat-value" id="in">&mdash;</div><div class="stat-label">Insurance + HOA</div></div>
+        </div>
+        <p class="form-note" style="margin-top:1rem">Estimates only. Does not include mortgage insurance or other costs. Not a loan offer.</p>
+      </div>
+    </div>
+  </section>
+  <script is:inline>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var fmt = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+      function calc() {
+        var price = +$('price').value, down = +$('down').value / 100;
+        var loan = price * (1 - down), r = +$('rate').value / 100 / 12, n = +$('term').value * 12;
+        var pi = r === 0 ? loan / n : loan * r / (1 - Math.pow(1 + r, -n));
+        var tx = price * (+$('tax').value / 100) / 12;
+        var other = +$('ins').value / 12 + +$('hoa').value;
+        $('pi').textContent = fmt(pi);
+        $('tx').textContent = fmt(tx);
+        $('in').textContent = fmt(other);
+        $('total').textContent = fmt(pi + tx + other);
+      }
+      document.querySelectorAll('#calc input, #calc select').forEach(function (el) { el.addEventListener('input', calc); });
+      calc();
+    })();
+  </script>
+</Base>

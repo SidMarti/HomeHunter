@@ -1,0 +1,40 @@
+[
+  {
+    "slug": "cary-nc",
+    "name": "Cary",
+    "county": "Wake",
+    "blurb": "Established Wake County town west of Raleigh.",
+    "intro": "Cary is a town in Wake County, part of the Raleigh-Durham-Chapel Hill Triangle. This page will carry current market numbers, neighborhood guides, new-construction coverage and school assignment information for Cary, built from MLS data and local knowledge.",
+    "neighborhoods": [
+      { "slug": "preston", "name": "Preston" },
+      { "slug": "lochmere", "name": "Lochmere" },
+      { "slug": "amberly", "name": "Amberly" },
+      { "slug": "carpenter", "name": "Carpenter" }
+    ]
+  },
+  {
+    "slug": "apex-nc",
+    "name": "Apex",
+    "county": "Wake",
+    "blurb": "Fast-growing Wake County town southwest of Raleigh.",
+    "intro": "Apex is a town in Wake County, part of the Raleigh-Durham-Chapel Hill Triangle. This page will carry current market numbers, neighborhood guides, new-construction coverage and school assignment information for Apex, built from MLS data and local knowledge.",
+    "neighborhoods": [
+      { "slug": "downtown-apex", "name": "Downtown Apex" },
+      { "slug": "seagroves-farm", "name": "Seagroves Farm" },
+      { "slug": "weybridge", "name": "Weybridge" }
+    ]
+  },
+  {
+    "slug": "raleigh-nc",
+    "name": "Raleigh",
+    "county": "Wake",
+    "blurb": "North Carolina's capital and the Triangle's largest city.",
+    "intro": "Raleigh is the capital of North Carolina and the largest city in the Triangle. This page will carry current market numbers, neighborhood guides, new-construction coverage and school assignment information for Raleigh, built from MLS data and local knowledge.",
+    "neighborhoods": [
+      { "slug": "north-hills", "name": "North Hills" },
+      { "slug": "five-points", "name": "Five Points" },
+      { "slug": "oakwood", "name": "Oakwood" },
+      { "slug": "brier-creek", "name": "Brier Creek" }
+    ]
+  }
+]

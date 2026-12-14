@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import towns from '../../data/towns.json';
+
+export function getStaticPaths() {
+  return towns.map((t) => ({ params: { town: t.slug }, props: { town: t } }));
+}
+const { town } = Astro.props;
+---
+<Base title={`${town.name} Market Report`} description={`Monthly housing market report for ${town.name}, NC.`}>
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: `${town.name}, NC`, href: `/${town.slug}/` }, { name: 'Market report' }]} />
+  <section class="page-hero section-pad-sm">
+    <div class="container"><p class="eyebrow">{town.name}, NC</p><h1>{town.name} market report</h1></div>
+  </section>
+  <section class="page-section">
+    <div class="page-container">
+      <div class="hh-stats">
+        <div class="stat-card"><div class="stat-value">&mdash;</div><div class="stat-label">Median sale price</div></div>
+        <div class="stat-card"><div class="stat-value">&mdash;</div><div class="stat-label">Days on market</div></div>
+        <div class="stat-card"><div class="stat-value">&mdash;</div><div class="stat-label">Inventory</div></div>
+        <div class="stat-card"><div class="stat-value">&mdash;</div><div class="stat-label">Months of supply</div></div>
+        <div class="stat-card"><div class="stat-value">&mdash;</div><div class="stat-label">List-to-sale ratio</div></div>
+      </div>
+      <p class="hh-pending">Reports are generated monthly from MLS data once your feed is approved. Check your MLS rules on displaying statistics before publishing.</p>
+    </div>
+  </section>
+  <section class="page-section dark-bg">
+    <div class="page-container">
+      <div class="section-header"><p class="eyebrow section-eyebrow">Stay Informed</p><h2 class="section-title" style="color:#fff">Get this report by email</h2></div>
+      <LeadForm intent="market-report" town={town.slug} heading={`Monthly ${town.name} report`} button="Subscribe" />
+    </div>
+  </section>
+</Base>

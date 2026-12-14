@@ -1,0 +1,56 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import LeadForm from '../../../components/LeadForm.astro';
+import towns from '../../../data/towns.json';
+
+export function getStaticPaths() {
+  return towns.flatMap((t) =>
+    t.neighborhoods.map((n) => ({ params: { town: t.slug, slug: n.slug }, props: { town: t, hood: n } }))
+  );
+}
+const { town, hood } = Astro.props;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Place',
+  name: `${hood.name}, ${town.name}, NC`,
+  containedInPlace: { '@type': 'City', name: `${town.name}, NC` },
+};
+---
+<Base title={`${hood.name}, ${town.name} NC: Homes, HOA and Schools`} description={`Guide to the ${hood.name} neighborhood in ${town.name}, NC.`} schema={schema}>
+  <Breadcrumbs items={[
+    { name: 'Home', href: '/' },
+    { name: `${town.name}, NC`, href: `/${town.slug}/` },
+    { name: 'Neighborhoods', href: `/${town.slug}/neighborhoods/` },
+    { name: hood.name },
+  ]} />
+  <section class="page-hero section-pad-sm">
+    <div class="container"><p class="eyebrow">{town.name}, NC</p><h1>{hood.name}</h1></div>
+  </section>
+
+  <section class="page-section">
+    <div class="page-container hh-prose">
+      <h2>At a glance</h2>
+      <table class="hh-facts">
+        <tbody>
+          <tr><th>Median sale price</th><td>&mdash;</td></tr>
+          <tr><th>Days on market</th><td>&mdash;</td></tr>
+          <tr><th>HOA dues</th><td>&mdash;</td></tr>
+          <tr><th>Builders and year built</th><td>&mdash;</td></tr>
+          <tr><th>Assigned schools</th><td>&mdash;</td></tr>
+        </tbody>
+      </table>
+      <p class="hh-pending" style="margin-top:1rem">Market figures fill in when the MLS feed connects. Verify HOA, builder and school details before publishing this page.</p>
+
+      <h2>Local take</h2>
+      <p class="hh-pending">Write 200+ words here: what this neighborhood is like, who it fits, trade-offs, and what you tell clients about it. Describe the homes, location and amenities, not the people who live here.</p>
+    </div>
+  </section>
+
+  <section class="page-section dark-bg">
+    <div class="page-container">
+      <div class="section-header"><p class="eyebrow section-eyebrow">Questions?</p><h2 class="section-title" style="color:#fff">Ask about {hood.name}</h2></div>
+      <LeadForm intent="neighborhood-inquiry" town={town.slug} neighborhood={hood.slug} heading={`Ask about ${hood.name}`} />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,13 @@
+{
+  "brand": "House Hunt",
+  "tagline": "Local home search for Cary, Apex and Raleigh",
+  "brokerage": "Choice Residential",
+  "indexable": false,
+  "agentName": "FILL IN: your full licensed name",
+  "agentLicense": "FILL IN: NC broker license #",
+  "brokerageLicense": "FILL IN: NC firm license #",
+  "phone": "(919) 366-7756",
+  "email": "FILL IN",
+  "mlsName": "FILL IN: MLS name",
+  "idxDisclaimer": "FILL IN: required IDX disclaimer text from your MLS. Listing data is not displayed until your feed is approved."
+}

@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
+<Base title="Privacy Policy">
+  <section class="page-hero section-pad-sm"><div class="container"><p class="eyebrow">Legal</p><h1>Privacy policy</h1></div></section>
+  <section class="page-section">
+    <div class="page-container hh-prose">
+      <p class="hh-pending">Template text. Have an attorney review before launch.</p>
+      <h2>What we collect</h2>
+      <p>When you submit a form on {site.brand}, we collect the details you enter (such as name, email, phone number and property address), the page you submitted from, and technical data such as IP address and browser type.</p>
+      <h2>How we use it</h2>
+      <p>We use your information to respond to your request and to contact you about real estate services. {site.brokerage} and its agents may contact you by phone, text and email if you gave consent on the form. You can opt out of texts by replying STOP.</p>
+      <h2>Sharing</h2>
+      <p>We do not sell your information to third parties. We may share it with {site.brokerage}, its agents and service providers that help us operate this site and our customer-management tools.</p>
+      <h2>Your choices</h2>
+      <p>Contact us at {site.email} to access, correct or delete your information.</p>
+    </div>
+  </section>
+</Base>

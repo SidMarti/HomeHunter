@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import towns from '../../data/towns.json';
+
+export function getStaticPaths() {
+  return towns.map((t) => ({ params: { town: t.slug }, props: { town: t } }));
+}
+const { town } = Astro.props;
+---
+<Base title={`New Construction in ${town.name}, NC`} description={`New-construction communities and builders in ${town.name}, NC.`}>
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: `${town.name}, NC`, href: `/${town.slug}/` }, { name: 'New construction' }]} />
+  <section class="page-hero section-pad-sm">
+    <div class="container"><p class="eyebrow">{town.name}, NC</p><h1>New construction in {town.name}</h1></div>
+  </section>
+  <section class="page-section">
+    <div class="page-container hh-narrow">
+      <p class="hh-pending">Communities, builders, plans and incentives will be listed here. Verify incentives with each builder before publishing.</p>
+    </div>
+  </section>
+  <section class="page-section dark-bg">
+    <div class="page-container">
+      <div class="section-header"><p class="eyebrow section-eyebrow">Stay Informed</p><h2 class="section-title" style="color:#fff">Get notified about new communities</h2></div>
+      <LeadForm intent="new-construction" town={town.slug} heading="New community alerts" button="Notify Me" />
+    </div>
+  </section>
+</Base>

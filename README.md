@@ -1,8 +1,8 @@
-# House Hunt
+# House Hunter
 
 Hyperlocal home-search and lead-generation site for Cary, Apex and Raleigh, NC. Brokerage: Choice Residential.
 Astro (static) on Cloudflare Pages, with a Pages Function and D1 for lead capture.
-The look and feel reuses the Triangle Hardscape Company site's design system (`public/styles.css`, `public/script.js`, header, footer and mobile menu), with House Hunt additions in `public/hh.css`.
+The look and feel reuses the Triangle Hardscape Company site's design system (`public/styles.css`, `public/script.js`, header, footer and mobile menu), with House Hunter additions in `public/hh.css`.
 
 ## Run locally
 
@@ -80,12 +80,12 @@ Every form requires an unchecked-by-default consent checkbox. The exact wording 
 - `/financing/` has loan-type overviews, lender-shopping tips and a "talk to a lender" form (`intent = financing`) with its own consent wording naming "mortgage lenders it works with".
 - **Before launch:** have an attorney review that consent and any lender partnership. Lender referral payments are restricted under RESPA, so do not take or give anything of value for referrals until the structure is approved. Update the page to name the partner lender once there is one.
 
-## Listing activity (days on House Hunt, views, saves)
+## Listing activity (days on House Hunter, views, saves)
 
 - Shown on each home page. These are real first-party counts from `listing_stats` (run `migrations/0004_listing_stats.sql` once in D1). Nothing is padded or faked; a new site starts at zero.
 - A browser counts as one view per home per day; known bots are ignored. Saves count anyone who saves a home, signed in or not.
 - `worker/stats.js` only accepts IDs from the sample listings. When the MLS feed goes live, load the real listing IDs there.
-- "Days on House Hunt" is not the MLS "days on market". Keep the MLS days-on-market from the feed shown separately, and label both clearly.
+- "Days on House Hunter" is not the MLS "days on market". Keep the MLS days-on-market from the feed shown separately, and label both clearly.
 
 ## Email (Resend)
 
@@ -95,7 +95,7 @@ Used for password reset, email confirmation and new-lead alerts.
 2. Create an API key.
 3. In Cloudflare, Workers > homehunter > Settings > Variables and Secrets, add:
    - `RESEND_API_KEY` (type: Secret) = your key
-   - `EMAIL_FROM` (type: Text) = `House Hunt <hello@yourdomain.com>` (must be on the verified domain)
+   - `EMAIL_FROM` (type: Text) = `House Hunter <hello@yourdomain.com>` (must be on the verified domain)
    - `LEAD_NOTIFY_EMAIL` (type: Text, optional) = where you want new-lead alerts
 4. Run `migrations/0005_email.sql` once in the D1 console (adds email confirmation and reset tokens).
 

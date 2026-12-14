@@ -1,4 +1,4 @@
-/* House Hunt theme layer: Villow-style layout (own code) + Marby type and tokens (MIT, Alex Prokhorov). Loaded after hh.css. */
+/* House Hunter theme layer: Villow-style layout (own code) + Marby type and tokens (MIT, Alex Prokhorov). Loaded after hh.css. */
 :root{
   --ink-950:#141b34;--ink-900:#1b1b28;--ink-700:#383844;--ink-600:#51515f;--ink-500:#6e6e7e;--ink-300:#b4b4bf;--ink-200:#d5d5db;--ink-50:#f5f5f6;
   --blue:#2f5be8;--blue-dark:#1f3fae;--blue-soft:#e8eefc;
@@ -185,3 +185,13 @@ h2{letter-spacing:0!important}
 .hv-authform .form-note{color:var(--ink-600);font-size:.9rem}
 .hv-authform a,.form-note a{color:var(--blue);font-weight:600}
 .hh-bottombar a[aria-current=page] svg{color:var(--blue)!important}
+
+/* Phone header: longer name needs a little less room */
+@media(max-width:480px){
+  .hh-topbar-inner{gap:8px}
+  .hh-topbar .hh-brand{font-size:1.3rem}
+  .hh-topbar-actions{gap:10px}
+  .hh-topbar .hh-cta{padding:8px 12px;font-size:.78rem}
+  .hh-topbar .hh-signin{font-size:.86rem}
+}
+@media(max-width:350px){.hh-topbar .hh-signin{display:none}}

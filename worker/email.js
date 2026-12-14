@@ -1,5 +1,5 @@
 // Sends email through Resend (https://resend.com). Needs two settings in Cloudflare:
-//   RESEND_API_KEY  (secret)   and   EMAIL_FROM  (variable, e.g. "House Hunt <hello@yourdomain.com>")
+//   RESEND_API_KEY  (secret)   and   EMAIL_FROM  (variable, e.g. "House Hunter <hello@yourdomain.com>")
 // If either is missing, sending is skipped and callers are told so.
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -23,13 +23,13 @@ const wrap = (body) => `<div style="font-family:Arial,sans-serif;max-width:520px
 const button = (href, label) => `<p><a href="${esc(href)}" style="display:inline-block;background:#C9902E;color:#061A3A;font-weight:700;padding:12px 22px;border-radius:999px;text-decoration:none">${esc(label)}</a></p>`;
 
 export const resetEmail = (name, link) => ({
-  subject: 'Reset your House Hunt password',
+  subject: 'Reset your House Hunter password',
   text: `Hi ${name},\n\nUse this link to choose a new password. It works for 1 hour:\n${link}\n\nIf you did not ask for this, you can ignore this email. Your password will not change.`,
   html: wrap(`<p>Hi ${esc(name)},</p><p>Use this button to choose a new password. It works for 1 hour.</p>${button(link, 'Reset password')}<p style="color:#666;font-size:13px">If you did not ask for this, you can ignore this email. Your password will not change.</p>`),
 });
 
 export const verifyEmail = (name, link) => ({
-  subject: 'Confirm your email for House Hunt',
+  subject: 'Confirm your email for House Hunter',
   text: `Hi ${name},\n\nConfirm your email address with this link (good for 3 days):\n${link}\n\nIf you did not create an account, you can ignore this email.`,
   html: wrap(`<p>Hi ${esc(name)},</p><p>Please confirm your email address.</p>${button(link, 'Confirm email')}<p style="color:#666;font-size:13px">If you did not create an account, you can ignore this email.</p>`),
 });

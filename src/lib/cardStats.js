@@ -1,4 +1,4 @@
-// Fills the small "days on House Hunt / views / saves" line on every home card.
+// Fills the small "days on House Hunter / views / saves" line on every home card.
 // One request gets the counts for all listings. Cards added later (search results) are filled too.
 let cache = null;
 let loading = null;

@@ -12,6 +12,8 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.2.0",
+    "@fontsource/onest": "^5.3.2",
+    "@fontsource/urbanist": "^5.3.1",
     "astro": "^5.0.0",
     "leaflet": "^1.9.4"
   },

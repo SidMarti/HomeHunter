@@ -79,3 +79,10 @@ Every form requires an unchecked-by-default consent checkbox. The exact wording 
 
 - `/financing/` has loan-type overviews, lender-shopping tips and a "talk to a lender" form (`intent = financing`) with its own consent wording naming "mortgage lenders it works with".
 - **Before launch:** have an attorney review that consent and any lender partnership. Lender referral payments are restricted under RESPA, so do not take or give anything of value for referrals until the structure is approved. Update the page to name the partner lender once there is one.
+
+## Listing activity (days on House Hunt, views, saves)
+
+- Shown on each home page. These are real first-party counts from `listing_stats` (run `migrations/0004_listing_stats.sql` once in D1). Nothing is padded or faked; a new site starts at zero.
+- A browser counts as one view per home per day; known bots are ignored. Saves count anyone who saves a home, signed in or not.
+- `worker/stats.js` only accepts IDs from the sample listings. When the MLS feed goes live, load the real listing IDs there.
+- "Days on House Hunt" is not the MLS "days on market". Keep the MLS days-on-market from the feed shown separately, and label both clearly.

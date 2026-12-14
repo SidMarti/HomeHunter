@@ -280,3 +280,8 @@ html{scroll-padding-top:calc(var(--hh-header-h) + 8px)}
 .hh-auth{max-width:460px;margin:0 auto}
 .hh-auth .msg{margin-top:.75rem}
 .hh-account-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(126,138,153,.2)}
+
+/* Listing activity line */
+.hh-stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin:14px 0 4px;padding:12px 0;border-top:1px solid rgba(126,138,153,.22);border-bottom:1px solid rgba(126,138,153,.22);color:var(--muted)}
+.hh-stats b{color:var(--navy);font-size:1.05rem}
+.hh-stats[hidden]{display:none}

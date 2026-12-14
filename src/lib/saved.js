@@ -55,6 +55,7 @@ export function initSaved() {
     const next = saved.includes(id) ? saved.filter((x) => x !== id) : [...saved, id];
     setSaved(next);
     pushSaved(next);
+    try { fetch('/api/listing-stats/save', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, on: !saved.includes(id) }) }); } catch { /* ignore */ }
     refreshSaved();
     window.dispatchEvent(new CustomEvent('hh:saved-changed', { detail: { id } }));
   });

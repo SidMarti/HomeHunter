@@ -58,6 +58,7 @@ const facts: [string, string][] = [
             </div>
             <button class="hh-save-btn" type="button" data-save={l.id} aria-pressed="false">Save home</button>
           </div>
+          <p class="hh-stats" data-stats={l.id} hidden aria-label="Activity on House Hunt"></p>
 
           <h2>About this home</h2>
           <p>{l.description}</p>
@@ -108,5 +109,25 @@ const facts: [string, string][] = [
     }
     f.addEventListener('input', calc);
     calc();
+  </script>
+  <script is:inline>
+    (function () {
+      var el = document.querySelector('[data-stats]'); if (!el) return;
+      var id = el.getAttribute('data-stats'), n = function (v) { return Number(v).toLocaleString('en-US'); };
+      function render(d) {
+        el.innerHTML = '<span><b>' + (d.days === 0 ? 'Today' : n(d.days)) + '</b> ' + (d.days === 0 ? 'first seen on House Hunt' : (d.days === 1 ? 'day' : 'days') + ' on House Hunt') + '</span>' +
+          '<span><b>' + n(d.views) + '</b> ' + (d.views === 1 ? 'view' : 'views') + '</span>' +
+          '<span><b>' + n(d.saves) + '</b> ' + (d.saves === 1 ? 'save' : 'saves') + '</span>';
+        el.hidden = false;
+      }
+      function load() { fetch('/api/listing-stats?id=' + encodeURIComponent(id)).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d) render(d); }).catch(function () {}); }
+      var today = new Date().toISOString().slice(0, 10), key = 'hh.viewed.' + id, seen = null;
+      try { seen = localStorage.getItem(key); } catch (e) {}
+      if (seen !== today) {
+        try { localStorage.setItem(key, today); } catch (e) {}
+        fetch('/api/listing-stats/view', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: id }) }).then(load, load);
+      } else load();
+      window.addEventListener('hh:saved-changed', function () { setTimeout(load, 400); });
+    })();
   </script>
 </Base>

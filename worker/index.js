@@ -1,6 +1,7 @@
 // Static site is served by Workers Assets. Only /api/* runs this code.
 import { handleLead } from './lead.js';
 import { handleAuth, handleSaved } from './auth.js';
+import { handleStats } from './stats.js';
 
 export default {
   async fetch(request, env, ctx) {
@@ -13,6 +14,7 @@ export default {
     }
     if (url.pathname.startsWith('/api/auth/')) return handleAuth({ request, env, path: url.pathname });
     if (url.pathname === '/api/account/saved') return handleSaved({ request, env });
+    if (url.pathname.startsWith('/api/listing-stats')) return handleStats({ request, env });
     return env.ASSETS.fetch(request);
   },
 };

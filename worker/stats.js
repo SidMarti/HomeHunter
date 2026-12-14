@@ -1,0 +1,51 @@
+// Real first-party counts per listing: days on House Hunt, views, saves.
+// Nothing is faked or padded. If the table is missing the API says so and the page hides the line.
+import listings from '../src/data/listings.sample.json';
+
+// Only count activity for listings that exist on the site. When the MLS feed replaces the sample data,
+// load the live listing IDs here instead.
+const KNOWN = new Set(listings.map((l) => l.id));
+const BOT = /bot|crawl|spider|slurp|preview|monitor|headless|curl|wget/i;
+const json = (data, status = 200) =>
+  new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+
+const shape = (row) => ({
+  days: Math.max(0, Math.floor((Date.now() - new Date(row.first_seen).getTime()) / 86400000)),
+  views: row.views,
+  saves: row.saves,
+});
+
+export async function handleStats({ request, env }) {
+  if (!env.DB) return json({ error: 'not_configured' }, 503);
+  const url = new URL(request.url);
+  const now = new Date().toISOString();
+  try {
+    if (request.method === 'GET') {
+      const id = url.searchParams.get('id') || '';
+      if (!KNOWN.has(id)) return json({ error: 'not_found' }, 404);
+      await env.DB.prepare('INSERT OR IGNORE INTO listing_stats (listing_id, first_seen) VALUES (?, ?)').bind(id, now).run();
+      const row = await env.DB.prepare('SELECT first_seen, views, saves FROM listing_stats WHERE listing_id = ?').bind(id).first();
+      return json(shape(row));
+    }
+    if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
+    const origin = request.headers.get('origin');
+    if (origin && new URL(origin).host !== url.host) return json({ error: 'bad_origin' }, 403);
+    let d; try { d = await request.json(); } catch { return json({ error: 'bad_request' }, 400); }
+    const id = String(d?.id ?? '');
+    if (!KNOWN.has(id)) return json({ error: 'not_found' }, 404);
+    await env.DB.prepare('INSERT OR IGNORE INTO listing_stats (listing_id, first_seen) VALUES (?, ?)').bind(id, now).run();
+    if (url.pathname.endsWith('/view')) {
+      if (!BOT.test(request.headers.get('user-agent') || '')) {
+        await env.DB.prepare('UPDATE listing_stats SET views = views + 1 WHERE listing_id = ?').bind(id).run();
+      }
+    } else if (url.pathname.endsWith('/save')) {
+      const sql = d.on ? 'UPDATE listing_stats SET saves = saves + 1 WHERE listing_id = ?'
+                       : 'UPDATE listing_stats SET saves = MAX(saves - 1, 0) WHERE listing_id = ?';
+      await env.DB.prepare(sql).bind(id).run();
+    } else return json({ error: 'not_found' }, 404);
+    return json({ ok: true });
+  } catch (err) {
+    if (/no such table/i.test(String(err))) return json({ error: 'not_configured' }, 503);
+    throw err;
+  }
+}

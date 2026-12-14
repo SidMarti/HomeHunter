@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import guides from '../../data/guides.json';
+---
+<Base title="Learn" description="Plain-English guides on what buying and selling a home really costs, how agents get paid, and how NC contracts work.">
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Learn' }]} />
+  <section class="page-hero section-pad-sm">
+    <div class="container">
+      <p class="eyebrow">Learn</p>
+      <h1>Honest guides to buying and selling</h1>
+      <p class="lead-dark">No jargon and no sales pitch. What things cost, how they work, and what to ask.</p>
+    </div>
+  </section>
+  <section class="page-section">
+    <div class="page-container">
+      <div class="hh-steps">
+        {guides.map((g) => (
+          <a class="hh-step" href={`/learn/${g.slug}/`} style="text-decoration:none;color:inherit">
+            <h3>{g.title}</h3><p>{g.summary}</p>
+          </a>
+        ))}
+        <a class="hh-step" href="/how-we-work/" style="text-decoration:none;color:inherit"><h3>How House Hunt makes money</h3><p>Who we are, who pays us, and how agent matching works.</p></a>
+      </div>
+    </div>
+  </section>
+</Base>

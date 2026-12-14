@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "true-cost-of-buying",
+    "title": "What buying a home really costs",
+    "summary": "The price is only the start. Here is every cost to plan for, before and after you get the keys.",
+    "sections": [
+      { "h": "Before you make an offer", "list": ["Inspection (usually a few hundred dollars, paid by you)", "Appraisal, if your lender requires it", "Earnest money and, in NC, a due diligence fee (see our guide on both)"] },
+      { "h": "At closing", "list": ["Down payment", "Lender fees and loan origination charges", "Attorney fee (in NC an attorney handles the closing)", "Title search and title insurance", "Prepaid taxes and homeowners insurance set up in escrow", "Recording fees"] },
+      { "h": "Every month after", "list": ["Principal and interest", "Property tax (set by county and city, and it changes)", "Homeowners insurance", "HOA dues, if any", "Mortgage insurance (PMI) if you put down less than 20%", "Maintenance: a common rule of thumb is to set aside 1% to 2% of the home's value per year"] },
+      { "p": "Ask your lender for a Loan Estimate early. It is a standard form that lays out the lender's fees in the same format every time, so you can compare lenders line by line. Use our payment calculator and cash-to-close estimator to get your own rough numbers first." }
+    ]
+  },
+  {
+    "slug": "nc-earnest-money-due-diligence",
+    "title": "Earnest money vs. due diligence fee in North Carolina",
+    "summary": "NC contracts use two deposits that work very differently. Mixing them up is one of the costliest buyer mistakes.",
+    "sections": [
+      { "h": "Due diligence fee", "p": "This is paid directly to the seller for the right to do your homework (inspections, appraisal, financing, attorney review) and to back out for any reason during the due diligence period. It is credited to you at closing if you buy. If you terminate during the period, the seller keeps it." },
+      { "h": "Earnest money deposit", "p": "This is held in trust by a third party, not given to the seller, and it is credited to you at closing. It protects the seller if you default after the due diligence period ends. It can be at risk if you break the contract after due diligence, so know your dates." },
+      { "h": "What to do", "list": ["Write the due diligence end date in your calendar the day you go under contract", "Schedule inspections immediately, not at the end of the period", "Decide on any repair request or termination before the deadline, not after", "Ask your agent to explain exactly which dollars are refundable at each stage"] },
+      { "p": "Amounts and timelines are negotiable and vary by deal. Read the standard NC offer to purchase form and have your agent or attorney walk you through it." }
+    ]
+  },
+  {
+    "slug": "how-realtors-get-paid",
+    "title": "How realtors get paid, and what you should ask",
+    "summary": "A plain explanation of agent compensation, including what changed after the 2024 industry settlement.",
+    "sections": [
+      { "h": "The basics", "p": "Agents are paid a commission, usually a percentage of the sale price, only if a deal closes. It is paid at closing, typically from the seller's proceeds. Commissions are negotiable. There is no set or legally required rate." },
+      { "h": "What changed in 2024", "p": "Following the NAR settlement, offers of buyer-agent compensation can no longer be posted on the MLS, and buyers working with an agent are generally required to sign a written agreement before touring homes. That agreement should state how the agent is paid." },
+      { "h": "Questions to ask any agent", "list": ["How and how much will you be paid, and who pays it?", "Is any part of your fee negotiable?", "What happens if I want to end our agreement early?", "Who else may be paid because of my transaction (for example, a referral)?", "What will you do for me that I cannot do myself?"] },
+      { "p": "A good agent is happy to answer all of these. If an answer is vague, that tells you something." }
+    ]
+  },
+  {
+    "slug": "selling-costs-nc",
+    "title": "What it costs to sell a home in North Carolina",
+    "summary": "A seller's cost list, so the number you net is not a surprise.",
+    "sections": [
+      { "h": "Typical seller costs", "list": ["Agent commission (negotiable)", "NC excise tax on the deed: $2 per $1,000 of the sale price", "Attorney fee for the closing", "Payoff of your existing mortgage and any liens", "Prorated property taxes and any HOA fees or transfer charges", "Repairs or credits negotiated after inspection", "Prep, cleaning, staging, moving"] },
+      { "h": "How to estimate what you keep", "p": "Start with the sale price and subtract your loan payoff, commission, excise tax, expected closing costs and repair credits. Our seller net estimator does the math with numbers you can change." },
+      { "p": "Ask a local agent for a written estimate of net proceeds before you list. It should show the same line items." }
+    ]
+  },
+  {
+    "slug": "pmi-and-down-payment",
+    "title": "Down payments and PMI: what you actually need",
+    "summary": "You do not always need 20% down. Here is the trade-off.",
+    "sections": [
+      { "h": "The 20% idea", "p": "Putting 20% down avoids private mortgage insurance (PMI) on most conventional loans. It is not a requirement to buy. Many buyers put down less." },
+      { "h": "What PMI is", "p": "PMI is an extra monthly cost that protects the lender, not you. It usually falls off once you have enough equity, and you can ask your lender how and when." },
+      { "h": "Compare, do not guess", "list": ["Run the payment with and without PMI in our calculator", "Ask lenders for a Loan Estimate for 5%, 10% and 20% down", "Weigh keeping cash for repairs and emergencies against a lower payment"] },
+      { "p": "Programs and requirements change. Check current options with a lender before deciding." }
+    ]
+  }
+]

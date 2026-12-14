@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import site from '../data/site.json';
+---
+<Base title="How We Work" description="Who runs House Hunt, how we get paid, and how we handle your information.">
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'How we work' }]} />
+  <section class="page-hero section-pad-sm">
+    <div class="container"><p class="eyebrow">Transparency</p><h1>How House Hunt works</h1><p class="lead-dark">You should know who we are and how we get paid.</p></div>
+  </section>
+  <section class="page-section">
+    <div class="page-container" style="max-width:760px">
+      <h2>Who we are</h2>
+      <p>{site.brand} is operated by a licensed North Carolina real estate agent with {site.brokerage}.</p>
+      <h2 style="margin-top:1.5rem">How we get paid</h2>
+      <p>The guides and tools are free. If you ask to be connected with an agent, that agent may pay us or {site.brokerage} for the introduction, or we may work with you directly as your agent. Any payment is made by the agent or brokerage, not added to what you pay. Any such arrangement follows North Carolina license law and is disclosed to you in writing before you work with anyone.</p>
+      <h2 style="margin-top:1.5rem">Who sees your information</h2>
+      <p>If you use the Find a Local Realtor form, your information may be shared with independent agents who may contact you. That is stated next to the checkbox you tick. Other forms on this site are only for {site.brokerage} and its agents. We do not sell your information for advertising.</p>
+      <h2 style="margin-top:1.5rem">Our content</h2>
+      <p>Listings shown are sample data until our MLS feed is live, and are labeled that way. Guides are general information, not advice.</p>
+    </div>
+  </section>
+</Base>

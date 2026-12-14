@@ -16,6 +16,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
         <label for="term">Loan term (years)<select id="term"><option>30</option><option>20</option><option>15</option></select></label>
         <label for="tax">Property tax rate (% of value per year)<input type="number" id="tax" value="0.9" min="0" step="0.01" /></label>
         <label for="ins">Homeowners insurance ($ per year)<input type="number" id="ins" value="1800" min="0" step="50" /></label>
+        <label for="pmi">Mortgage insurance, PMI (% of loan per year, only applies under 20% down)<input type="number" id="pmi" value="0.5" min="0" step="0.05" /></label>
         <label for="hoa">HOA dues ($ per month)<input type="number" id="hoa" value="0" min="0" step="10" /></label>
       </form>
       <div>
@@ -23,9 +24,10 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
           <div class="stat-card"><div class="stat-value" id="total">&mdash;</div><div class="stat-label">Estimated monthly payment</div></div>
           <div class="stat-card"><div class="stat-value" id="pi">&mdash;</div><div class="stat-label">Principal and interest</div></div>
           <div class="stat-card"><div class="stat-value" id="tx">&mdash;</div><div class="stat-label">Property tax</div></div>
-          <div class="stat-card" style="grid-column:1/-1"><div class="stat-value" id="in">&mdash;</div><div class="stat-label">Insurance + HOA</div></div>
+          <div class="stat-card"><div class="stat-value" id="in">&mdash;</div><div class="stat-label">Insurance + HOA</div></div>
+          <div class="stat-card"><div class="stat-value" id="pm">&mdash;</div><div class="stat-label">PMI</div></div>
         </div>
-        <p class="form-note" style="margin-top:1rem">Estimates only. Does not include mortgage insurance or other costs. Not a loan offer.</p>
+        <p class="form-note" style="margin-top:1rem">Estimates only. Does not include maintenance or utilities. Not a loan offer.</p>
       </div>
     </div>
   </section>
@@ -39,10 +41,12 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
         var pi = r === 0 ? loan / n : loan * r / (1 - Math.pow(1 + r, -n));
         var tx = price * (+$('tax').value / 100) / 12;
         var other = +$('ins').value / 12 + +$('hoa').value;
+        var pm = down < 0.2 ? loan * (+$('pmi').value / 100) / 12 : 0;
+        $('pm').textContent = fmt(pm);
         $('pi').textContent = fmt(pi);
         $('tx').textContent = fmt(tx);
         $('in').textContent = fmt(other);
-        $('total').textContent = fmt(pi + tx + other);
+        $('total').textContent = fmt(pi + tx + other + pm);
       }
       document.querySelectorAll('#calc input, #calc select').forEach(function (el) { el.addEventListener('input', calc); });
       calc();

@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+<Base title="Cash to Close Estimator" description="Estimate the cash a buyer needs on closing day, beyond the down payment.">
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Cash to close' }]} />
+  <section class="page-hero section-pad-sm">
+    <div class="container"><p class="eyebrow">Tools</p><h1>Cash to close estimator</h1><p class="lead-dark">Starting values are examples. Your Loan Estimate has the real numbers.</p></div>
+  </section>
+  <section class="page-section">
+    <div class="page-container hh-calc">
+      <form class="contact-form contact-form-card" id="ctc" onsubmit="return false">
+        <label for="pr">Home price ($)<input type="number" id="pr" value="500000" min="0" step="1000" /></label>
+        <label for="dn">Down payment (%)<input type="number" id="dn" value="10" min="0" max="100" step="0.5" /></label>
+        <label for="lc">Lender and title costs (% of price)<input type="number" id="lc" value="1.5" min="0" step="0.1" /></label>
+        <label for="pp">Prepaid taxes and insurance, escrow setup ($)<input type="number" id="pp" value="5000" min="0" step="100" /></label>
+        <label for="insp">Inspection and appraisal ($)<input type="number" id="insp" value="1000" min="0" step="50" /></label>
+        <label for="dd">Due diligence fee ($, credited at closing)<input type="number" id="dd" value="2000" min="0" step="100" /></label>
+      </form>
+      <div>
+        <div class="hh-calc-results">
+          <div class="stat-card" style="grid-column:1/-1"><div class="stat-value" id="c-total">&mdash;</div><div class="stat-label">Estimated total cash needed</div></div>
+          <div class="stat-card"><div class="stat-value" id="c-down">&mdash;</div><div class="stat-label">Down payment</div></div>
+          <div class="stat-card"><div class="stat-value" id="c-fees">&mdash;</div><div class="stat-label">Closing and other costs</div></div>
+        </div>
+        <p class="form-note" style="margin-top:1rem">Estimate only. Due diligence fee and earnest money are credited toward your total at closing, but you pay them earlier. Not a loan offer.</p>
+      </div>
+    </div>
+  </section>
+  <script is:inline>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var fmt = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+      function calc() {
+        var pr = +$('pr').value, down = pr * (+$('dn').value / 100);
+        var fees = pr * (+$('lc').value / 100) + (+$('pp').value) + (+$('insp').value);
+        $('c-down').textContent = fmt(down); $('c-fees').textContent = fmt(fees); $('c-total').textContent = fmt(down + fees);
+      }
+      document.querySelectorAll('#ctc input').forEach(function (el) { el.addEventListener('input', calc); });
+      calc();
+    })();
+  </script>
+</Base>

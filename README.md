@@ -62,3 +62,8 @@ Every form requires an unchecked-by-default consent checkbox. The exact wording 
 - Its consent text says the info may be shared with independent agents and brokerages. **Have an NC real estate attorney review this wording before launch.** Leads collected under the standard consent (all other forms) are only for Choice Residential and its agents; do not sell or share those.
 - Existing D1 databases need one migration, run once in the D1 console: `migrations/0002_add_lead_details.sql`. Until then leads still save, just without the extra answers.
 - Before selling any leads: get written approval from your broker-in-charge, and confirm the structure with an attorney (NC restricts referral fees to unlicensed parties, and RESPA anti-kickback applies).
+
+## Learn hub and honesty pages
+
+- Guides live in `src/data/guides.json` (add an entry and it gets a page at `/learn/<slug>/`). Edit them to match what you tell clients; have your broker review the compensation and NC contract wording.
+- `/how-we-work/` states who runs the site and how it is paid. Make it match your real arrangement before launch.

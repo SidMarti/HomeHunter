@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+<Base title="Seller Net Proceeds Estimator" description="Estimate what you keep when you sell a North Carolina home.">
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Seller net estimator' }]} />
+  <section class="page-hero section-pad-sm">
+    <div class="container"><p class="eyebrow">Tools</p><h1>Seller net estimator</h1><p class="lead-dark">Starting values are examples. Use your own numbers.</p></div>
+  </section>
+  <section class="page-section">
+    <div class="page-container hh-calc">
+      <form class="contact-form contact-form-card" id="net" onsubmit="return false">
+        <label for="sp">Sale price ($)<input type="number" id="sp" value="500000" min="0" step="1000" /></label>
+        <label for="pay">Mortgage and lien payoff ($)<input type="number" id="pay" value="250000" min="0" step="1000" /></label>
+        <label for="com">Total agent commission (%)<input type="number" id="com" value="5" min="0" step="0.1" /></label>
+        <label for="cc">Attorney and other closing costs ($)<input type="number" id="cc" value="2000" min="0" step="100" /></label>
+        <label for="rep">Repairs or credits to buyer ($)<input type="number" id="rep" value="3000" min="0" step="100" /></label>
+        <label for="oth">Other costs: prep, moving, prorations ($)<input type="number" id="oth" value="2000" min="0" step="100" /></label>
+      </form>
+      <div>
+        <div class="hh-calc-results">
+          <div class="stat-card" style="grid-column:1/-1"><div class="stat-value" id="net-total">&mdash;</div><div class="stat-label">Estimated cash to you</div></div>
+          <div class="stat-card"><div class="stat-value" id="n-com">&mdash;</div><div class="stat-label">Commission</div></div>
+          <div class="stat-card"><div class="stat-value" id="n-tax">&mdash;</div><div class="stat-label">NC excise tax ($2 per $1,000)</div></div>
+        </div>
+        <p class="form-note" style="margin-top:1rem">Estimate only. Ask a local agent or your closing attorney for a written net sheet.</p>
+      </div>
+    </div>
+  </section>
+  <script is:inline>
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var fmt = function (n) { return (n < 0 ? '-$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US'); };
+      function calc() {
+        var sp = +$('sp').value, com = sp * (+$('com').value / 100), tax = Math.ceil(sp / 1000) * 2;
+        var out = (+$('pay').value) + com + tax + (+$('cc').value) + (+$('rep').value) + (+$('oth').value);
+        $('n-com').textContent = fmt(com); $('n-tax').textContent = fmt(tax); $('net-total').textContent = fmt(sp - out);
+      }
+      document.querySelectorAll('#net input').forEach(function (el) { el.addEventListener('input', calc); });
+      calc();
+    })();
+  </script>
+</Base>

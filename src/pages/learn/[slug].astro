@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import guides from '../../data/guides.json';
+export function getStaticPaths() { return guides.map((g) => ({ params: { slug: g.slug }, props: { g } })); }
+const { g } = Astro.props;
+---
+<Base title={g.title} description={g.summary}>
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Learn', href: '/learn/' }, { name: g.title }]} />
+  <section class="page-hero section-pad-sm">
+    <div class="container"><p class="eyebrow">Learn</p><h1>{g.title}</h1><p class="lead-dark">{g.summary}</p></div>
+  </section>
+  <section class="page-section">
+    <div class="page-container" style="max-width:760px">
+      {g.sections.map((s) => (
+        <div style="margin-bottom:1.75rem">
+          {s.h && <h2 style="margin-bottom:.5rem">{s.h}</h2>}
+          {s.p && <p>{s.p}</p>}
+          {s.list && <ul style="padding-left:1.25rem">{s.list.map((i) => <li style="margin:.3rem 0">{i}</li>)}</ul>}
+        </div>
+      ))}
+      <p class="form-note">General information, not legal, tax or financial advice. Rules and costs vary and change; confirm with a licensed professional.</p>
+    </div>
+  </section>
+  <section class="page-section dark-bg">
+    <div class="page-container">
+      <LeadForm intent="learn-question" heading="Have a question about this?" button="Ask a local agent" />
+    </div>
+  </section>
+</Base>

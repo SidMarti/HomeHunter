@@ -9,5 +9,6 @@
   "phone": "(919) 366-7756",
   "email": "FILL IN",
   "mlsName": "FILL IN: MLS name",
-  "idxDisclaimer": "FILL IN: required IDX disclaimer text from your MLS. Listing data is not displayed until your feed is approved."
+  "idxDisclaimer": "FILL IN: required IDX disclaimer text from your MLS. Listing data is not displayed until your feed is approved.",
+  "showSampleListings": true
 }

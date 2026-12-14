@@ -1,0 +1,167 @@
+---
+import towns from '../data/towns.json';
+import site from '../data/site.json';
+interface Props { defaultTown?: string; heading?: string }
+const { defaultTown = '', heading = 'Homes for sale' } = Astro.props;
+const prices = [200000, 300000, 400000, 500000, 600000, 800000, 1000000];
+const fmt = (n: number) => '$' + n.toLocaleString('en-US');
+---
+<section class="hh-search" data-view="list" data-default-town={defaultTown}>
+  <form class="hh-filters" id="filters" autocomplete="off" role="search">
+    <label class="hh-sr" for="f-q">Search</label>
+    <input id="f-q" type="search" name="q" placeholder="City, neighborhood or address" />
+    <label class="hh-sr" for="f-town">Town</label>
+    <select id="f-town" name="town">
+      <option value="">All towns</option>
+      {towns.map((t) => <option value={t.slug} selected={t.slug === defaultTown}>{t.name}</option>)}
+    </select>
+    <label class="hh-sr" for="f-min">Minimum price</label>
+    <select id="f-min" name="minPrice"><option value="">Min price</option>{prices.map((p) => <option value={p}>{fmt(p)}</option>)}</select>
+    <label class="hh-sr" for="f-max">Maximum price</label>
+    <select id="f-max" name="maxPrice"><option value="">Max price</option>{prices.slice(1).concat([1500000]).map((p) => <option value={p}>{fmt(p)}</option>)}</select>
+    <label class="hh-sr" for="f-beds">Bedrooms</label>
+    <select id="f-beds" name="beds"><option value="">Beds</option>{[1, 2, 3, 4, 5].map((n) => <option value={n}>{n}+ beds</option>)}</select>
+    <label class="hh-sr" for="f-baths">Bathrooms</label>
+    <select id="f-baths" name="baths"><option value="">Baths</option>{[1, 2, 3, 4].map((n) => <option value={n}>{n}+ baths</option>)}</select>
+    <label class="hh-sr" for="f-type">Home type</label>
+    <select id="f-type" name="type"><option value="">Any type</option><option>House</option><option>Townhome</option><option>Condo</option></select>
+    <label class="hh-sr" for="f-sort">Sort</label>
+    <select id="f-sort" name="sort">
+      <option value="new">Newest</option>
+      <option value="priceAsc">Price: low to high</option>
+      <option value="priceDesc">Price: high to low</option>
+      <option value="beds">Most bedrooms</option>
+    </select>
+    <button type="button" class="hh-reset" id="reset">Reset</button>
+  </form>
+
+  <div class="hh-search-body">
+    <div class="hh-map-pane"><div id="map" aria-label="Map of homes"></div></div>
+    <div class="hh-list-pane" id="list-pane">
+      <div class="hh-list-head">
+        <h1>{heading}</h1>
+        <p id="count" aria-live="polite"></p>
+        {site.showSampleListings && <p class="hh-pending">Sample homes for design review only. These are not real listings.</p>}
+      </div>
+      <div id="results" class="hh-results"></div>
+      <div id="empty" class="hh-empty" hidden>
+        <h2>No homes match those filters</h2>
+        <p>Try widening the price range or clearing a filter.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hh-viewtoggle" role="group" aria-label="Switch between list and map">
+    <button type="button" data-v="list" aria-pressed="true">List</button>
+    <button type="button" data-v="map" aria-pressed="false">Map</button>
+  </div>
+</section>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+  import listings from '../data/listings.sample.json';
+  import { cardHTML } from '../lib/card.js';
+  import { moneyShort, money, townName, hoodName, fullAddress, listingUrl } from '../lib/format.js';
+
+  const root = document.querySelector('.hh-search');
+  const form = document.getElementById('filters');
+  const results = document.getElementById('results');
+  const empty = document.getElementById('empty');
+  const count = document.getElementById('count');
+  const FIELDS = ['q', 'town', 'minPrice', 'maxPrice', 'beds', 'baths', 'type', 'sort'];
+
+  // ---- map ----
+  const tiles = (import.meta.env.PUBLIC_MAP_TILES as string) || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+  const map = L.map('map', { scrollWheelZoom: true }).setView([35.79, -78.72], 10);
+  L.tileLayer(tiles, { maxZoom: 18, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+  const layer = L.layerGroup().addTo(map);
+  const pins = new Map();
+
+  // ---- state <-> url ----
+  const params = new URLSearchParams(location.search);
+  FIELDS.forEach((f) => { const el = form.elements[f]; if (el && params.get(f)) el.value = params.get(f); });
+  if (!params.get('town') && root.dataset.defaultTown) form.elements['town'].value = root.dataset.defaultTown;
+
+  const state = () => Object.fromEntries(FIELDS.map((f) => [f, (form.elements[f] as HTMLInputElement).value.trim()]));
+
+  function matches(l, s) {
+    if (s.town && l.town !== s.town) return false;
+    if (s.minPrice && l.price < +s.minPrice) return false;
+    if (s.maxPrice && l.price > +s.maxPrice) return false;
+    if (s.beds && l.beds < +s.beds) return false;
+    if (s.baths && l.baths < +s.baths) return false;
+    if (s.type && l.type !== s.type) return false;
+    if (s.q) {
+      const hay = `${fullAddress(l)} ${townName(l.town)} ${hoodName(l.town, l.neighborhood)}`.toLowerCase();
+      if (!s.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w))) return false;
+    }
+    return true;
+  }
+  const sorters = {
+    new: (a, b) => a.daysOnMarket - b.daysOnMarket,
+    priceAsc: (a, b) => a.price - b.price,
+    priceDesc: (a, b) => b.price - a.price,
+    beds: (a, b) => b.beds - a.beds || b.price - a.price,
+  };
+
+  function render(fit = true) {
+    const s = state();
+    const list = listings.filter((l) => matches(l, s)).sort(sorters[s.sort] || sorters.new);
+
+    results.innerHTML = list.map(cardHTML).join('');
+    empty.hidden = list.length > 0;
+    count.textContent = `${list.length} ${list.length === 1 ? 'home' : 'homes'}`;
+
+    layer.clearLayers();
+    pins.clear();
+    list.forEach((l) => {
+      const icon = L.divIcon({ className: 'hh-pin', html: `<span>${moneyShort(l.price)}</span>`, iconSize: [0, 0] });
+      const m = L.marker([l.lat, l.lng], { icon }).addTo(layer);
+      m.bindPopup(`<a class="hh-popup" href="${listingUrl(l)}"><strong>${money(l.price)}</strong><br>${l.beds} bd · ${l.baths} ba<br>${l.address}</a>`);
+      m.on('click', () => highlight(l.id, true));
+      pins.set(l.id, m);
+    });
+    if (fit && list.length) {
+      map.fitBounds(L.latLngBounds(list.map((l) => [l.lat, l.lng])), { padding: [50, 50], maxZoom: 13 });
+    }
+    window.dispatchEvent(new Event('hh:refresh-saved'));
+
+    const q = new URLSearchParams();
+    FIELDS.forEach((f) => { if (s[f] && !(f === 'sort' && s[f] === 'new')) q.set(f, s[f]); });
+    history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
+  }
+
+  function highlight(id, scroll) {
+    document.querySelectorAll('.hh-card.is-active').forEach((c) => c.classList.remove('is-active'));
+    pins.forEach((m, k) => m.getElement()?.classList.toggle('is-active', k === id));
+    const card = results.querySelector(`[data-id="${id}"]`);
+    if (card) {
+      card.classList.add('is-active');
+      if (scroll) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+  }
+  results.addEventListener('mouseover', (e) => {
+    const c = e.target.closest && e.target.closest('.hh-card');
+    if (c) highlight(c.dataset.id, false);
+  });
+
+  form.addEventListener('input', () => render(true));
+  form.addEventListener('submit', (e) => e.preventDefault());
+  document.getElementById('reset').addEventListener('click', () => {
+    FIELDS.forEach((f) => { form.elements[f].value = f === 'sort' ? 'new' : f === 'town' ? root.dataset.defaultTown || '' : ''; });
+    render(true);
+  });
+
+  // ---- mobile list/map toggle ----
+  document.querySelectorAll('.hh-viewtoggle button').forEach((b) => {
+    b.addEventListener('click', () => {
+      root.dataset.view = b.dataset.v;
+      document.querySelectorAll('.hh-viewtoggle button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      setTimeout(() => { map.invalidateSize(); render(true); }, 50);
+    });
+  });
+
+  render(true);
+  setTimeout(() => map.invalidateSize(), 100);
+</script>

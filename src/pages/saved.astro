@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+---
+<Base title="Saved Homes" description="Homes you have saved on this device.">
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Saved homes' }]} />
+  <section class="page-hero section-pad-sm">
+    <div class="container"><p class="eyebrow">Your list</p><h1>Saved homes</h1><p class="lead-dark">Saved on this device only. Clearing your browser data removes them.</p></div>
+  </section>
+  <section class="page-section">
+    <div class="page-container">
+      <div id="saved-results" class="hh-results"></div>
+      <div id="saved-empty" class="hh-empty" hidden>
+        <h2>No saved homes yet</h2>
+        <p>Tap the heart on any home to save it here.</p>
+        <p><a class="btn btn-primary" href="/homes/">Search homes</a></p>
+      </div>
+    </div>
+  </section>
+  <script>
+    import listings from '../data/listings.sample.json';
+    import { cardHTML } from '../lib/card.js';
+    import { getSaved } from '../lib/saved.js';
+    const box = document.getElementById('saved-results');
+    const empty = document.getElementById('saved-empty');
+    function draw() {
+      const ids = getSaved();
+      const list = ids.map((id) => listings.find((l) => l.id === id)).filter(Boolean);
+      box.innerHTML = list.map(cardHTML).join('');
+      empty.hidden = list.length > 0;
+      window.dispatchEvent(new Event('hh:refresh-saved'));
+    }
+    window.addEventListener('hh:saved-changed', draw);
+    draw();
+  </script>
+</Base>

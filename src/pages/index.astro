@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import LeadForm from '../components/LeadForm.astro';
 import site from '../data/site.json';
 import towns from '../data/towns.json';
+import listings from '../data/listings.sample.json';
+import { cardHTML } from '../lib/card.js';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -18,24 +20,32 @@ const tools = [
 ];
 ---
 <Base title={site.brand} description="Neighborhood guides, new-construction coverage and local market reports for Cary, Apex and Raleigh, NC." schema={schema}>
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-copy reveal">
-        <p class="eyebrow hero-eyebrow">Cary · Apex · Raleigh</p>
-        <h1 class="hero-title"><span>Find Your Neighborhood First</span><span>Then Find the House</span></h1>
-        <p class="lead">Local guides, new-construction coverage and market reports for Cary, Apex and Raleigh, written by a Triangle agent.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="/tools/home-value/">What Is My Home Worth?</a>
-        </div>
+  <section class="hh-hero">
+    <div class="container">
+      <p class="eyebrow">Cary · Apex · Raleigh</p>
+      <h1>Find your home in the Triangle</h1>
+      <p class="lead">Search homes, explore neighborhoods and talk to a local agent.</p>
+      <form class="hh-hero-search" action="/homes/" method="get" role="search">
+        <label class="hh-sr" for="hero-q">Search homes</label>
+        <input id="hero-q" type="search" name="q" placeholder="City, neighborhood or address" />
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+      <div class="hh-chips">
+        {towns.map((t) => <a href={`/${t.slug}/homes-for-sale/`}>{t.name}</a>)}
+        <a href="/new-construction/">New construction</a>
       </div>
-      <div class="hero-panel reveal">
-        <p class="card-topline">Why Buyers and Sellers<br>Use House Hunt</p>
-        <div class="value-points">
-          <div class="value-point"><span class="vp-check"><span class="vp-icon">✓</span></span><div><strong>Neighborhood-Level Guides</strong><span>HOA, builders, schools and trade-offs, one neighborhood at a time.</span></div></div>
-          <div class="value-point"><span class="vp-check"><span class="vp-icon">✓</span></span><div><strong>New-Construction Coverage</strong><span>Communities, builders and incentives in one place.</span></div></div>
-          <div class="value-point"><span class="vp-check"><span class="vp-icon">✓</span></span><div><strong>A Real Local Agent</strong><span>Questions go to a licensed agent, not a call center.</span></div></div>
-        </div>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="page-container">
+      <div class="section-header">
+        <p class="eyebrow section-eyebrow">Featured homes</p>
+        <h2 class="section-title">Homes to start with</h2>
+        {site.showSampleListings && <p class="hh-pending" style="margin-top:1rem">Sample homes for design review. These are not real listings.</p>}
       </div>
+      <div class="hh-results hh-results-static" set:html={listings.slice(0, 6).map(cardHTML).join('')} />
+      <p class="section-footer-link"><a class="section-text-link" href="/homes/">See all homes &rarr;</a></p>
     </div>
   </section>
 
@@ -50,6 +60,7 @@ const tools = [
           <div class="location-card">
             <strong>{t.name}, NC</strong>
             <p>{t.blurb}</p>
+            <a class="text-link" href={`/${t.slug}/homes-for-sale/`}>Homes in {t.name} &rarr;</a>
             <a class="text-link" href={`/${t.slug}/`}>Explore {t.name} &rarr;</a>
           </div>
         ))}

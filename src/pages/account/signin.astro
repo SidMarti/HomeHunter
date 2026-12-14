@@ -4,11 +4,14 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 ---
 <Base title="Sign In" description="Sign in to your House Hunt account.">
   <meta slot="head" name="robots" content="noindex" />
-  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Sign in' }]} />
-  <section class="page-hero section-pad-sm"><div class="container"><p class="eyebrow">Account</p><h1>Sign in</h1></div></section>
-  <section class="page-section">
-    <div class="page-container hh-auth">
-      <form class="contact-form contact-form-card" id="signin" novalidate>
+  <section class="hv-authwrap">
+    <div class="hv-authcard">
+      <h1 class="hv-authtitle">Welcome to House Hunt</h1>
+      <div class="hv-authtabs" role="tablist" aria-label="Account">
+        <a href="/account/signin/" role="tab" aria-selected="true">Sign in</a>
+        <a href="/account/signup/" role="tab" aria-selected="false">New account</a>
+      </div>
+      <form class="contact-form hv-authform" id="signin" novalidate>
         <label for="si-email">Email<input type="email" id="si-email" name="email" autocomplete="email" required /></label>
         <label for="si-pw">Password<input type="password" id="si-pw" name="password" autocomplete="current-password" required /></label>
         <button class="btn btn-primary" type="submit">Sign in</button>

@@ -39,9 +39,8 @@ const fmt = (n: number) => '$' + n.toLocaleString('en-US');
     <div class="hh-map-pane"><div id="map" aria-label="Map of homes"></div></div>
     <div class="hh-list-pane" id="list-pane">
       <div class="hh-list-head">
-        <h1>{heading}</h1>
-        <p id="count" aria-live="polite"></p>
-        {site.showSampleListings && <p class="hh-pending">Sample homes for design review only. These are not real listings.</p>}
+        <div class="hh-list-title"><h1>{heading}</h1><p id="count" aria-live="polite"></p></div>
+        {site.showSampleListings && <p class="hh-pending">Sample homes only. Not real listings.</p>}
       </div>
       <div id="results" class="hh-results"></div>
       <div id="empty" class="hh-empty" hidden>

@@ -1,20 +1,48 @@
 ---
 import site from '../data/site.json';
 import towns from '../data/towns.json';
+
+const path = Astro.url.pathname;
 const tel = site.phone.replace(/\D/g, '');
 const hasPhone = tel.length >= 10;
+
+const tabs = [
+  { label: 'Home', href: '/' },
+  { label: 'Search Homes', href: '/homes/' },
+  ...towns.map((t) => ({ label: t.name, href: `/${t.slug}/` })),
+  { label: 'New Construction', href: '/new-construction/' },
+  { label: 'Home Value', href: '/tools/home-value/' },
+  { label: 'Calculator', href: '/tools/mortgage-calculator/' },
+  { label: 'Saved', href: '/saved/', saved: true },
+];
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
-<header class="site-header" data-header>
-  <div class="container nav-wrap">
-    <a class="brand hh-brand" href="/" aria-label={`${site.brand} home`}>House<span>Hunt</span></a>
-    <nav class="main-nav" data-nav aria-label="Main navigation">
-      <a href="/homes/">Search Homes</a>
-      {towns.map((t) => <a href={`/${t.slug}/`}>{t.name}</a>)}
-      <a href="/new-construction/">New Construction</a>
-      <a href="/tools/home-value/">Home Value</a>
-      <a href="/saved/" class="hh-saved-link">Saved <span class="hh-saved-count" data-saved-count hidden></span></a>
-    </nav>
-    {hasPhone ? <a class="nav-phone" href={`tel:+1${tel}`}>{site.phone}</a> : <a class="nav-phone" href="/tools/home-value/">Get in touch</a>}
-    <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-nav-toggle><span></span><span></span><span></span></button>
+<header class="hh-header">
+  <div class="hh-topbar">
+    <div class="container hh-topbar-inner">
+      <a class="hh-brand" href="/" aria-label={`${site.brand} home`}>House<span>Hunt</span></a>
+      {hasPhone
+        ? <a class="hh-phone" href={`tel:+1${tel}`}>{site.phone}</a>
+        : <a class="hh-phone" href="/tools/home-value/">Get in touch</a>}
+    </div>
   </div>
+  <nav class="hh-tabs" aria-label="Main">
+    <div class="container hh-tabs-inner" data-tabs>
+      {tabs.map((t) => (
+        <a class="hh-tab" href={t.href} aria-current={isActive(t.href) ? 'page' : undefined}>
+          {t.label}
+          {t.saved && <span class="hh-saved-count" data-saved-count hidden></span>}
+        </a>
+      ))}
+    </div>
+  </nav>
 </header>
+<script is:inline>
+  // Keep the active tab in view when the tab bar scrolls sideways on small screens.
+  (function () {
+    var bar = document.querySelector('[data-tabs]');
+    var cur = bar && bar.querySelector('[aria-current="page"]');
+    if (!bar || !cur) return;
+    bar.scrollLeft = Math.max(0, cur.offsetLeft - (bar.clientWidth - cur.offsetWidth) / 2);
+  })();
+</script>

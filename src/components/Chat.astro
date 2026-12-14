@@ -1,0 +1,104 @@
+---
+// Floating AI helper. Works without AI too: the big buttons are plain links when the AI is not switched on.
+const starters = [
+  { label: 'Find a home', ask: 'Help me find a home to buy.', href: '/homes/' },
+  { label: 'What will it cost?', ask: 'Help me understand what buying a home will really cost me each month and at closing.', href: '/tools/mortgage-calculator/' },
+  { label: 'Sell my home', ask: 'I want to sell my home. What do I keep, and what should I do first?', href: '/tools/seller-net/' },
+  { label: 'Help with financing', ask: 'I need help understanding financing and loans.', href: '/financing/' },
+  { label: 'Talk to a real agent', href: '/find-a-realtor/' },
+];
+---
+<div class="hh-chat" data-chat>
+  <button class="hh-chat-open" type="button" aria-label="Open the House Hunt helper" data-chat-open aria-expanded="false" aria-controls="hh-chat-panel">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+    <span>Need help?</span>
+  </button>
+
+  <section class="hh-chat-panel" id="hh-chat-panel" role="dialog" aria-label="House Hunt helper" hidden>
+    <header class="hh-chat-head">
+      <div><strong>House Hunt Helper</strong><span>AI assistant</span></div>
+      <button type="button" class="hh-chat-close" data-chat-close aria-label="Close helper">Close</button>
+    </header>
+    <div class="hh-chat-log" data-chat-log role="log" aria-live="polite">
+      <div class="hh-msg bot">Hi! I can help you find things on this site. What would you like to do?</div>
+      <div class="hh-starters" data-chat-starters>
+        {starters.map((s) => (
+          <button type="button" class="hh-starter" data-ask={s.ask || ''} data-href={s.href}>{s.label}</button>
+        ))}
+      </div>
+    </div>
+    <form class="hh-chat-form" data-chat-form>
+      <label class="sr-only" for="hh-chat-input">Type your question</label>
+      <input id="hh-chat-input" name="q" type="text" maxlength="500" placeholder="Type your question here" autocomplete="off" />
+      <button type="submit" class="hh-chat-send">Send</button>
+    </form>
+    <p class="hh-chat-note">AI helper. It can make mistakes and is not legal or financial advice. Please do not type personal details here.</p>
+  </section>
+</div>
+
+<script is:inline define:vars={{ starters }}>
+  (function () {
+    var root = document.querySelector('[data-chat]'); if (!root) return;
+    var openBtn = root.querySelector('[data-chat-open]'), panel = root.querySelector('.hh-chat-panel');
+    var log = root.querySelector('[data-chat-log]'), form = root.querySelector('[data-chat-form]'), input = form.querySelector('input');
+    var startersEl = root.querySelector('[data-chat-starters]');
+    var history = []; try { history = JSON.parse(sessionStorage.getItem('hh.chat') || '[]'); } catch (e) {}
+    var busy = false;
+
+    function esc(s) { return s.replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function fmt(text) {
+      var h = esc(text).replace(/\[([^\]]{1,80})\]\((\/[^)\s]{0,120})\)/g, function (m, label, path) {
+        if (path.indexOf('//') === 0) return label;
+        return '<a class="hh-chat-link" href="' + path + '">' + label + '</a>';
+      });
+      return h.replace(/\*\*([^*]{1,80})\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+    }
+    function add(role, text, html) {
+      var d = document.createElement('div'); d.className = 'hh-msg ' + role;
+      if (html) d.innerHTML = html; else if (role === 'bot') d.innerHTML = fmt(text); else d.textContent = text;
+      log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+    }
+    function save() { try { sessionStorage.setItem('hh.chat', JSON.stringify(history.slice(-12))); } catch (e) {} }
+    function linksHtml() {
+      return starters.map(function (s) { return '<a class="hh-chat-link" href="' + s.href + '">' + esc(s.label) + '</a>'; }).join(' ');
+    }
+
+    function show() {
+      panel.hidden = false; openBtn.setAttribute('aria-expanded', 'true'); root.classList.add('is-open');
+      if (history.length && !log.querySelector('.hh-msg.user')) {
+        startersEl.hidden = true;
+        history.forEach(function (m) { add(m.role === 'user' ? 'user' : 'bot', m.content); });
+      }
+      setTimeout(function () { input.focus(); }, 50);
+    }
+    function hide() { panel.hidden = true; openBtn.setAttribute('aria-expanded', 'false'); root.classList.remove('is-open'); openBtn.focus(); }
+    openBtn.addEventListener('click', function () { panel.hidden ? show() : hide(); });
+    root.querySelector('[data-chat-close]').addEventListener('click', hide);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) hide(); });
+
+    async function send(text) {
+      if (busy || !text.trim()) return;
+      busy = true; startersEl.hidden = true;
+      add('user', text); history.push({ role: 'user', content: text }); save();
+      var wait = add('bot', 'Thinking...'); wait.classList.add('is-wait');
+      try {
+        var res = await fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-12) }) });
+        var d = await res.json().catch(function () { return {}; });
+        wait.remove();
+        if (res.ok && d.reply) { add('bot', d.reply); history.push({ role: 'assistant', content: d.reply }); save(); }
+        else if (res.status === 429) add('bot', 'You have asked a lot today. Please come back tomorrow, or use these:', 'You have asked a lot today. Please come back tomorrow, or use these:<div class="hh-links">' + linksHtml() + '</div>');
+        else add('bot', '', 'My chat is not turned on right now. These buttons will take you where you need to go:<div class="hh-links">' + linksHtml() + '</div>');
+      } catch (e) {
+        wait.remove(); add('bot', '', 'I could not connect. These buttons will take you where you need to go:<div class="hh-links">' + linksHtml() + '</div>');
+      }
+      busy = false; input.focus();
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); var v = input.value; input.value = ''; send(v); });
+    startersEl.addEventListener('click', function (e) {
+      var b = e.target.closest('.hh-starter'); if (!b) return;
+      var ask = b.getAttribute('data-ask');
+      if (!ask) { location.href = b.getAttribute('data-href'); return; }
+      send(ask);
+    });
+  })();
+</script>

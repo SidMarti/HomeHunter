@@ -104,3 +104,12 @@ Until these are set, "Forgot password" says email is not set up, and nothing is 
 ## Before launch
 
 Keep `LAUNCH_CHECKLIST.md` up to date and run `npm run prelaunch` to list what is still open.
+
+## AI helper (chat)
+
+- A "Need help?" button on every page opens a simple chat. Big starter buttons (Find a home, What will it cost, Sell my home, Financing, Talk to a real agent) work even if the AI is off; they become plain links.
+- The AI is Claude, called from `worker/chat.js`. It can search the sample homes, estimate a monthly payment and estimate a seller's net, and it links to pages on this site only. It does not collect personal details and does not store conversations.
+- Turn it on: in Cloudflare Workers > homehunter > Settings > Variables and Secrets add `ANTHROPIC_API_KEY` (Secret) from console.anthropic.com. Optional: `CHAT_MODEL` (default `claude-haiku-5-5`), `CHAT_PER_PERSON_DAILY` (default 40 messages), `CHAT_DAILY_LIMIT` (default 1000 messages for the whole site).
+- Run `migrations/0006_chat_usage.sql` once in D1 (daily message counts only, for the cost caps).
+- Set a monthly spending limit on the Anthropic account so a surprise can never get expensive.
+- The assistant's rules (fair housing, no legal/financial advice, no invented listings) live in the `SYSTEM` prompt in `worker/chat.js`. Have your broker or attorney read it before launch.

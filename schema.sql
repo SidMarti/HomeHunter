@@ -64,3 +64,9 @@ CREATE TABLE IF NOT EXISTS email_tokens (
   used_at TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_email_tokens_user ON email_tokens(user_id, kind, created_at);
+CREATE TABLE IF NOT EXISTS chat_usage (
+  day TEXT NOT NULL,
+  who TEXT NOT NULL,
+  count INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, who)
+);

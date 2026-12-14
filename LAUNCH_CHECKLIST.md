@@ -17,6 +17,14 @@ Anything marked **ASK** is something Claude should raise with Sid again before l
 - [x] `migrations/0003_accounts.sql`
 - [ ] `migrations/0004_listing_stats.sql` (listing views and saves)
 - [ ] `migrations/0005_email.sql`
+- [ ] `migrations/0006_chat_usage.sql` (AI helper daily caps)
+
+## AI helper
+- [ ] Add `ANTHROPIC_API_KEY` (Secret) in Cloudflare; set a monthly spending limit in the Anthropic console.
+- [ ] Broker/attorney read the assistant's rules in `worker/chat.js` (fair housing, no legal or financial advice).
+- [ ] Add the AI helper and "conversations are not stored" to the Privacy page.
+- [ ] Test it with real questions on a phone; confirm it never invents homes or quotes rates.
+- [ ] Switch it to real listings when the MLS feed replaces the sample homes (`search_homes` in `worker/chat.js`).
 
 ## Legal and compliance (needs broker and an NC real estate attorney)
 - [ ] **ASK:** Broker-in-charge approval for the site and for taking leads.
@@ -56,6 +64,7 @@ Anything marked **ASK** is something Claude should raise with Sid again before l
 - [ ] Submit the sitemap in Google Search Console.
 
 ## Later (not blockers)
+- [ ] More AI: make the site findable by AI assistants (structured data, llms.txt), an AI-readable data feed / MCP endpoint, AI tools for realtors.
 - [ ] Agent accounts and a lead dashboard.
 - [ ] Agent-facing lead marketplace (only after legal sign-off).
 - [ ] Bank/lender partnership (the bank owner): needs attorney review first.

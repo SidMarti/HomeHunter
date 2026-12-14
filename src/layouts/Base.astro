@@ -3,6 +3,7 @@ const v = Date.now().toString(36);
 import site from '../data/site.json';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Chat from '../components/Chat.astro';
 
 interface Props {
   title: string;
@@ -39,6 +40,7 @@ const fullTitle = title === site.brand ? `${site.brand} | ${site.tagline}` : `${
     <Header />
     <main id="main"><slot /></main>
     <Footer />
+    <Chat />
     <script>
       import { initSaved } from '../lib/saved.js';
       import { initCardStats } from '../lib/cardStats.js';

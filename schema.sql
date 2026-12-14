@@ -8,7 +8,8 @@ CREATE TABLE IF NOT EXISTS leads (
   intent TEXT,
   town TEXT,
   neighborhood TEXT,
-  source_url TEXT
+  source_url TEXT,
+  details TEXT
 );
 
 CREATE TABLE IF NOT EXISTS consents (

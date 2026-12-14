@@ -23,6 +23,9 @@ export async function handleLead(ctx) {
     town: clean(data.town, 60),
     neighborhood: clean(data.neighborhood, 80),
     sourceUrl: clean(data.sourceUrl, 500),
+    details: data.details && typeof data.details === 'object' && !Array.isArray(data.details)
+      ? JSON.stringify(Object.fromEntries(Object.entries(data.details).slice(0, 10).map(([k, v]) => [clean(k, 40), clean(v, 120)])))
+      : '',
   };
   if (!lead.name || !/^\S+@\S+\.\S+$/.test(lead.email) || lead.phone.replace(/\D/g, '').length < 10) {
     return json({ error: 'invalid' }, 400);
@@ -50,10 +53,20 @@ export async function handleLead(ctx) {
   const ua = clean(request.headers.get('User-Agent'), 300);
 
   if (env.DB) {
-    const res = await env.DB.prepare(
-      `INSERT INTO leads (created_at, name, email, phone, address, intent, town, neighborhood, source_url)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
-    ).bind(now, lead.name, lead.email, lead.phone, lead.address, lead.intent, lead.town, lead.neighborhood, lead.sourceUrl).run();
+    let res;
+    try {
+      res = await env.DB.prepare(
+        `INSERT INTO leads (created_at, name, email, phone, address, intent, town, neighborhood, source_url, details)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      ).bind(now, lead.name, lead.email, lead.phone, lead.address, lead.intent, lead.town, lead.neighborhood, lead.sourceUrl, lead.details).run();
+    } catch (err) {
+      // Database not migrated yet (no "details" column): save the lead without it rather than lose it.
+      if (!/no such column|has no column/i.test(String(err))) throw err;
+      res = await env.DB.prepare(
+        `INSERT INTO leads (created_at, name, email, phone, address, intent, town, neighborhood, source_url)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      ).bind(now, lead.name, lead.email, lead.phone, lead.address, lead.intent, lead.town, lead.neighborhood, lead.sourceUrl).run();
+    }
     const leadId = res.meta?.last_row_id;
     await env.DB.prepare(
       `INSERT INTO consents (lead_id, created_at, consent_text, source_url, ip, user_agent) VALUES (?, ?, ?, ?, ?, ?)`

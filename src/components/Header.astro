@@ -3,8 +3,6 @@ import site from '../data/site.json';
 import towns from '../data/towns.json';
 
 const path = Astro.url.pathname;
-const tel = site.phone.replace(/\D/g, '');
-const hasPhone = tel.length >= 10;
 
 const tabs = [
   { label: 'Home', href: '/' },
@@ -21,9 +19,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   <div class="hh-topbar">
     <div class="container hh-topbar-inner">
       <a class="hh-brand" href="/" aria-label={`${site.brand} home`}>House<span>Hunt</span></a>
-      {hasPhone
-        ? <a class="hh-phone" href={`tel:+1${tel}`}>{site.phone}</a>
-        : <a class="hh-phone" href="/tools/home-value/">Get in touch</a>}
+      <a class="hh-cta" href="/find-a-realtor/">Find a Local Realtor</a>
     </div>
   </div>
   <nav class="hh-tabs" aria-label="Main">

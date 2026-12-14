@@ -7,6 +7,10 @@ interface Props {
   askAddress?: boolean;
   town?: string;
   neighborhood?: string;
+  /** Extra dropdown questions, saved with the lead as "details". */
+  extras?: { name: string; label: string; options: string[] }[];
+  /** true = consent text says the visitor's info may be shared with independent agents. */
+  sharing?: boolean;
 }
 const {
   intent = 'general',
@@ -15,9 +19,14 @@ const {
   askAddress = false,
   town = '',
   neighborhood = '',
+  extras = [],
+  sharing = false,
 } = Astro.props;
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY;
-const consentText = `By checking this box, I agree that ${site.brokerage} and its agents may contact me by phone, text (including automated dialing or messaging) and email at the details above about real estate services. Consent is not a condition of any purchase or service. Message and data rates may apply. Reply STOP to opt out of texts.`;
+const tail = 'Consent is not a condition of any purchase or service. Message and data rates may apply. Reply STOP to opt out of texts.';
+const consentText = sharing
+  ? `By checking this box, I agree that ${site.brand}, operated by ${site.brokerage}, may share my information with independent real estate agents and brokerages, and that they and ${site.brokerage} may contact me by phone, text (including automated dialing or messaging) and email at the details above about my real estate request. ${tail}`
+  : `By checking this box, I agree that ${site.brokerage} and its agents may contact me by phone, text (including automated dialing or messaging) and email at the details above about real estate services. ${tail}`;
 const formId = `lead-${intent}-${Math.random().toString(36).slice(2, 7)}`;
 ---
 <form class="lead-form contact-form contact-form-card" id={formId} data-intent={intent} data-town={town} data-neighborhood={neighborhood} novalidate>
@@ -31,6 +40,14 @@ const formId = `lead-${intent}-${Math.random().toString(36).slice(2, 7)}`;
   <label for={`${formId}-phone`}>Phone
     <input type="tel" id={`${formId}-phone`} name="phone" autocomplete="tel" required />
   </label>
+  {extras.map((x) => (
+    <label for={`${formId}-${x.name}`}>{x.label}
+      <select id={`${formId}-${x.name}`} name={x.name} data-extra required>
+        <option value="">Select</option>
+        {x.options.map((o) => <option value={o}>{o}</option>)}
+      </select>
+    </label>
+  ))}
   {askAddress && (
     <label for={`${formId}-addr`}>Property address
       <input type="text" id={`${formId}-addr`} name="address" autocomplete="street-address" required />
@@ -69,6 +86,7 @@ const formId = `lead-${intent}-${Math.random().toString(36).slice(2, 7)}`;
         consent: true,
         consentText: form.querySelector('[data-consent-text]')!.textContent,
         turnstile: fd.get('cf-turnstile-response') || '',
+        details: Object.fromEntries([...form.querySelectorAll('select[data-extra]')].map((el) => [el.name, el.value])),
       };
       try {
         const res = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });

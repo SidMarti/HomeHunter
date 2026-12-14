@@ -19,6 +19,7 @@ export function cardHTML(l) {
     <p class="hh-facts"><b>${l.beds}</b> bd<i></i><b>${l.baths}</b> ba<i></i><b>${num(l.sqft)}</b> sqft</p>
     <p class="hh-addr">${l.address}</p>
     <p class="hh-meta">${townName(l.town)} · ${l.type}</p>
+    <p class="hh-card-stats" data-card-stats="${l.id}" hidden></p>
   </a>
 </article>`;
 }

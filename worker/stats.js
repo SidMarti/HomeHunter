@@ -20,6 +20,12 @@ export async function handleStats({ request, env }) {
   const url = new URL(request.url);
   const now = new Date().toISOString();
   try {
+    if (request.method === 'GET' && url.pathname === '/api/listing-stats/all') {
+      const { results } = await env.DB.prepare('SELECT listing_id, first_seen, views, saves FROM listing_stats').all();
+      const out = Object.fromEntries([...KNOWN].map((id) => [id, { days: 0, views: 0, saves: 0 }]));
+      for (const r of results) if (KNOWN.has(r.listing_id)) out[r.listing_id] = shape(r);
+      return json(out);
+    }
     if (request.method === 'GET') {
       const id = url.searchParams.get('id') || '';
       if (!KNOWN.has(id)) return json({ error: 'not_found' }, 404);

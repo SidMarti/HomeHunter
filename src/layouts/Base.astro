@@ -41,7 +41,9 @@ const fullTitle = title === site.brand ? `${site.brand} | ${site.tagline}` : `${
     <Footer />
     <script>
       import { initSaved } from '../lib/saved.js';
+      import { initCardStats } from '../lib/cardStats.js';
       initSaved();
+      initCardStats();
     </script>
   </body>
 </html>

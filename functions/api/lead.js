@@ -42,6 +42,9 @@ export async function onRequestPost(ctx) {
     if (!out.success) return json({ error: 'captcha_failed' }, 400);
   }
 
+  // Never accept a lead we have nowhere to store
+  if (!env.DB && !env.CRM_WEBHOOK_URL) return json({ error: 'not_configured' }, 503);
+
   const now = new Date().toISOString();
   const ip = request.headers.get('CF-Connecting-IP') || '';
   const ua = clean(request.headers.get('User-Agent'), 300);

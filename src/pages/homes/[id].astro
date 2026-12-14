@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import site from '../../data/site.json';
-import listings from '../../data/listings.sample.json';
+import listings, { isRecords } from '../../data/listings.js';
 import { art } from '../../lib/homeArt.js';
 import { cardHTML } from '../../lib/card.js';
 import { money, num, fullAddress, townName, hoodName } from '../../lib/format.js';
@@ -16,16 +16,30 @@ const town = townName(l.town);
 const hood = hoodName(l.town, l.neighborhood);
 const similar = listings.filter((x) => x.id !== l.id && x.town === l.town).slice(0, 3);
 const labels = ['Front', 'Backyard', 'Kitchen', 'Living room'];
-const facts: [string, string][] = [
-  ['Type', l.type],
-  ['Year built', String(l.yearBuilt)],
-  ['Lot', l.lotAcres ? `${l.lotAcres} acres` : 'n/a'],
-  ['HOA', l.hoaMonthly ? `${money(l.hoaMonthly)}/mo` : 'None listed'],
-  ['Days on market', String(l.daysOnMarket)],
-  ['Status', l.status],
-];
+const sold = l.soldDate ? new Date(l.soldDate + 'T12:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
+const ppsf = l.sqft ? Math.round(l.price / l.sqft) : null;
+const vsAssessed = l.assessedAtSale ? Math.round((l.price / l.assessedAtSale - 1) * 100) : null;
+const facts: [string, string][] = l.record
+  ? [
+      ['Sold', `${sold} for ${money(l.price)}`],
+      ...(ppsf ? [['Price per sq ft', money(ppsf)] as [string, string]] : []),
+      ...(l.assessedAtSale ? [['County assessed value', `${money(l.assessedAtSale)} (sold ${Math.abs(vsAssessed!)}% ${vsAssessed! >= 0 ? 'above' : 'below'} it)`] as [string, string]] : []),
+      ['Heated area', `${num(l.sqft)} sq ft`],
+      ['Year built', String(l.yearBuilt)],
+      ['Lot', l.lotAcres ? `${l.lotAcres} acres` : 'n/a'],
+      ['Type', l.type],
+      ['ZIP', l.zip || 'n/a'],
+    ]
+  : [
+      ['Type', l.type],
+      ['Year built', String(l.yearBuilt)],
+      ['Lot', l.lotAcres ? `${l.lotAcres} acres` : 'n/a'],
+      ['HOA', l.hoaMonthly ? `${money(l.hoaMonthly)}/mo` : 'None listed'],
+      ['Days on market', String(l.daysOnMarket)],
+      ['Status', l.status],
+    ];
 ---
-<Base title={`${l.address}, ${town} NC`} description={`${l.beds} bed, ${l.baths} bath ${l.type.toLowerCase()} in ${town}, NC.`}>
+<Base title={`${l.address}, ${town} NC`} description={l.record ? `${l.address}, ${town}, NC: sold ${sold} for ${money(l.price)}. ${num(l.sqft)} sq ft ${l.type.toLowerCase()} built in ${l.yearBuilt}.` : `${l.beds} bed, ${l.baths} bath ${l.type.toLowerCase()} in ${town}, NC.`}>
   <Breadcrumbs items={[
     { name: 'Home', href: '/' },
     { name: 'Search homes', href: '/homes/' },
@@ -35,24 +49,25 @@ const facts: [string, string][] = [
   <section class="hh-detail">
     <div class="container">
       {l.demo && <p class="hh-pending">Sample listing only. Not a real home.</p>}
+      {l.record && <p class="hh-pending">Sold on {sold}. This home is not for sale. Details come from Wake County public records.</p>}
 
       <div class="hh-gallery">
-        <div class="hh-gallery-main" set:html={art(l.id, 0, `Sample illustration of ${l.address}`)} />
+        <div class="hh-gallery-main" set:html={art(l.id, 0, `Illustration of ${l.address}`)} />
         {[1, 2, 3].map((v) => (
           <div class="hh-gallery-thumb">
-            <div set:html={art(l.id, v, `${labels[v]} (sample)`)} />
+            <div set:html={art(l.id, v, `${labels[v]} (illustration)`)} />
             <span>{labels[v]}</span>
           </div>
         ))}
-        <span class="hh-gallery-note">Sample illustrations, not photos</span>
+        <span class="hh-gallery-note">{l.record ? 'Illustrations. No photos are available for public records.' : 'Sample illustrations, not photos'}</span>
       </div>
 
       <div class="hh-detail-grid">
         <div>
           <div class="hh-detail-head">
             <div>
-              <p class="hh-detail-price">{money(l.price)}</p>
-              <p class="hh-detail-facts"><b>{l.beds}</b> bd <i></i> <b>{l.baths}</b> ba <i></i> <b>{num(l.sqft)}</b> sqft</p>
+              <p class="hh-detail-price">{money(l.price)}{l.record && <small class="hh-sold-tag"> Sold {sold}</small>}</p>
+              <p class="hh-detail-facts">{l.beds != null && <><b>{l.beds}</b> bd <i></i> <b>{l.baths}</b> ba <i></i></>}<b>{num(l.sqft)}</b> sqft <i></i> Built <b>{l.yearBuilt}</b></p>
               <h1 class="hh-detail-addr">{fullAddress(l)}</h1>
               {hood && <p class="hh-detail-hood"><a href={`/${l.town}/neighborhoods/${l.neighborhood}/`}>{hood}</a> · <a href={`/${l.town}/homes-for-sale/`}>More homes in {town}</a></p>}
             </div>
@@ -60,7 +75,7 @@ const facts: [string, string][] = [
           </div>
           <p class="hh-stats" data-stats={l.id} hidden aria-label="Activity on House Hunt"></p>
 
-          <h2>About this home</h2>
+          <h2>{l.record ? 'About this sale' : 'About this home'}</h2>
           <p>{l.description}</p>
 
           <h2>Facts and features</h2>
@@ -69,8 +84,8 @@ const facts: [string, string][] = [
           </tbody></table>
           <ul class="check-list">{l.features.map((f) => <li>{f}</li>)}</ul>
 
-          <h2>Estimated monthly payment</h2>
-          <form class="hh-pay" id="pay" data-price={l.price} data-hoa={l.hoaMonthly} onsubmit="return false">
+          <h2>{l.record ? 'What the payment would be at this price' : 'Estimated monthly payment'}</h2>
+          <form class="hh-pay" id="pay" data-price={l.price} data-hoa={l.hoaMonthly ?? 0} onsubmit="return false">
             <label>Down payment (%)<input type="number" name="down" value="10" min="0" max="100" step="0.5" /></label>
             <label>Interest rate (%)<input type="number" name="rate" value="6.5" min="0" step="0.05" /></label>
             <label>Property tax (% per year)<input type="number" name="tax" value="0.9" min="0" step="0.01" /></label>
@@ -78,18 +93,29 @@ const facts: [string, string][] = [
           </form>
           <p class="hh-pay-total"><strong id="pay-total">&mdash;</strong> <span>per month, 30-year fixed. Estimate only.</span></p>
 
-          <h2>Listing details</h2>
-          <p class="hh-pending">Listing courtesy of {site.mlsName}. MLS attribution and the required IDX disclaimer will appear here once your feed is connected.</p>
+          {l.record ? (
+            <>
+              <h2>Where this comes from</h2>
+              <p class="hh-pending">Sale price, date, size, year built and lot come from Wake County Tax Administration public records (qualified sales). Bedrooms, baths and photos are not in public records. This is not a listing and is not an MLS record.</p>
+            </>
+          ) : (
+            <>
+              <h2>Listing details</h2>
+              <p class="hh-pending">Listing courtesy of {site.mlsName}. MLS attribution and the required IDX disclaimer will appear here once your feed is connected.</p>
+            </>
+          )}
         </div>
 
         <aside class="hh-detail-side">
-          <LeadForm intent="tour-request" town={l.town} neighborhood={l.neighborhood} heading="Request a tour" button="Request tour" />
+          {l.record
+            ? <LeadForm intent="sold-home-inquiry" town={l.town} neighborhood={l.neighborhood} heading="Curious about this area?" button="Ask a local agent" />
+            : <LeadForm intent="tour-request" town={l.town} neighborhood={l.neighborhood} heading="Request a tour" button="Request tour" />}
         </aside>
       </div>
 
       {similar.length > 0 && (
         <>
-          <h2>More homes in {town}</h2>
+          <h2>{l.record ? `More recent sales in ${town}` : `More homes in ${town}`}</h2>
           <div class="hh-results hh-results-static" set:html={similar.map(cardHTML).join('')} />
         </>
       )}

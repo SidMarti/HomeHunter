@@ -113,3 +113,10 @@ Keep `LAUNCH_CHECKLIST.md` up to date and run `npm run prelaunch` to list what i
 - Run `migrations/0006_chat_usage.sql` once in D1 (daily message counts only, for the cost caps).
 - Set a monthly spending limit on the Anthropic account so a surprise can never get expensive.
 - The assistant's rules (fair housing, no legal/financial advice, no invented listings) live in the `SYSTEM` prompt in `worker/chat.js`. Have your broker or attorney read it before launch.
+
+## Real local data (Wake County recent sales)
+
+- The site currently shows **recently sold homes from Wake County public records** (`dataset: "records"` in `src/data/site.json`). They are labeled "Sold" and "not for sale". Photos are illustrations. There are no beds or baths or map pins, because the county file does not include them.
+- Refresh: download `Qualified_Sales_Past_24Months.xlsx` from https://services.wake.gov/realdata_extracts/ then run `python3 scripts/import_wake_sales.py path/to/file.xlsx 60` (needs `pip install openpyxl`). It writes `src/data/listings.records.json` (60 most recent sales each for Cary, Apex and Raleigh, one per parcel). No owner names are in the file or the output.
+- To go back to the demo homes, set `"dataset": "sample"`. When the MLS feed is ready, add an `mls` dataset in `src/data/listings.js` and set `"dataset": "mls"`.
+- Map pins need coordinates. Geocode the addresses (for example with the US Census geocoder) and fill `lat`/`lng`; the map turns on by itself once any home has coordinates.

@@ -1,6 +1,6 @@
 // Real first-party counts per listing: days on House Hunt, views, saves.
 // Nothing is faked or padded. If the table is missing the API says so and the page hides the line.
-import listings from '../src/data/listings.sample.json';
+import listings from '../src/data/listings.js';
 
 // Only count activity for listings that exist on the site. When the MLS feed replaces the sample data,
 // load the live listing IDs here instead.

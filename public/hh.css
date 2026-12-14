@@ -323,3 +323,11 @@ html{scroll-padding-top:calc(var(--hh-header-h) + 8px)}
   .hh-chat-open{padding:15px}
   .hh-chat-panel{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;border-radius:0}
 }
+
+/* Sold records and no-map layout */
+.hh-badge.is-sold{background:#5b6472}
+.hh-search[data-nomap] .hh-map-pane,.hh-search[data-nomap] .hh-viewtoggle{display:none}
+.hh-search[data-nomap] .hh-search-body{display:block;overflow-y:auto}
+.hh-search[data-nomap] .hh-list-pane{overflow:visible;border-left:0;max-width:1240px;margin:0 auto}
+.hh-search[data-nomap] .hh-results{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.hh-sold-tag{display:block;font-size:.9rem;font-weight:700;color:var(--muted);margin-top:2px}

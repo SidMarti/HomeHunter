@@ -1,12 +1,12 @@
 ---
 import towns from '../data/towns.json';
-import site from '../data/site.json';
+import { notice, defaultHeading, hasCoords, hasBeds } from '../data/listings.js';
 interface Props { defaultTown?: string; heading?: string }
-const { defaultTown = '', heading = 'Homes for sale' } = Astro.props;
+const { defaultTown = '', heading = defaultHeading } = Astro.props;
 const prices = [200000, 300000, 400000, 500000, 600000, 800000, 1000000];
 const fmt = (n: number) => '$' + n.toLocaleString('en-US');
 ---
-<section class="hh-search" data-view="list" data-default-town={defaultTown}>
+<section class="hh-search" data-view="list" data-default-town={defaultTown} data-nomap={hasCoords ? undefined : 'true'}>
   <form class="hh-filters" id="filters" autocomplete="off" role="search">
     <label class="hh-sr" for="f-q">Search</label>
     <input id="f-q" type="search" name="q" placeholder="City, neighborhood or address" />
@@ -19,18 +19,18 @@ const fmt = (n: number) => '$' + n.toLocaleString('en-US');
     <select id="f-min" name="minPrice"><option value="">Min price</option>{prices.map((p) => <option value={p}>{fmt(p)}</option>)}</select>
     <label class="hh-sr" for="f-max">Maximum price</label>
     <select id="f-max" name="maxPrice"><option value="">Max price</option>{prices.slice(1).concat([1500000]).map((p) => <option value={p}>{fmt(p)}</option>)}</select>
-    <label class="hh-sr" for="f-beds">Bedrooms</label>
-    <select id="f-beds" name="beds"><option value="">Beds</option>{[1, 2, 3, 4, 5].map((n) => <option value={n}>{n}+ beds</option>)}</select>
-    <label class="hh-sr" for="f-baths">Bathrooms</label>
-    <select id="f-baths" name="baths"><option value="">Baths</option>{[1, 2, 3, 4].map((n) => <option value={n}>{n}+ baths</option>)}</select>
+    {hasBeds && <label class="hh-sr" for="f-beds">Bedrooms</label>}
+    {hasBeds && <select id="f-beds" name="beds"><option value="">Beds</option>{[1, 2, 3, 4, 5].map((n) => <option value={n}>{n}+ beds</option>)}</select>}
+    {hasBeds && <label class="hh-sr" for="f-baths">Bathrooms</label>}
+    {hasBeds && <select id="f-baths" name="baths"><option value="">Baths</option>{[1, 2, 3, 4].map((n) => <option value={n}>{n}+ baths</option>)}</select>}
     <label class="hh-sr" for="f-type">Home type</label>
     <select id="f-type" name="type"><option value="">Any type</option><option>House</option><option>Townhome</option><option>Condo</option></select>
     <label class="hh-sr" for="f-sort">Sort</label>
     <select id="f-sort" name="sort">
-      <option value="new">Newest</option>
+      <option value="new">{hasBeds ? 'Newest' : 'Most recent sale'}</option>
       <option value="priceAsc">Price: low to high</option>
       <option value="priceDesc">Price: high to low</option>
-      <option value="beds">Most bedrooms</option>
+      {hasBeds ? <option value="beds">Most bedrooms</option> : <option value="sqft">Largest first</option>}
     </select>
     <button type="button" class="hh-reset" id="reset">Reset</button>
   </form>
@@ -40,7 +40,7 @@ const fmt = (n: number) => '$' + n.toLocaleString('en-US');
     <div class="hh-list-pane" id="list-pane">
       <div class="hh-list-head">
         <div class="hh-list-title"><h1>{heading}</h1><p id="count" aria-live="polite"></p></div>
-        {site.showSampleListings && <p class="hh-pending">Sample homes only. Not real listings.</p>}
+        {notice && <p class="hh-pending">{notice}</p>}
       </div>
       <div id="results" class="hh-results"></div>
       <div id="empty" class="hh-empty" hidden>
@@ -59,7 +59,7 @@ const fmt = (n: number) => '$' + n.toLocaleString('en-US');
 <script>
   import L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
-  import listings from '../data/listings.sample.json';
+  import listings from '../data/listings.js';
   import { cardHTML } from '../lib/card.js';
   import { moneyShort, money, townName, hoodName, fullAddress, listingUrl } from '../lib/format.js';
 
@@ -68,7 +68,7 @@ const fmt = (n: number) => '$' + n.toLocaleString('en-US');
   const results = document.getElementById('results');
   const empty = document.getElementById('empty');
   const count = document.getElementById('count');
-  const FIELDS = ['q', 'town', 'minPrice', 'maxPrice', 'beds', 'baths', 'type', 'sort'];
+  const FIELDS = ['q', 'town', 'minPrice', 'maxPrice', 'beds', 'baths', 'type', 'sort'].filter((f) => form.elements[f]);
 
   // ---- map ----
   const tiles = (import.meta.env.PUBLIC_MAP_TILES as string) || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
@@ -88,8 +88,8 @@ const fmt = (n: number) => '$' + n.toLocaleString('en-US');
     if (s.town && l.town !== s.town) return false;
     if (s.minPrice && l.price < +s.minPrice) return false;
     if (s.maxPrice && l.price > +s.maxPrice) return false;
-    if (s.beds && l.beds < +s.beds) return false;
-    if (s.baths && l.baths < +s.baths) return false;
+    if (s.beds && (l.beds ?? 0) < +s.beds) return false;
+    if (s.baths && (l.baths ?? 0) < +s.baths) return false;
     if (s.type && l.type !== s.type) return false;
     if (s.q) {
       const hay = `${fullAddress(l)} ${townName(l.town)} ${hoodName(l.town, l.neighborhood)}`.toLowerCase();
@@ -98,7 +98,8 @@ const fmt = (n: number) => '$' + n.toLocaleString('en-US');
     return true;
   }
   const sorters = {
-    new: (a, b) => a.daysOnMarket - b.daysOnMarket,
+    new: (a, b) => (a.soldDate || b.soldDate ? String(b.soldDate).localeCompare(String(a.soldDate)) : a.daysOnMarket - b.daysOnMarket),
+    sqft: (a, b) => b.sqft - a.sqft,
     priceAsc: (a, b) => a.price - b.price,
     priceDesc: (a, b) => b.price - a.price,
     beds: (a, b) => b.beds - a.beds || b.price - a.price,
@@ -114,15 +115,16 @@ const fmt = (n: number) => '$' + n.toLocaleString('en-US');
 
     layer.clearLayers();
     pins.clear();
-    list.forEach((l) => {
+    list.filter((l) => l.lat != null && l.lng != null).forEach((l) => {
       const icon = L.divIcon({ className: 'hh-pin', html: `<span>${moneyShort(l.price)}</span>`, iconSize: [0, 0] });
       const m = L.marker([l.lat, l.lng], { icon }).addTo(layer);
-      m.bindPopup(`<a class="hh-popup" href="${listingUrl(l)}"><strong>${money(l.price)}</strong><br>${l.beds} bd · ${l.baths} ba<br>${l.address}</a>`);
+      m.bindPopup(`<a class="hh-popup" href="${listingUrl(l)}"><strong>${money(l.price)}</strong><br>${l.beds != null ? l.beds + ' bd · ' + l.baths + ' ba<br>' : ''}${l.address}</a>`);
       m.on('click', () => highlight(l.id, true));
       pins.set(l.id, m);
     });
-    if (fit && list.length) {
-      map.fitBounds(L.latLngBounds(list.map((l) => [l.lat, l.lng])), { padding: [50, 50], maxZoom: 13 });
+    const placed = list.filter((l) => l.lat != null && l.lng != null);
+    if (fit && placed.length) {
+      map.fitBounds(L.latLngBounds(placed.map((l) => [l.lat, l.lng])), { padding: [50, 50], maxZoom: 13 });
     }
     window.dispatchEvent(new Event('hh:refresh-saved'));
 

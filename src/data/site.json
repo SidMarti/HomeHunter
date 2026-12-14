@@ -13,5 +13,6 @@
   "showSampleListings": true,
   "emailDomain": "FILL IN: the domain you will send email from, e.g. househunt.com (not set yet)",
   "emailFrom": "FILL IN: e.g. House Hunt <hello@yourdomain.com> (must match EMAIL_FROM in Cloudflare)",
-  "leadNotifyEmail": "FILL IN: where new-lead alerts go (must match LEAD_NOTIFY_EMAIL in Cloudflare)"
+  "leadNotifyEmail": "FILL IN: where new-lead alerts go (must match LEAD_NOTIFY_EMAIL in Cloudflare)",
+  "dataset": "records"
 }

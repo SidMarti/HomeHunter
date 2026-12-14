@@ -48,6 +48,9 @@ Anything marked **ASK** is something Claude should raise with Sid again before l
 
 ## Listings and content
 - [ ] **ASK:** Start the MLS / IDX feed approval with Choice Residential (can take weeks).
+- [ ] Geocode the Wake County records (lat/lng) so the map works, or wait for the MLS feed.
+- [ ] Replace the Wake County sold records with the MLS feed (dataset `mls`).
+- [ ] (Done for now) Real sold records from Wake County are showing, labeled as sold and not for sale.
 - [ ] Replace sample listings with the feed. Update `worker/stats.js` to accept real listing IDs.
 - [ ] Add the MLS name and required IDX disclaimer (`mlsName`, `idxDisclaimer`).
 - [ ] Turn off `showSampleListings`.

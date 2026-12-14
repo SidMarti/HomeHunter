@@ -2,12 +2,14 @@
 import Base from '../../layouts/Base.astro';
 import Search from '../../components/Search.astro';
 import towns from '../../data/towns.json';
+import { isRecords } from '../../data/listings.js';
 
 export function getStaticPaths() {
   return towns.map((t) => ({ params: { town: t.slug }, props: { town: t } }));
 }
 const { town } = Astro.props;
+const label = isRecords ? 'Recently sold homes' : 'Homes for sale';
 ---
-<Base title={`Homes for Sale in ${town.name}, NC`} description={`Search homes for sale in ${town.name}, NC with filters and a map.`}>
-  <Search defaultTown={town.slug} heading={`Homes for sale in ${town.name}`} />
+<Base title={`${label} in ${town.name}, NC`} description={isRecords ? `Recent home sales in ${town.name}, NC from public records, with prices, sizes and sale dates.` : `Search homes for sale in ${town.name}, NC with filters and a map.`}>
+  <Search defaultTown={town.slug} heading={`${label} in ${town.name}`} />
 </Base>

@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import LeadForm from '../components/LeadForm.astro';
 import site from '../data/site.json';
 import towns from '../data/towns.json';
-import listings from '../data/listings.sample.json';
+import listings, { notice, featuredHeading } from '../data/listings.js';
 import { cardHTML } from '../lib/card.js';
 
 const schema = {
@@ -44,8 +44,8 @@ const tools = [
     <div class="page-container">
       <div class="section-header">
         <p class="eyebrow section-eyebrow">Featured homes</p>
-        <h2 class="section-title">Homes to start with</h2>
-        {site.showSampleListings && <p class="hh-pending" style="margin-top:1rem">Sample homes only. Not real listings.</p>}
+        <h2 class="section-title">{featuredHeading}</h2>
+        {notice && <p class="hh-pending" style="margin-top:1rem">{notice}</p>}
       </div>
       <div class="hh-results hh-results-static" set:html={listings.slice(0, 6).map(cardHTML).join('')} />
       <p class="section-footer-link"><a class="section-text-link" href="/homes/">See all homes &rarr;</a></p>

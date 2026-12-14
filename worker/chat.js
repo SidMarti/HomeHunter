@@ -1,7 +1,7 @@
 // AI helper for visitors. Calls Anthropic's Messages API with a few tools that run here on the server.
 // Settings (Cloudflare): ANTHROPIC_API_KEY (secret). Optional: CHAT_MODEL, CHAT_PER_PERSON_DAILY, CHAT_DAILY_LIMIT.
 // Conversations are not stored. Only a per-day message count is kept (to control cost).
-import listings from '../src/data/listings.sample.json';
+import listings, { isRecords } from '../src/data/listings.js';
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
@@ -9,7 +9,7 @@ const json = (data, status = 200) =>
 const TOWNS = { cary: 'cary-nc', apex: 'apex-nc', raleigh: 'raleigh-nc' };
 const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
 
-const SYSTEM = `You are the House Hunt helper, a friendly assistant on a real estate website for Cary, Apex and Raleigh, North Carolina. The site is run by a licensed NC real estate agent with Choice Residential.
+const SYSTEM = () => `You are the House Hunt helper, a friendly assistant on a real estate website for Cary, Apex and Raleigh, North Carolina. The site is run by a licensed NC real estate agent with Choice Residential.
 
 Talk like a patient, kind friend. Use short, plain words and short sentences. No jargon; if you must use a real estate term, explain it in a few words. Keep answers under about 120 words. Offer one clear next step.
 
@@ -28,7 +28,7 @@ Your main job is helping people find things on the site. Always point to pages w
 - Saved homes: [Saved](/saved/); account: [Sign in](/account/signin/)
 Never use any other links.
 
-Tools: use search_homes to look up homes, estimate_payment for monthly payments and seller_net for what a seller keeps. Do the math with the tools, never in your head. The homes on the site right now are SAMPLE homes, not real listings. Say so whenever you show homes. Never invent homes, prices, facts or statistics. If you do not know, say so and point to a page or to a local agent.
+Tools: use search_homes to look up homes, estimate_payment for monthly payments and seller_net for what a seller keeps. Do the math with the tools, never in your head. ${isRecords ? 'The homes on the site right now are RECENTLY SOLD homes from Wake County public records. They are NOT for sale and are not listings. Say so whenever you show homes, and give the sold date and price. Beds and baths are not in this data. You can still point people to Find a Local Realtor to see homes that are actually for sale.' : 'The homes on the site right now are SAMPLE homes, not real listings. Say so whenever you show homes.'} Never invent homes, prices, facts or statistics. If you do not know, say so and point to a page or to a local agent.
 
 Rules:
 - You are an AI. If asked, say so. You are not a licensed agent, lawyer, lender or tax advisor. For legal, tax or financial decisions, give general information and suggest a licensed professional.
@@ -41,7 +41,7 @@ Rules:
 const TOOLS = [
   {
     name: 'search_homes',
-    description: 'Search the sample homes on House Hunt. All fields optional. Returns up to 6 matches with links.',
+    description: 'Search the homes shown on House Hunt (currently recently sold homes from public records, or samples). All fields optional. Returns up to 6 matches with links.',
     input_schema: {
       type: 'object',
       properties: {
@@ -90,10 +90,10 @@ function runTool(name, input = {}) {
       (!input.min_beds || l.beds >= input.min_beds) && (!input.min_baths || l.baths >= input.min_baths) &&
       (!input.type || l.type === input.type)
     ).slice(0, 6).map((l) => ({
-      address: l.address, town: l.town, price: money(l.price), beds: l.beds, baths: l.baths, sqft: l.sqft, type: l.type,
-      sample_home: true, link: `/homes/${l.id}/`,
+      address: l.address, town: l.town, [l.record ? 'sold_price' : 'price']: money(l.price), sold_date: l.soldDate, beds: l.beds ?? undefined, baths: l.baths ?? undefined,
+      sqft: l.sqft, year_built: l.yearBuilt, type: l.type, not_for_sale: Boolean(l.record), sample_home: Boolean(l.demo), link: `/homes/${l.id}/`,
     }));
-    return { count: out.length, homes: out, note: 'These are sample homes, not real listings.' };
+    return { count: out.length, homes: out, note: isRecords ? 'These are recently SOLD homes from public records, not homes for sale.' : 'These are sample homes, not real listings.' };
   }
   if (name === 'estimate_payment') {
     const price = num(input.price, 0), downPct = num(input.down_percent, 10), loan = price * (1 - downPct / 100);
@@ -160,7 +160,7 @@ export async function handleChat({ request, env }) {
       const res = await fetch(api, {
         method: 'POST',
         headers: { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-        body: JSON.stringify({ model: env.CHAT_MODEL || 'claude-haiku-5-5', max_tokens: 700, system: SYSTEM, tools: TOOLS, messages: convo }),
+        body: JSON.stringify({ model: env.CHAT_MODEL || 'claude-haiku-5-5', max_tokens: 700, system: SYSTEM(), tools: TOOLS, messages: convo }),
       });
       if (!res.ok) return json({ error: 'upstream' }, 502);
       const data = await res.json();

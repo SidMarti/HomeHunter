@@ -8,4 +8,4 @@ compatibility_date = "2026-01-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "househunt"
-database_id = "REPLACE_WITH_ID"
+database_id = "138ea2a6-e248-4ed9-a780-d87c6bbc3361"

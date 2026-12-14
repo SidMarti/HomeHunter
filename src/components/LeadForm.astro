@@ -11,6 +11,8 @@ interface Props {
   extras?: { name: string; label: string; options?: string[]; type?: 'text' }[];
   /** true = consent text says the visitor's info may be shared with independent agents. */
   sharing?: boolean;
+  /** Fully custom consent wording (overrides the default and `sharing`). */
+  consent?: string;
 }
 const {
   intent = 'general',
@@ -21,10 +23,11 @@ const {
   neighborhood = '',
   extras = [],
   sharing = false,
+  consent = '',
 } = Astro.props;
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY;
 const tail = 'Consent is not a condition of any purchase or service. Message and data rates may apply. Reply STOP to opt out of texts.';
-const consentText = sharing
+const consentText = consent ? consent : sharing
   ? `By checking this box, I agree that ${site.brand}, operated by ${site.brokerage}, may share my information with independent real estate agents and brokerages, and that they and ${site.brokerage} may contact me by phone, text (including automated dialing or messaging) and email at the details above about my real estate request. ${tail}`
   : `By checking this box, I agree that ${site.brokerage} and its agents may contact me by phone, text (including automated dialing or messaging) and email at the details above about real estate services. ${tail}`;
 const formId = `lead-${intent}-${Math.random().toString(36).slice(2, 7)}`;

@@ -74,3 +74,8 @@ Every form requires an unchecked-by-default consent checkbox. The exact wording 
 - Run `migrations/0003_accounts.sql` once in the D1 console (tables: users, sessions, saved_homes).
 - **Not built yet:** password reset and email verification (both need an email provider such as Resend), login rate limiting (add Cloudflare rate limiting or Turnstile on the sign-in form), and agent accounts.
 - Update `/privacy/` to cover account data before launch.
+
+## Financing page
+
+- `/financing/` has loan-type overviews, lender-shopping tips and a "talk to a lender" form (`intent = financing`) with its own consent wording naming "mortgage lenders it works with".
+- **Before launch:** have an attorney review that consent and any lender partnership. Lender referral payments are restricted under RESPA, so do not take or give anything of value for referrals until the structure is approved. Update the page to name the partner lender once there is one.

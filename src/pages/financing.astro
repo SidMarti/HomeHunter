@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import LeadForm from '../components/LeadForm.astro';
+import site from '../data/site.json';
+
+const extras = [
+  { name: 'goal', label: 'I want to', options: ['Buy a home', 'Refinance', 'Not sure yet'] },
+  { name: 'down', label: 'Down payment I could put down', options: ['Under 5%', '5% to 10%', '10% to 20%', '20% or more', 'Not sure'] },
+  { name: 'timeline', label: 'Timeline', options: ['Within 3 months', '3 to 6 months', '6+ months', 'Just exploring'] },
+];
+const consent = `By checking this box, I agree that ${site.brand}, operated by ${site.brokerage}, and mortgage lenders it works with may contact me by phone, text (including automated dialing or messaging) and email at the details above about financing options. Consent is not a condition of any purchase or service. Message and data rates may apply. Reply STOP to opt out of texts.`;
+const loans = [
+  { t: 'Conventional', p: 'Not backed by the government. Down payments can be as low as 3% to 5%. Mortgage insurance (PMI) applies under 20% down and can be removed later.' },
+  { t: 'FHA', p: 'Government-insured, with lower down payments and more flexible credit rules. Comes with mortgage insurance premiums that can last longer.' },
+  { t: 'VA', p: 'For eligible veterans and service members. Often no down payment and no monthly mortgage insurance.' },
+  { t: 'USDA', p: 'For eligible homes in qualifying rural and suburban areas, with income limits. Can offer no down payment.' },
+  { t: 'State and local help', p: 'Programs such as those from the NC Housing Finance Agency may help with down payments. Eligibility and terms change, so check the current rules.' },
+];
+---
+<Base title="Financing" description="Plain-English help with mortgages: loan types, what lenders look at, real monthly costs, and how to compare lenders.">
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Financing' }]} />
+  <section class="page-hero section-pad-sm">
+    <div class="container">
+      <p class="eyebrow">Financing</p>
+      <h1>Understand your financing before you shop</h1>
+      <p class="lead-dark">Know what you can afford, what you will really pay, and how to compare lenders.</p>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="page-container">
+      <div class="section-header"><p class="eyebrow section-eyebrow">Start with the numbers</p><h2 class="section-title">Tools</h2></div>
+      <div class="hh-steps">
+        <a class="hh-step" href="/tools/mortgage-calculator/" style="text-decoration:none;color:inherit"><h3>Payment calculator</h3><p>Monthly payment with taxes, insurance, HOA and PMI.</p></a>
+        <a class="hh-step" href="/tools/cash-to-close/" style="text-decoration:none;color:inherit"><h3>Cash to close</h3><p>The cash you need on closing day beyond the down payment.</p></a>
+        <a class="hh-step" href="/learn/pmi-and-down-payment/" style="text-decoration:none;color:inherit"><h3>Down payment and PMI</h3><p>You do not always need 20% down. Here is the trade-off.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="page-container">
+      <div class="section-header"><p class="eyebrow section-eyebrow">Loan types</p><h2 class="section-title">Common ways to finance a home</h2></div>
+      <div class="hh-steps">{loans.map((l) => <div class="hh-step"><h3>{l.t}</h3><p>{l.p}</p></div>)}</div>
+      <p class="form-note" style="margin-top:1rem">General information. Rates, limits and eligibility change. Ask a lender for current terms.</p>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="page-container" style="max-width:760px">
+      <h2>How to shop for a lender</h2>
+      <ul style="padding-left:1.25rem">
+        <li style="margin:.4rem 0">Get Loan Estimates from at least three lenders on the same day, for the same loan.</li>
+        <li style="margin:.4rem 0">Compare the rate, the fees and the total cash to close, not just the rate.</li>
+        <li style="margin:.4rem 0">Ask about points, lender credits and whether the rate can be locked and for how long.</li>
+        <li style="margin:.4rem 0">Get pre-approved, not just pre-qualified, before you make offers.</li>
+        <li style="margin:.4rem 0">Avoid new debt or big purchases between pre-approval and closing.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="page-section dark-bg">
+    <div class="page-container">
+      <div class="section-header">
+        <p class="eyebrow section-eyebrow">Talk to a lender</p>
+        <h2 class="section-title" style="color:#fff">Get your questions answered</h2>
+      </div>
+      <LeadForm intent="financing" extras={extras} consent={consent} heading="Tell us about your plans" button="Request a call" />
+      <p style="text-align:center;margin-top:1rem;color:rgba(255,255,255,.8)">We encourage you to compare more than one lender. Asking here does not obligate you to use anyone.</p>
+    </div>
+  </section>
+</Base>

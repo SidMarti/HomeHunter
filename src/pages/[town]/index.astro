@@ -40,6 +40,7 @@ const { town } = Astro.props;
           <div class="location-card"><strong>{n.name}</strong><a class="text-link" href={`/${town.slug}/neighborhoods/${n.slug}/`}>Read the guide &rarr;</a></div>
         ))}
       </div>
+      <p class="section-footer-link"><a class="section-text-link" href={`/${town.slug}/homes-for-sale/`}>Homes for sale in {town.name} &rarr;</a></p>
       <p class="section-footer-link"><a class="section-text-link" href={`/${town.slug}/neighborhoods/`}>All {town.name} neighborhoods &rarr;</a></p>
       <p class="section-footer-link"><a class="section-text-link" href={`/${town.slug}/new-construction/`}>New construction in {town.name} &rarr;</a></p>
     </div>

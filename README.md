@@ -31,6 +31,20 @@ This repo deploys the same way as the THC site: Cloudflare Workers Builds runs t
 5. The `name` in `wrangler.toml` must match the Worker name in your Cloudflare project.
 6. Optional: `TURNSTILE_SECRET` (secret), `PUBLIC_TURNSTILE_SITEKEY` (build variable) and `CRM_WEBHOOK_URL`.
 
+## Sample homes and the MLS feed
+
+The search, home detail and saved-homes pages currently use made-up sample homes (`src/data/listings.sample.json`, flagged `demo: true`) and drawn placeholder pictures, so the design can be reviewed before an MLS feed exists. They are not real listings and must not be shown to the public as if they were.
+
+When the feed is approved:
+1. Replace the sample data with feed data in the same shape (id, address, town, neighborhood, price, beds, baths, sqft, lat/lng and so on) and swap the placeholder art for the feed's photos.
+2. Set `showSampleListings` to `false` in `src/data/site.json`.
+3. Add the MLS attribution and IDX disclaimer the MLS requires on cards and on the detail page.
+4. Remove the sitemap filter in `astro.config.mjs` so listing pages can be indexed.
+
+The map uses OpenStreetMap tiles, which is fine for review but not for production traffic. Set `PUBLIC_MAP_TILES` to a tile provider's URL template (MapTiler, Stadia or Protomaps) before launch.
+
+Saved homes are stored in the visitor's own browser only.
+
 ## What is not built yet
 
 - MLS/IDX feed sync, listing pages and search (needs approved feed access).

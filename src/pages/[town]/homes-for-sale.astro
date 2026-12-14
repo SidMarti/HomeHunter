@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import Search from '../../components/Search.astro';
+import towns from '../../data/towns.json';
+
+export function getStaticPaths() {
+  return towns.map((t) => ({ params: { town: t.slug }, props: { town: t } }));
+}
+const { town } = Astro.props;
+---
+<Base title={`Homes for Sale in ${town.name}, NC`} description={`Search homes for sale in ${town.name}, NC with filters and a map.`}>
+  <Search defaultTown={town.slug} heading={`Homes for sale in ${town.name}`} />
+</Base>

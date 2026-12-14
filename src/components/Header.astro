@@ -8,9 +8,11 @@ const hasPhone = tel.length >= 10;
   <div class="container nav-wrap">
     <a class="brand hh-brand" href="/" aria-label={`${site.brand} home`}>House<span>Hunt</span></a>
     <nav class="main-nav" data-nav aria-label="Main navigation">
+      <a href="/homes/">Search Homes</a>
       {towns.map((t) => <a href={`/${t.slug}/`}>{t.name}</a>)}
       <a href="/new-construction/">New Construction</a>
       <a href="/tools/home-value/">Home Value</a>
+      <a href="/saved/" class="hh-saved-link">Saved <span class="hh-saved-count" data-saved-count hidden></span></a>
     </nav>
     {hasPhone ? <a class="nav-phone" href={`tel:+1${tel}`}>{site.phone}</a> : <a class="nav-phone" href="/tools/home-value/">Get in touch</a>}
     <button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-nav-toggle><span></span><span></span><span></span></button>

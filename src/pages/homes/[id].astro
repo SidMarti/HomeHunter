@@ -1,0 +1,112 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import site from '../../data/site.json';
+import listings from '../../data/listings.sample.json';
+import { art } from '../../lib/homeArt.js';
+import { cardHTML } from '../../lib/card.js';
+import { money, num, fullAddress, townName, hoodName } from '../../lib/format.js';
+
+export function getStaticPaths() {
+  return listings.map((l) => ({ params: { id: l.id }, props: { l } }));
+}
+const { l } = Astro.props;
+const town = townName(l.town);
+const hood = hoodName(l.town, l.neighborhood);
+const similar = listings.filter((x) => x.id !== l.id && x.town === l.town).slice(0, 3);
+const labels = ['Front', 'Backyard', 'Kitchen', 'Living room'];
+const facts: [string, string][] = [
+  ['Type', l.type],
+  ['Year built', String(l.yearBuilt)],
+  ['Lot', l.lotAcres ? `${l.lotAcres} acres` : 'n/a'],
+  ['HOA', l.hoaMonthly ? `${money(l.hoaMonthly)}/mo` : 'None listed'],
+  ['Days on market', String(l.daysOnMarket)],
+  ['Status', l.status],
+];
+---
+<Base title={`${l.address}, ${town} NC`} description={`${l.beds} bed, ${l.baths} bath ${l.type.toLowerCase()} in ${town}, NC.`}>
+  <Breadcrumbs items={[
+    { name: 'Home', href: '/' },
+    { name: 'Search homes', href: '/homes/' },
+    { name: l.address },
+  ]} />
+
+  <section class="hh-detail">
+    <div class="container">
+      {l.demo && <p class="hh-pending">Sample listing for design review. This is not a real home.</p>}
+
+      <div class="hh-gallery">
+        <div class="hh-gallery-main" set:html={art(l.id, 0, `Sample illustration of ${l.address}`)} />
+        {[1, 2, 3].map((v) => (
+          <div class="hh-gallery-thumb">
+            <div set:html={art(l.id, v, `${labels[v]} (sample)`)} />
+            <span>{labels[v]}</span>
+          </div>
+        ))}
+        <span class="hh-gallery-note">Sample illustrations, not photos</span>
+      </div>
+
+      <div class="hh-detail-grid">
+        <div>
+          <div class="hh-detail-head">
+            <div>
+              <p class="hh-detail-price">{money(l.price)}</p>
+              <p class="hh-detail-facts"><b>{l.beds}</b> bd <i></i> <b>{l.baths}</b> ba <i></i> <b>{num(l.sqft)}</b> sqft</p>
+              <h1 class="hh-detail-addr">{fullAddress(l)}</h1>
+              {hood && <p class="hh-detail-hood"><a href={`/${l.town}/neighborhoods/${l.neighborhood}/`}>{hood}</a> · <a href={`/${l.town}/homes-for-sale/`}>More homes in {town}</a></p>}
+            </div>
+            <button class="hh-save-btn" type="button" data-save={l.id} aria-pressed="false">Save home</button>
+          </div>
+
+          <h2>About this home</h2>
+          <p>{l.description}</p>
+
+          <h2>Facts and features</h2>
+          <table class="hh-facts-table"><tbody>
+            {facts.map(([k, v]) => <tr><th>{k}</th><td>{v}</td></tr>)}
+          </tbody></table>
+          <ul class="check-list">{l.features.map((f) => <li>{f}</li>)}</ul>
+
+          <h2>Estimated monthly payment</h2>
+          <form class="hh-pay" id="pay" data-price={l.price} data-hoa={l.hoaMonthly} onsubmit="return false">
+            <label>Down payment (%)<input type="number" name="down" value="10" min="0" max="100" step="0.5" /></label>
+            <label>Interest rate (%)<input type="number" name="rate" value="6.5" min="0" step="0.05" /></label>
+            <label>Property tax (% per year)<input type="number" name="tax" value="0.9" min="0" step="0.01" /></label>
+            <label>Insurance ($ per year)<input type="number" name="ins" value="1800" min="0" step="50" /></label>
+          </form>
+          <p class="hh-pay-total"><strong id="pay-total">&mdash;</strong> <span>per month, 30-year fixed. Estimate only.</span></p>
+
+          <h2>Listing details</h2>
+          <p class="hh-pending">Listing courtesy of {site.mlsName}. MLS attribution and the required IDX disclaimer will appear here once your feed is connected.</p>
+        </div>
+
+        <aside class="hh-detail-side">
+          <LeadForm intent="tour-request" town={l.town} neighborhood={l.neighborhood} heading="Request a tour" button="Request tour" />
+        </aside>
+      </div>
+
+      {similar.length > 0 && (
+        <>
+          <h2>More homes in {town}</h2>
+          <div class="hh-results hh-results-static" set:html={similar.map(cardHTML).join('')} />
+        </>
+      )}
+    </div>
+  </section>
+
+  <script>
+    const f = document.getElementById('pay');
+    const out = document.getElementById('pay-total');
+    const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+    function calc() {
+      const price = +f.dataset.price, hoa = +f.dataset.hoa || 0;
+      const down = +f.elements['down'].value / 100, r = +f.elements['rate'].value / 100 / 12, n = 360;
+      const loan = price * (1 - down);
+      const pi = r === 0 ? loan / n : (loan * r) / (1 - Math.pow(1 + r, -n));
+      out.textContent = fmt(pi + (price * (+f.elements['tax'].value / 100)) / 12 + +f.elements['ins'].value / 12 + hoa);
+    }
+    f.addEventListener('input', calc);
+    calc();
+  </script>
+</Base>

@@ -31,11 +31,16 @@ const fullTitle = title === site.brand ? `${site.brand} | ${site.tagline}` : `${
     <link rel="stylesheet" href="/hh.css" />
     <script is:inline defer src="/script.js"></script>
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
     <Header />
     <main id="main"><slot /></main>
     <Footer />
+    <script>
+      import { initSaved } from '../lib/saved.js';
+      initSaved();
+    </script>
   </body>
 </html>

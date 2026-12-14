@@ -23,19 +23,56 @@ const tools = [
 ];
 ---
 <Base title={site.brand} description="Neighborhood guides, new-construction coverage and local market reports for Cary, Apex and Raleigh, NC." schema={schema}>
-  <section class="hh-hero">
-    <div class="container">
-      <p class="eyebrow">Cary · Apex · Raleigh</p>
+  <section class="hv-hero">
+    <svg class="hv-skyline" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 200V150h80v-40h60v40h50V90l50-30 50 30v60h70v-70h80v70h60V120h70v30h40V70l60-40 60 40v80h80v-50h70v50h60v-60h80v60h50V110h60v90z"/></svg>
+    <div class="hv-hero-inner">
       <h1>Real homes. Real numbers. Straight answers.</h1>
-      <p class="lead">See what homes in the Triangle really sell for, what buying really costs, and talk to a local agent who will be honest with you.</p>
-      <form class="hh-hero-search" action="/homes/" method="get" role="search">
+      <p class="hv-sub">See what homes in Cary, Apex and Raleigh really sell for, and what buying really costs.</p>
+      <form class="hv-search" action="/homes/" method="get" role="search">
         <label class="hh-sr" for="hero-q">Search homes</label>
         <input id="hero-q" type="search" name="q" placeholder="Enter a town, street or address" />
-        <button class="btn btn-primary" type="submit">Search</button>
+        <button type="submit">Search</button>
       </form>
-      <div class="hh-chips">
+      <div class="hv-chips">
         {towns.map((t) => <a href={`/${t.slug}/homes-for-sale/`}>{t.name}</a>)}
         <a href="/new-construction/">New construction</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="hv-section">
+    <div class="hv-wrap">
+      <h2>{featuredHeading}</h2>
+      <p class="hv-subhead">{notice || 'Real sale prices from county records.'}</p>
+      <hr class="hv-rule" />
+      <div class="hv-carousel">
+        <button class="hv-arrow hv-prev" type="button" aria-label="Previous homes" data-dir="-1"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="hv-track" id="hv-track" set:html={listings.slice(0, 12).map(cardHTML).join('')} />
+        <button class="hv-arrow hv-next" type="button" aria-label="Next homes" data-dir="1"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <p class="section-footer-link"><a class="section-text-link" href="/homes/">See all homes &rarr;</a></p>
+    </div>
+  </section>
+
+  <section class="hv-cards">
+    <div class="hv-cards-grid">
+      <div class="hv-card">
+        <svg viewBox="0 0 260 170" aria-hidden="true"><ellipse cx="60" cy="110" rx="26" ry="38" fill="#1f3fae"/><rect x="90" y="70" width="120" height="80" fill="#2f5be8"/><path d="M80 72l60-46 76 46z" fill="#1f3fae"/><rect x="104" y="92" width="26" height="26" fill="#cfe0fb"/><rect x="144" y="92" width="26" height="26" fill="#cfe0fb"/><rect x="180" y="92" width="18" height="58" fill="#1b2f6b"/><rect x="92" y="118" width="16" height="32" fill="#f2c94c"/><rect x="40" y="148" width="190" height="4" fill="#cfe0fb"/></svg>
+        <h3>Buy a home</h3>
+        <p>Browse real recent sales, check the full monthly cost, and know what you need on closing day.</p>
+        <a class="hv-btn" href="/homes/">Browse homes</a>
+      </div>
+      <div class="hv-card is-raised">
+        <svg viewBox="0 0 260 170" aria-hidden="true"><circle cx="70" cy="70" r="40" fill="#cfe0fb"/><path d="M50 150V90l80-60 80 60v60z" fill="#2f5be8"/><path d="M130 30l80 60v-14l-80-60z" fill="#1f3fae"/><path d="M130 52l-46 34v64h92V86z" fill="#fff"/><rect x="112" y="104" width="36" height="46" rx="18" fill="#cfe0fb"/><rect x="20" y="118" width="6" height="34" fill="#1b2f6b"/><rect x="20" y="112" width="30" height="20" fill="#f2c94c"/></svg>
+        <h3>Sell a home</h3>
+        <p>Find out what you would actually keep after payoff, commission and closing costs.</p>
+        <a class="hv-btn is-solid" href="/tools/seller-net/">See your options</a>
+      </div>
+      <div class="hv-card">
+        <svg viewBox="0 0 260 170" aria-hidden="true"><rect x="40" y="40" width="90" height="110" fill="#2f5be8"/><rect x="130" y="70" width="60" height="80" fill="#1f3fae"/><g fill="#cfe0fb"><rect x="54" y="56" width="16" height="16"/><rect x="82" y="56" width="16" height="16"/><rect x="54" y="84" width="16" height="16"/><rect x="82" y="84" width="16" height="16"/><rect x="54" y="112" width="16" height="16"/><rect x="82" y="112" width="16" height="16"/></g><circle cx="190" cy="60" r="26" fill="#f2c94c"/><text x="190" y="70" text-anchor="middle" font-size="28" font-weight="700" fill="#1b2f6b" font-family="Urbanist,sans-serif">$</text><rect x="20" y="148" width="220" height="4" fill="#cfe0fb"/></svg>
+        <h3>Get financing</h3>
+        <p>Compare loan types and lenders honestly, and see how much house fits your budget.</p>
+        <a class="hv-btn" href="/financing/">Explore financing</a>
       </div>
     </div>
   </section>
@@ -45,18 +82,6 @@ const tools = [
       <div><b>Honest numbers</b><span>Real sale prices from county records, with the source shown.</span></div>
       <div><b>No pressure</b><span>Compare lenders and agents. We tell you to.</span></div>
       <div><b>Real local agents</b><span>Talk to a licensed agent who knows Cary, Apex and Raleigh.</span></div>
-    </div>
-  </section>
-
-  <section class="page-section">
-    <div class="page-container">
-      <div class="section-header">
-        <p class="eyebrow section-eyebrow">Featured homes</p>
-        <h2 class="section-title">{featuredHeading}</h2>
-        {notice && <p class="hh-pending" style="margin-top:1rem">{notice}</p>}
-      </div>
-      <div class="hh-results hh-results-static" set:html={listings.slice(0, 6).map(cardHTML).join('')} />
-      <p class="section-footer-link"><a class="section-text-link" href="/homes/">See all homes &rarr;</a></p>
     </div>
   </section>
 
@@ -108,3 +133,10 @@ const tools = [
     </div>
   </section>
 </Base>
+<script>
+  const track = document.getElementById('hv-track');
+  document.querySelectorAll('.hv-arrow').forEach((b) => b.addEventListener('click', () => {
+    const dir = Number((b as HTMLElement).dataset.dir);
+    track?.scrollBy({ left: dir * Math.max(240, (track.clientWidth * 0.8)), behavior: 'smooth' });
+  }));
+</script>

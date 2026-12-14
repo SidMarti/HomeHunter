@@ -4,6 +4,11 @@ import site from '../data/site.json';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Chat from '../components/Chat.astro';
+import '@fontsource/urbanist/400.css';
+import '@fontsource/urbanist/500.css';
+import '@fontsource/urbanist/700.css';
+import '@fontsource/onest/400.css';
+import '@fontsource/onest/500.css';
 
 interface Props {
   title: string;
@@ -31,6 +36,7 @@ const fullTitle = title === site.brand ? `${site.brand} | ${site.tagline}` : `${
     <meta property="og:url" content={canonical} />
     <link rel="stylesheet" href={`/styles.css?v=${v}`} />
     <link rel="stylesheet" href={`/hh.css?v=${v}`} />
+    <link rel="stylesheet" href={`/hh-theme.css?v=${v}`} />
     <script is:inline defer src={`/script.js?v=${v}`}></script>
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
     <slot name="head" />

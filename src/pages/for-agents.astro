@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import LeadForm from '../components/LeadForm.astro';
+
+const extras = [
+  { name: 'brokerage', label: 'Brokerage', type: 'text' as const },
+  { name: 'nc_license', label: 'NC real estate license number', type: 'text' as const },
+  { name: 'areas', label: 'Areas you serve', options: ['Cary', 'Apex', 'Raleigh', 'Multiple Triangle towns'] },
+  { name: 'wants', label: 'Requests you want', options: ['Buyers', 'Sellers', 'Both'] },
+  { name: 'volume', label: 'New clients you can take per month', options: ['1 to 2', '3 to 5', '6 to 10', '10+'] },
+];
+---
+<Base title="For Agents" description="Licensed NC agents: join the early-access list for local buyer and seller requests in Cary, Apex and Raleigh.">
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'For agents' }]} />
+  <section class="page-hero section-pad-sm">
+    <div class="container">
+      <p class="eyebrow">For licensed agents</p>
+      <h1>Local buyer and seller requests</h1>
+      <p class="lead-dark">House Hunt is building local search traffic in Cary, Apex and Raleigh. Join the early-access list to hear first when requests are available to agents.</p>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="page-container">
+      <div class="hh-steps">
+        <div class="hh-step"><b>1</b><h3>Join the list</h3><p>Tell us your brokerage, license and the areas you work.</p></div>
+        <div class="hh-step"><b>2</b><h3>We confirm your license</h3><p>Only active NC licensees are approved.</p></div>
+        <div class="hh-step"><b>3</b><h3>Get notified</h3><p>We will contact you when requests open up in your area. Terms are shared before anything is offered.</p></div>
+      </div>
+      <p style="margin-top:1.25rem;color:var(--muted)">This is an interest list only. No pricing is set and nothing is sold through this form.</p>
+    </div>
+  </section>
+
+  <section class="page-section dark-bg">
+    <div class="page-container">
+      <div class="section-header">
+        <p class="eyebrow section-eyebrow">Early Access</p>
+        <h2 class="section-title" style="color:#fff">Join the agent list</h2>
+      </div>
+      <LeadForm intent="agent-interest" extras={extras} heading="Agent details" button="Join the List" />
+    </div>
+  </section>
+</Base>

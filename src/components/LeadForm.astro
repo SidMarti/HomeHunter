@@ -8,7 +8,7 @@ interface Props {
   town?: string;
   neighborhood?: string;
   /** Extra dropdown questions, saved with the lead as "details". */
-  extras?: { name: string; label: string; options: string[] }[];
+  extras?: { name: string; label: string; options?: string[]; type?: 'text' }[];
   /** true = consent text says the visitor's info may be shared with independent agents. */
   sharing?: boolean;
 }
@@ -42,10 +42,14 @@ const formId = `lead-${intent}-${Math.random().toString(36).slice(2, 7)}`;
   </label>
   {extras.map((x) => (
     <label for={`${formId}-${x.name}`}>{x.label}
-      <select id={`${formId}-${x.name}`} name={x.name} data-extra required>
-        <option value="">Select</option>
-        {x.options.map((o) => <option value={o}>{o}</option>)}
-      </select>
+      {x.options ? (
+        <select id={`${formId}-${x.name}`} name={x.name} data-extra required>
+          <option value="">Select</option>
+          {x.options.map((o) => <option value={o}>{o}</option>)}
+        </select>
+      ) : (
+        <input type="text" id={`${formId}-${x.name}`} name={x.name} data-extra required />
+      )}
     </label>
   ))}
   {askAddress && (
@@ -86,7 +90,7 @@ const formId = `lead-${intent}-${Math.random().toString(36).slice(2, 7)}`;
         consent: true,
         consentText: form.querySelector('[data-consent-text]')!.textContent,
         turnstile: fd.get('cf-turnstile-response') || '',
-        details: Object.fromEntries([...form.querySelectorAll('select[data-extra]')].map((el) => [el.name, el.value])),
+        details: Object.fromEntries([...form.querySelectorAll('[data-extra]')].map((el) => [el.name, el.value])),
       };
       try {
         const res = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });

@@ -174,25 +174,25 @@
 @media(max-width:900px){.nav-wrap .hh-brand{padding-left:14px!important}}
 
 /* ================= Tabs header, compact grid, spacing pass ================= */
-:root{--mobile-header-height:0px;--hh-header-h:117px}
-@media(max-width:900px){:root{--hh-header-h:105px}}
+:root{--mobile-header-height:0px;--hh-header-h:125px}
+@media(max-width:900px){:root{--hh-header-h:113px}}
 
 .hh-header{position:sticky;top:0;z-index:3000;background:#fff}
 .hh-topbar{border-bottom:1px solid rgba(126,138,153,.22)}
 .hh-topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
 .hh-phone{background:var(--navy);color:#fff;padding:11px 20px;border-radius:999px;font-weight:700;white-space:nowrap}
 .hh-tabs{background:var(--navy)}
-.hh-tabs-inner{display:flex;gap:2px;height:48px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hh-tabs-inner{display:flex;align-items:center;gap:12px;height:56px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .hh-tabs-inner::-webkit-scrollbar{display:none}
-.hh-tab{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:0 18px;border-top:3px solid transparent;border-bottom:3px solid transparent;color:rgba(255,255,255,.82);font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.hh-tab:hover{color:#fff;background:rgba(255,255,255,.08)}
-.hh-tab[aria-current=page]{color:#fff;background:rgba(255,255,255,.1);border-bottom-color:var(--thc-gold)}
+.hh-tab{flex:0 0 auto;display:flex;align-items:center;gap:6px;height:38px;padding:0 20px;border:1.5px solid rgba(255,255,255,.4);border-radius:10px;color:#fff;font-weight:800;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.hh-tab:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.hh-tab[aria-current=page]{background:var(--thc-gold);border-color:var(--thc-gold);color:var(--navy)}
 .hh-tab:focus-visible{outline:2px solid var(--thc-gold);outline-offset:-2px}
 @media(max-width:900px){
   .hh-topbar-inner{height:56px}
   .hh-brand{font-size:1.45rem}
   .hh-phone{padding:8px 14px;font-size:.85rem}
-  .hh-tab{padding:0 14px;font-size:.76rem}
+  .hh-tab{padding:0 16px;font-size:.76rem}
 }
 .hh-brand{padding-left:0!important}
 html{scroll-padding-top:calc(var(--hh-header-h) + 8px)}

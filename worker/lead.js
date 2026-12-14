@@ -1,12 +1,12 @@
-// Cloudflare Pages Function: POST /api/lead
-// Bindings/vars: DB (D1), TURNSTILE_SECRET (secret), CRM_WEBHOOK_URL (optional)
+// Lead capture handler for POST /api/lead (called from worker/index.js)
+// Bindings/vars (wrangler.toml / dashboard): DB (D1), TURNSTILE_SECRET (secret), CRM_WEBHOOK_URL (optional)
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
 const clean = (v, max = 300) => String(v ?? '').trim().slice(0, max);
 
-export async function onRequestPost(ctx) {
+export async function handleLead(ctx) {
   const { request, env } = ctx;
   let data;
   try { data = await request.json(); } catch { return json({ error: 'bad_request' }, 400); }

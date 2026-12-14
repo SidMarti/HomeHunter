@@ -20,17 +20,16 @@ npm run build      # outputs ./dist
 4. Verify the seed neighborhood names in `src/data/towns.json` and write real local content for each. Do not publish a page that still shows the "pending" notes.
 5. Set `"indexable": true` in `site.json` and replace `public/robots.txt` only at launch. Until then the site is `noindex`.
 
-## Deploy to Cloudflare Pages
+## Deploy to Cloudflare (Workers with static assets)
 
-1. Connect this repo in Cloudflare Pages. Build command `npm run build`, output directory `dist`. Set the `SITE_URL` variable to your final URL.
-2. Create the database and tables:
-   ```bash
-   npx wrangler d1 create househunt
-   # put the printed database_id into wrangler.toml
-   npx wrangler d1 execute househunt --remote --file=./schema.sql
-   ```
-3. In Pages settings, bind the D1 database as `DB`.
-4. Optional: `TURNSTILE_SECRET` (secret) and `PUBLIC_TURNSTILE_SITEKEY` (build variable) to enable spam protection, and `CRM_WEBHOOK_URL` to push leads to your CRM.
+This repo deploys the same way as the THC site: Cloudflare Workers Builds runs the build, then `npx wrangler deploy` publishes `dist` as static assets. A small Worker (`worker/`) handles only `/api/lead`.
+
+1. Create the D1 database (`househunt`), run `schema.sql` in its Console, and keep its ID in `wrangler.toml` (already set).
+2. In Cloudflare: Workers & Pages > Create > Import a repository > `HomeHunter`, branch `main`.
+3. Build command `npm run build`, deploy command `npx wrangler deploy`.
+4. Variables: `NODE_VERSION` = `22` and `SITE_URL` = your final address (for example `https://homehunter.<your-subdomain>.workers.dev`).
+5. The `name` in `wrangler.toml` must match the Worker name in your Cloudflare project.
+6. Optional: `TURNSTILE_SECRET` (secret), `PUBLIC_TURNSTILE_SITEKEY` (build variable) and `CRM_WEBHOOK_URL`.
 
 ## What is not built yet
 

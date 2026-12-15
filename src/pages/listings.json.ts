@@ -5,7 +5,8 @@ import listings from '../data/listings.js';
 export function GET() {
   const slim = listings.map((l: any) => {
     const { description, features, listAgent, photos, modifiedAt, listedAt, ...rest } = l;
-    return { ...rest, ...(photos?.length ? { photos: [photos[0]] } : {}) };
+    const kw = `${description || ''} ${(features || []).join(' ')}`.toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 400);
+    return { ...rest, ...(kw ? { kw } : {}), ...(photos?.length ? { photos: [photos[0]] } : {}) };
   });
   return new Response(JSON.stringify(slim), { headers: { 'Content-Type': 'application/json' } });
 }

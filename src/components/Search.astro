@@ -6,6 +6,14 @@ interface Props { defaultTown?: string; heading?: string }
 const { defaultTown = '', heading = defaultHeading } = Astro.props;
 const prices = [200000, 300000, 400000, 500000, 600000, 800000, 1000000];
 const fmt = (n: number) => '$' + n.toLocaleString('en-US');
+const opts = (arr: [string | number, string][]) => arr;
+const sqftSteps = [1000, 1500, 2000, 2500, 3000, 4000];
+const lotSteps = [0.1, 0.25, 0.5, 1, 2];
+const hoaSteps = [0, 100, 200, 300, 500];
+const ppsfSteps = [150, 200, 250, 300, 400];
+const listedSteps = [1, 3, 7, 14, 30, 90];
+const soldSteps = [30, 90, 180, 365];
+const yearSteps = [1960, 1980, 2000, 2010, 2020];
 ---
 <section class="hh-search" data-view="list" data-default-town={defaultTown} data-nomap={hasCoords ? undefined : 'true'}>
   <form class="hh-filters" id="filters" autocomplete="off" role="search">
@@ -26,21 +34,93 @@ const fmt = (n: number) => '$' + n.toLocaleString('en-US');
     {hasBeds && <select id="f-baths" name="baths"><option value="">Baths</option>{[1, 2, 3, 4].map((n) => <option value={n}>{n}+ baths</option>)}</select>}
     <label class="hh-sr" for="f-type">Home type</label>
     <select id="f-type" name="type"><option value="">Any type</option><option>House</option><option>Townhome</option><option>Condo</option></select>
-    <label class="hh-sr" for="f-sort">Sort</label>
-    <select id="f-sort" name="sort">
+    <button type="button" class="hh-morebtn" id="open-more" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+      More filters <span class="hh-badgecount" id="more-count" hidden></span>
+    </button>
+  </form>
+
+  <div class="hh-fchips" id="chips" aria-label="Active filters" hidden></div>
+
+  <dialog class="hh-panel" id="panel" aria-labelledby="panel-title">
+    <div class="hh-panel-head"><h2 id="panel-title">More filters</h2><button type="button" class="hh-panel-x" id="panel-x" aria-label="Close filters">&times;</button></div>
+    <div class="hh-panel-body">
+      <fieldset class="hh-fg" data-needs="status"><legend>Status</legend>
+        <div class="hh-checks" id="status-checks"></div>
+      </fieldset>
+      <fieldset class="hh-fg" data-needs="sqft,lotAcres,yearBuilt,stories"><legend>Size and age</legend>
+        <div class="hh-row" data-needs="sqft">
+          <label>Min sq ft<select form="filters" name="minSqft"><option value="">Any</option>{sqftSteps.map((n) => <option value={n}>{n.toLocaleString('en-US')}</option>)}</select></label>
+          <label>Max sq ft<select form="filters" name="maxSqft"><option value="">Any</option>{sqftSteps.concat([5000]).slice(1).map((n) => <option value={n}>{n.toLocaleString('en-US')}</option>)}</select></label>
+        </div>
+        <div class="hh-row" data-needs="lotAcres">
+          <label>Min lot size<select form="filters" name="minLot"><option value="">Any</option>{lotSteps.map((n) => <option value={n}>{n}+ acres</option>)}</select></label>
+          <label data-needs="stories">Stories<select form="filters" name="stories"><option value="">Any</option><option value="1">1 story</option><option value="2">2+ stories</option><option value="3">3+ stories</option></select></label>
+        </div>
+        <div class="hh-row" data-needs="yearBuilt">
+          <label>Built after<select form="filters" name="minYear"><option value="">Any</option>{yearSteps.map((n) => <option value={n}>{n}</option>)}</select></label>
+          <label>Built before<select form="filters" name="maxYear"><option value="">Any</option>{yearSteps.slice(1).concat([2025]).map((n) => <option value={n}>{n}</option>)}</select></label>
+        </div>
+      </fieldset>
+      <fieldset class="hh-fg" data-needs="hoaMonthly,sqft"><legend>Costs</legend>
+        <div class="hh-row">
+          <label data-needs="hoaMonthly">Max HOA per month<select form="filters" name="maxHoa"><option value="">Any</option><option value="0">No HOA</option>{hoaSteps.slice(1).map((n) => <option value={n}>Up to ${n}</option>)}</select></label>
+          <label data-needs="sqft">Max price per sq ft<select form="filters" name="maxPpsf"><option value="">Any</option>{ppsfSteps.map((n) => <option value={n}>${n}</option>)}</select></label>
+        </div>
+      </fieldset>
+      <fieldset class="hh-fg" data-needs="daysOnMarket,soldDate,priceCutPct,openHouseInDays"><legend>Timing</legend>
+        <div class="hh-row">
+          <label data-needs="daysOnMarket">Listed within<select form="filters" name="listed"><option value="">Any time</option>{listedSteps.map((n) => <option value={n}>{n === 1 ? '1 day' : n + ' days'}</option>)}</select></label>
+          <label data-needs="soldDate">Sold within<select form="filters" name="sold"><option value="">Any time</option>{soldSteps.map((n) => <option value={n}>{n} days</option>)}</select></label>
+        </div>
+        <div class="hh-checks">
+          <label class="hh-check" data-needs="priceCutPct"><input type="checkbox" form="filters" name="cut" value="1" /> Price reduced</label>
+          <label class="hh-check" data-needs="openHouseInDays"><input type="checkbox" form="filters" name="open" value="1" /> Open house this week</label>
+        </div>
+      </fieldset>
+      <fieldset class="hh-fg" data-needs="garage,pool,fireplace,basement,newConstruction,age55"><legend>Home features</legend>
+        <div class="hh-row" data-needs="garage">
+          <label>Garage<select form="filters" name="garage"><option value="">Any</option><option value="1">1+ spaces</option><option value="2">2+ spaces</option><option value="3">3+ spaces</option></select></label>
+        </div>
+        <div class="hh-checks">
+          <label class="hh-check" data-needs="pool"><input type="checkbox" form="filters" name="pool" value="1" /> Pool</label>
+          <label class="hh-check" data-needs="fireplace"><input type="checkbox" form="filters" name="fire" value="1" /> Fireplace</label>
+          <label class="hh-check" data-needs="basement"><input type="checkbox" form="filters" name="base" value="1" /> Basement</label>
+          <label class="hh-check" data-needs="newConstruction"><input type="checkbox" form="filters" name="newc" value="1" /> New construction</label>
+          <label class="hh-check" data-needs="age55"><input type="checkbox" form="filters" name="s55" value="1" /> 55+ community</label>
+        </div>
+      </fieldset>
+      <fieldset class="hh-fg" data-needs="kw"><legend>Keywords</legend>
+        <label class="hh-sr" for="f-kw">Words in the listing description</label>
+        <input id="f-kw" form="filters" type="search" name="kw" placeholder="e.g. updated kitchen, fenced yard" maxlength="60" />
+        <p class="hh-fgnote">Searches the listing description and features.</p>
+      </fieldset>
+    </div>
+    <div class="hh-panel-foot">
+      <button type="button" class="hh-reset" id="panel-clear">Clear all</button>
+      <button type="button" class="btn btn-primary" id="panel-done">Show homes</button>
+    </div>
+  </dialog>
+
+  <div class="hh-search-body">
+    <div class="hh-map-pane">
+      <div id="map" aria-label="Map of homes"></div>
+      <div class="hh-maptools">
+        <label class="hh-maptool"><input type="checkbox" form="filters" name="area" value="1" id="f-area" /> Search as I move the map</label>
+        <button type="button" class="hh-maptool" id="draw-btn" aria-pressed="false">Draw an area</button>
+        <button type="button" class="hh-maptool" id="draw-clear" hidden>Clear area</button>
+      </div>
+      <p class="hh-drawhint" id="draw-hint" hidden>Tap the map to add corners. Tap the first corner to finish.</p>
+    </div>
+    <div class="hh-list-pane" id="list-pane">
+      <div class="hh-list-head">
+        <div class="hh-list-title"><h1>{heading}</h1><p id="count" aria-live="polite"></p></div>
+        <div class="hh-sortrow"><label for="f-sort">Sort by</label><select id="f-sort" form="filters" name="sort">
       <option value="new">{hasBeds ? 'Newest' : 'Most recent sale'}</option>
       <option value="priceAsc">Price: low to high</option>
       <option value="priceDesc">Price: high to low</option>
       {hasBeds ? <option value="beds">Most bedrooms</option> : <option value="sqft">Largest first</option>}
-    </select>
-    <button type="button" class="hh-reset" id="reset">Reset</button>
-  </form>
-
-  <div class="hh-search-body">
-    <div class="hh-map-pane"><div id="map" aria-label="Map of homes"></div></div>
-    <div class="hh-list-pane" id="list-pane">
-      <div class="hh-list-head">
-        <div class="hh-list-title"><h1>{heading}</h1><p id="count" aria-live="polite"></p></div>
+    </select><button type="button" class="hh-reset" id="reset">Reset all</button></div>
         {notice && <p class="hh-pending">{notice}</p>}
         {site.idxLiteUrl && <p class="hh-idxlink"><strong>Looking for homes for sale right now?</strong> <a href={site.idxLiteUrl} target="_blank" rel="noopener">Search all active MLS listings</a> (opens our MLS search page).</p>}
       </div>
@@ -73,47 +153,112 @@ const fmt = (n: number) => '$' + n.toLocaleString('en-US');
 <script>
   import L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
+  import 'leaflet.markercluster/dist/MarkerCluster.css';
+  import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
   import { loadListings } from '../lib/loadListings.js';
   import { cardHTML } from '../lib/card.js';
   import { moneyShort, money, townName, hoodName, fullAddress, listingUrl } from '../lib/format.js';
 
+  (window as any).L = L;
+  await import('leaflet.markercluster');
+
   let listings = [];
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const root = document.querySelector('.hh-search');
-  const form = document.getElementById('filters');
+  const form = document.getElementById('filters') as HTMLFormElement;
   const results = document.getElementById('results');
   const empty = document.getElementById('empty');
   const count = document.getElementById('count');
+  const panel = document.getElementById('panel') as HTMLDialogElement;
+  const chips = document.getElementById('chips');
   const PAGE = 24;
   let shown = PAGE;
-  let lastList = [];
-  const FIELDS = ['q', 'town', 'minPrice', 'maxPrice', 'beds', 'baths', 'type', 'sort'].filter((f) => form.elements[f]);
+  let poly: [number, number][] | null = null;   // drawn area (not saved in the URL)
+
+  // Every control is listed here once: its URL name, how it filters, and how its chip reads.
+  const num = (v) => +v;
+  const FILTERS: Record<string, { test?: (l: any, v: string) => boolean; chip?: (v: string) => string; panel?: boolean }> = {
+    q: {},   // handled separately
+    town: { test: (l, v) => l.town === v },
+    minPrice: { test: (l, v) => l.price >= num(v), chip: (v) => 'Min ' + money(+v) },
+    maxPrice: { test: (l, v) => l.price <= num(v), chip: (v) => 'Max ' + money(+v) },
+    beds: { test: (l, v) => (l.beds ?? 0) >= num(v), chip: (v) => v + '+ beds' },
+    baths: { test: (l, v) => (l.baths ?? 0) >= num(v), chip: (v) => v + '+ baths' },
+    type: { test: (l, v) => l.type === v, chip: (v) => v },
+    status: { panel: true, test: (l, v) => v.split(',').includes(l.status === 'New' ? 'For sale' : l.status), chip: (v) => v.replace(/,/g, ', ') },
+    minSqft: { panel: true, test: (l, v) => (l.sqft ?? 0) >= num(v), chip: (v) => num(v).toLocaleString('en-US') + '+ sq ft' },
+    maxSqft: { panel: true, test: (l, v) => l.sqft != null && l.sqft <= num(v), chip: (v) => 'Up to ' + num(v).toLocaleString('en-US') + ' sq ft' },
+    minLot: { panel: true, test: (l, v) => (l.lotAcres ?? 0) >= num(v), chip: (v) => v + '+ acres' },
+    stories: { panel: true, test: (l, v) => (v === '1' ? l.stories === 1 : (l.stories ?? 0) >= num(v)), chip: (v) => (v === '1' ? '1 story' : v + '+ stories') },
+    minYear: { panel: true, test: (l, v) => (l.yearBuilt ?? 0) >= num(v), chip: (v) => 'Built after ' + v },
+    maxYear: { panel: true, test: (l, v) => l.yearBuilt != null && l.yearBuilt <= num(v), chip: (v) => 'Built before ' + v },
+    maxHoa: { panel: true, test: (l, v) => (l.hoaMonthly ?? 0) <= num(v), chip: (v) => (v === '0' ? 'No HOA' : 'HOA up to $' + v) },
+    maxPpsf: { panel: true, test: (l, v) => l.sqft > 0 && l.price / l.sqft <= num(v), chip: (v) => 'Up to $' + v + '/sq ft' },
+    listed: { panel: true, test: (l, v) => l.daysOnMarket != null && l.daysOnMarket <= num(v), chip: (v) => 'Listed in ' + (v === '1' ? '1 day' : v + ' days') },
+    sold: { panel: true, test: (l, v) => !!l.soldDate && (Date.now() - new Date(l.soldDate + 'T12:00:00').getTime()) / 864e5 <= num(v), chip: (v) => 'Sold in ' + v + ' days' },
+    garage: { panel: true, test: (l, v) => (l.garage ?? 0) >= num(v), chip: (v) => v + '+ garage' },
+    cut: { panel: true, test: (l) => (l.priceCutPct ?? 0) > 0, chip: () => 'Price reduced' },
+    open: { panel: true, test: (l) => l.openHouseInDays != null && l.openHouseInDays <= 7, chip: () => 'Open house this week' },
+    pool: { panel: true, test: (l) => !!l.pool, chip: () => 'Pool' },
+    fire: { panel: true, test: (l) => !!l.fireplace, chip: () => 'Fireplace' },
+    base: { panel: true, test: (l) => !!l.basement, chip: () => 'Basement' },
+    newc: { panel: true, test: (l) => !!l.newConstruction, chip: () => 'New construction' },
+    s55: { panel: true, test: (l) => !!l.age55, chip: () => '55+ community' },
+    kw: { panel: true, test: (l, v) => { const hay = ' ' + String(l.kw || '') + ' ' + String(l.subdivision || ''); return v.toLowerCase().split(/\s+/).filter(Boolean).every((w) => hay.includes(w)); }, chip: (v) => '"' + v + '"' },
+    area: {},
+    sort: {},
+  };
+  const NAMES = Object.keys(FILTERS);
+  const CHECKS = new Set(['cut', 'open', 'pool', 'fire', 'base', 'newc', 's55', 'area']);
+  const getEl = (n) => form.elements.namedItem(n) as any;
 
   // ---- map ----
   const tiles = (import.meta.env.PUBLIC_MAP_TILES as string) || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
   const map = L.map('map', { scrollWheelZoom: true }).setView([35.79, -78.72], 10);
   const attribution = (import.meta.env.PUBLIC_MAP_ATTRIBUTION as string) || '&copy; OpenStreetMap contributors';
   L.tileLayer(tiles, { maxZoom: 18, attribution }).addTo(map);
-  const layer = L.layerGroup().addTo(map);
+  const layer = (L as any).markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 45 });
+  map.addLayer(layer);
   const pins = new Map();
+  let drawLayer: any = null;
 
-  // ---- state <-> url ----
+  // ---- read state from the URL, then keep the URL in sync ----
   const params = new URLSearchParams(location.search);
-  FIELDS.forEach((f) => { const el = form.elements[f]; if (el && params.get(f)) el.value = params.get(f); });
-  if (!params.get('town') && root.dataset.defaultTown) form.elements['town'].value = root.dataset.defaultTown;
+  function setValue(n, v) {
+    if (n === 'status') { const set = new Set(String(v).split(',')); document.querySelectorAll('#status-checks input').forEach((c: any) => { c.checked = set.has(c.value); }); return; }
+    const el = getEl(n); if (!el) return;
+    if (CHECKS.has(n)) el.checked = v === '1'; else el.value = v;
+  }
+  NAMES.forEach((n) => { if (params.get(n)) setValue(n, params.get(n)); });
+  if (!params.get('town') && root.dataset.defaultTown && getEl('town')) getEl('town').value = root.dataset.defaultTown;
 
-  const state = () => Object.fromEntries(FIELDS.map((f) => [f, (form.elements[f] as HTMLInputElement).value.trim()]));
+  function getValue(n) {
+    if (n === 'status') { const on = [...document.querySelectorAll('#status-checks input:checked')].map((c: any) => c.value); return on.length && on.length < document.querySelectorAll('#status-checks input').length ? on.join(',') : ''; }
+    const el = getEl(n); if (!el) return '';
+    if (CHECKS.has(n)) return el.checked ? '1' : '';
+    return String(el.value).trim();
+  }
+  const state = () => Object.fromEntries(NAMES.map((n) => [n, getValue(n)]));
+
+  function inPoly(pt, poly) {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [yi, xi] = poly[i], [yj, xj] = poly[j];
+      if (((xi > pt[1]) !== (xj > pt[1])) && pt[0] < ((yj - yi) * (pt[1] - xi)) / (xj - xi) + yi) inside = !inside;
+    }
+    return inside;
+  }
 
   function matches(l, s) {
-    if (s.town && l.town !== s.town) return false;
-    if (s.minPrice && l.price < +s.minPrice) return false;
-    if (s.maxPrice && l.price > +s.maxPrice) return false;
-    if (s.beds && (l.beds ?? 0) < +s.beds) return false;
-    if (s.baths && (l.baths ?? 0) < +s.baths) return false;
-    if (s.type && l.type !== s.type) return false;
+    for (const n of NAMES) { const f = FILTERS[n]; if (f.test && s[n] && !f.test(l, s[n])) return false; }
     if (s.q) {
-      const hay = `${fullAddress(l)} ${townName(l.town)} ${hoodName(l.town, l.neighborhood)}`.toLowerCase();
+      const hay = `${fullAddress(l)} ${l.zip || ''} ${townName(l.town)} ${hoodName(l.town, l.neighborhood)} ${l.subdivision || ''}`.toLowerCase();
       if (!s.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w))) return false;
+    }
+    if (s.area === '1' || poly) {
+      if (l.lat == null || l.lng == null) return false;
+      if (poly) { if (!inPoly([l.lat, l.lng], poly)) return false; }
+      else if (!map.getBounds().contains([l.lat, l.lng])) return false;
     }
     return true;
   }
@@ -123,38 +268,72 @@ const fmt = (n: number) => '$' + n.toLocaleString('en-US');
     priceAsc: (a, b) => a.price - b.price,
     priceDesc: (a, b) => b.price - a.price,
     beds: (a, b) => b.beds - a.beds || b.price - a.price,
+    ppsf: (a, b) => a.price / a.sqft - b.price / b.sqft,
+    cut: (a, b) => (b.priceCutPct ?? 0) - (a.priceCutPct ?? 0),
+    year: (a, b) => (b.yearBuilt ?? 0) - (a.yearBuilt ?? 0),
   };
+
+  // Hide any filter the loaded homes have no data for (the sold-records data has no beds, HOA and so on).
+  function applyCapabilities() {
+    const has = (k) => k === 'status' ? new Set(listings.map((l) => (l.status === 'New' ? 'For sale' : l.status))).size > 1
+      : listings.some((l) => l[k] != null && l[k] !== false && l[k] !== 0 || (k === 'hoaMonthly' && l[k] === 0));
+    panel.querySelectorAll('[data-needs]').forEach((el: any) => { el.hidden = !el.dataset.needs.split(',').some(has); });
+    // Status choices come from the data.
+    const box = document.getElementById('status-checks');
+    const order = ['For sale', 'Coming soon', 'Pending', 'Sold'];
+    const present = order.filter((st) => listings.some((l) => (l.status === 'New' ? 'For sale' : l.status) === st));
+    if (!box.children.length) box.innerHTML = present.map((st) => `<label class="hh-check"><input type="checkbox" value="${esc(st)}" /> ${esc(st)}</label>`).join('');
+    NAMES.forEach((n) => { if (params.get(n) && n === 'status') setValue(n, params.get(n)); });
+    const sort = getEl('sort');
+    [['ppsf', 'Price per sq ft: low to high', 'sqft'], ['cut', 'Biggest price cut', 'priceCutPct'], ['year', 'Newest built', 'yearBuilt']].forEach(([v, label, need]) => {
+      if (has(need) && !sort.querySelector(`option[value="${v}"]`)) sort.add(new Option(label, v));
+    });
+    if (params.get('sort')) sort.value = params.get('sort');
+  }
+
+  function renderChips(s) {
+    const items = NAMES.filter((n) => FILTERS[n].chip && s[n] && n !== 'town').map((n) => ({ n, label: FILTERS[n].chip(s[n]) }));
+    if (s.area === '1') items.push({ n: 'area', label: 'Map area' });
+    if (poly) items.push({ n: 'poly', label: 'Drawn area' });
+    chips.hidden = !items.length;
+    chips.innerHTML = items.map((c) => `<button type="button" class="hh-chip" data-clear="${esc(c.n)}">${esc(c.label)} <span aria-hidden="true">&times;</span><span class="hh-sr"> remove filter</span></button>`).join('')
+      + (items.length > 1 ? '<button type="button" class="hh-reset" id="chips-clear">Clear all</button>' : '');
+    const moreCount = NAMES.filter((n) => FILTERS[n].panel && s[n]).length;
+    const mc = document.getElementById('more-count'); mc.hidden = !moreCount; mc.textContent = String(moreCount);
+    document.getElementById('open-more').classList.toggle('is-set', moreCount > 0);
+  }
 
   function render(fit = true) {
     const s = state();
     const list = listings.filter((l) => matches(l, s)).sort(sorters[s.sort] || sorters.new);
-
     if (fit) shown = PAGE;
     results.innerHTML = list.slice(0, shown).map(cardHTML).join('');
-    lastList = list;
     const left = list.length - shown;
     document.getElementById('more-wrap').hidden = left <= 0;
     document.getElementById('more').textContent = `Show ${Math.min(PAGE, left)} more homes (${left} left)`;
     empty.hidden = list.length > 0;
     count.textContent = `${list.length} ${list.length === 1 ? 'home' : 'homes'}`;
+    document.getElementById('panel-done').textContent = list.length ? `Show ${list.length} ${list.length === 1 ? 'home' : 'homes'}` : 'No homes match';
+    renderChips(s);
 
     layer.clearLayers();
     pins.clear();
-    list.filter((l) => l.lat != null && l.lng != null).forEach((l) => {
+    const placed = list.filter((l) => l.lat != null && l.lng != null);
+    placed.forEach((l) => {
       const icon = L.divIcon({ className: 'hh-pin', html: `<span>${moneyShort(l.price)}</span>`, iconSize: [0, 0] });
-      const m = L.marker([l.lat, l.lng], { icon }).addTo(layer);
+      const m = L.marker([l.lat, l.lng], { icon });
       m.bindPopup(`<a class="hh-popup" href="${esc(listingUrl(l))}"><strong>${money(l.price)}</strong><br>${l.beds != null ? esc(l.beds) + ' bd · ' + esc(l.baths) + ' ba<br>' : ''}${esc(l.address)}</a>`);
       m.on('click', () => highlight(l.id, true));
+      layer.addLayer(m);
       pins.set(l.id, m);
     });
-    const placed = list.filter((l) => l.lat != null && l.lng != null);
-    if (fit && placed.length) {
+    if (fit && !poly && s.area !== '1' && placed.length) {
       map.fitBounds(L.latLngBounds(placed.map((l) => [l.lat, l.lng])), { padding: [50, 50], maxZoom: 13 });
     }
     window.dispatchEvent(new Event('hh:refresh-saved'));
 
     const q = new URLSearchParams();
-    FIELDS.forEach((f) => { if (s[f] && !(f === 'sort' && s[f] === 'new')) q.set(f, s[f]); });
+    NAMES.forEach((n) => { if (s[n] && !(n === 'sort' && s[n] === 'new')) q.set(n, s[n]); });
     history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
   }
 
@@ -162,26 +341,68 @@ const fmt = (n: number) => '$' + n.toLocaleString('en-US');
     document.querySelectorAll('.hh-card.is-active').forEach((c) => c.classList.remove('is-active'));
     pins.forEach((m, k) => m.getElement()?.classList.toggle('is-active', k === id));
     const card = results.querySelector(`[data-id="${id}"]`);
-    if (card) {
-      card.classList.add('is-active');
-      if (scroll) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    }
+    if (card) { card.classList.add('is-active'); if (scroll) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
   }
-  results.addEventListener('mouseover', (e) => {
-    const c = e.target.closest && e.target.closest('.hh-card');
-    if (c) highlight(c.dataset.id, false);
-  });
+  results.addEventListener('mouseover', (e: any) => { const c = e.target.closest && e.target.closest('.hh-card'); if (c) highlight(c.dataset.id, false); });
 
   document.getElementById('more').addEventListener('click', () => { shown += PAGE; render(false); });
   form.addEventListener('input', () => render(true));
+  panel.addEventListener('input', () => render(true));
   form.addEventListener('submit', (e) => e.preventDefault());
-  document.getElementById('reset').addEventListener('click', () => {
-    FIELDS.forEach((f) => { form.elements[f].value = f === 'sort' ? 'new' : f === 'town' ? root.dataset.defaultTown || '' : ''; });
+
+  function clearOne(n) {
+    if (n === 'poly') { poly = null; if (drawLayer) { map.removeLayer(drawLayer); drawLayer = null; } document.getElementById('draw-clear').hidden = true; return; }
+    if (n === 'status') { document.querySelectorAll('#status-checks input').forEach((c: any) => (c.checked = false)); return; }
+    const el = getEl(n); if (!el) return;
+    if (CHECKS.has(n)) el.checked = false; else el.value = '';
+  }
+  function clearAll() {
+    NAMES.forEach((n) => { if (n === 'sort') getEl('sort').value = 'new'; else if (n === 'town') getEl('town').value = root.dataset.defaultTown || ''; else clearOne(n); });
+    clearOne('poly');
+    form.querySelectorAll('select').forEach((s: any) => s.classList.remove('is-set'));
     render(true);
+  }
+  document.getElementById('reset').addEventListener('click', clearAll);
+  document.getElementById('panel-clear').addEventListener('click', clearAll);
+  chips.addEventListener('click', (e: any) => {
+    if (e.target.closest('#chips-clear')) return clearAll();
+    const b = e.target.closest('[data-clear]'); if (!b) return;
+    clearOne(b.dataset.clear); render(true);
   });
 
+  // ---- more-filters panel ----
+  document.getElementById('open-more').addEventListener('click', () => panel.showModal());
+  document.getElementById('panel-x').addEventListener('click', () => panel.close());
+  document.getElementById('panel-done').addEventListener('click', () => panel.close());
+  panel.addEventListener('click', (e) => { if (e.target === panel) panel.close(); });
+
+  // ---- map area: move the map, or draw a shape ----
+  let moveTimer;
+  map.on('moveend', () => { if ((getEl('area') as HTMLInputElement).checked && !poly) { clearTimeout(moveTimer); moveTimer = setTimeout(() => render(false), 150); } });
+  const drawBtn = document.getElementById('draw-btn'), drawClear = document.getElementById('draw-clear'), hint = document.getElementById('draw-hint');
+  let pts: [number, number][] = [], drawing = false, sketch: any = null;
+  function stopDrawing() { drawing = false; drawBtn.setAttribute('aria-pressed', 'false'); hint.hidden = true; map.getContainer().style.cursor = ''; map.off('click', onDrawClick); if (sketch) { map.removeLayer(sketch); sketch = null; } }
+  function onDrawClick(e) {
+    const first = pts[0];
+    if (first && pts.length >= 3 && map.latLngToContainerPoint(e.latlng).distanceTo(map.latLngToContainerPoint(first)) < 16) {
+      poly = pts.slice(); stopDrawing();
+      if (drawLayer) map.removeLayer(drawLayer);
+      drawLayer = L.polygon(poly, { color: '#2f5be0', weight: 2, fillOpacity: 0.08 }).addTo(map);
+      drawClear.hidden = false; (getEl('area') as HTMLInputElement).checked = false; render(false); return;
+    }
+    pts.push([e.latlng.lat, e.latlng.lng]);
+    if (sketch) map.removeLayer(sketch);
+    sketch = L.polyline(pts, { color: '#2f5be0', weight: 2, dashArray: '4 4' }).addTo(map);
+  }
+  drawBtn.addEventListener('click', () => {
+    if (drawing) { stopDrawing(); return; }
+    clearOne('poly'); pts = []; drawing = true; drawBtn.setAttribute('aria-pressed', 'true'); hint.hidden = false;
+    map.getContainer().style.cursor = 'crosshair'; map.on('click', onDrawClick); render(false);
+  });
+  drawClear.addEventListener('click', () => { clearOne('poly'); render(true); });
+
   // ---- mobile list/map toggle ----
-  document.querySelectorAll('.hh-viewtoggle button').forEach((b) => {
+  document.querySelectorAll('.hh-viewtoggle button').forEach((b: any) => {
     b.addEventListener('click', () => {
       root.dataset.view = b.dataset.v;
       document.querySelectorAll('.hh-viewtoggle button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
@@ -189,5 +410,5 @@ const fmt = (n: number) => '$' + n.toLocaleString('en-US');
     });
   });
 
-  loadListings().then((rows) => { listings = rows; render(true); setTimeout(() => map.invalidateSize(), 100); });
+  loadListings().then((rows) => { listings = rows; applyCapabilities(); render(true); setTimeout(() => map.invalidateSize(), 100); });
 </script>

@@ -195,3 +195,8 @@ Known and accepted for now (worth a professional look before launch):
 - [ ] Run migration `0008_agent_terms.sql`.
 - [ ] Optional: Equal Housing Opportunity logo.
 - [ ] Run `npm run build && npm run test:compliance` before every launch.
+
+## Search filters
+- [ ] The More filters panel hides any filter the loaded homes have no data for. After the Spark feed is connected, open the panel and confirm each filter appears and gives sensible counts.
+- [ ] Open house filter needs the MLS open-house data (not mapped yet). Confirm with Doorify/Spark.
+- [ ] Ask the BIC to approve the "55+ community" filter wording (housing for older persons is a fair-housing exemption with its own rules). No school, crime or "family-friendly" filters, by design.

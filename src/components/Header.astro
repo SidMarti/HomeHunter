@@ -9,8 +9,8 @@ const tabs = [
   { label: 'Search Homes', short: 'Search', href: '/homes/', menu: 'search' },
   { label: 'Buy in NC', short: 'Buy', href: '/your-path/', match: ['/your-path/', '/buy/'], menu: 'buy' },
   { label: 'Sell in NC', short: 'Sell', href: '/sell/', menu: 'sell' },
-  { label: 'Home Value', short: 'Value', href: '/tools/home-value/' },
-  { label: 'Financing', href: '/financing/', menu: 'financing' },
+  { label: 'Home Value', short: 'Value', href: '/tools/home-value/', menu: 'value' },
+  { label: 'Financial Literacy', short: 'Financial', href: '/financing/', menu: 'financing' },
 ];
 // Dropdowns (desktop only). Every page in them is also in the footer and reachable without a mouse.
 const menus: Record<string, { title: string; links: [string, string, string, string?][] }> = {
@@ -34,9 +34,12 @@ const menus: Record<string, { title: string; links: [string, string, string, str
     ['Cash to close', '/tools/cash-to-close/', 'What you need on closing day'],
     ['Honest guides', '/learn/', 'Costs, contracts and how agents get paid'],
   ] },
+  value: { title: 'What is my home worth?', links: [
+    ['Home value request', '/tools/home-value/', 'A local agent\'s opinion of value'],
+    ['Recent sales near you', '/tools/sold-comps/', 'Sold homes like yours'],
+  ] },
   sell: { title: 'Selling', links: [
     ['How to sell in NC', '/sell/', 'Eight steps with the money lessons'],
-    ['Home value request', '/tools/home-value/', 'A local agent\'s opinion of value'],
     ['Recent sales near you', '/tools/sold-comps/', 'Sold homes like yours'],
     ['Seller net estimator', '/tools/seller-net/', 'What you keep after costs'],
     ['What it costs to sell in NC', '/learn/selling-costs-nc/', 'The full cost list'],

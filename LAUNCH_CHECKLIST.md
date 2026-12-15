@@ -205,3 +205,9 @@ Known and accepted for now (worth a professional look before launch):
 - [ ] Decide the real vetting criteria with the BIC and an NC real estate attorney, and actually perform each check (license and discipline lookup on NCREC, experience, screening call, signed agent terms). Keep a written record for each agent.
 - [ ] Until that is true, remove or soften "agents we choose with care" on the home page and the "Agents chosen with care" tile, and keep the draft banner on /how-we-choose-agents/.
 - [ ] Keep sponsored placement separate from vetting. Payment must never change a vetting result.
+
+## Copy and word-smithing overhaul (not started, decided to wait)
+- [ ] Do a full copy overhaul with the strongest writing model (Claude Opus 5.5 or Fable 5.2), in batches: home page and the 10 steps first, then guides, tools, towns and agent pages.
+- [ ] Before starting, pick the voice (for example plain, warm, no hype, no jargon) and the scope (headlines and buttons only, or full pages).
+- [ ] Guardrails for every rewrite: keep fair housing wording, disclaimers and draft banners; no "agents we vet" claim until the BIC confirms the real checklist; no "best", "guaranteed" or steering language; keep MLS/IDX attribution.
+- [ ] Show screenshots and get approval for each batch before committing.

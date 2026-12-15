@@ -670,3 +670,17 @@ body{top:0!important}
 form.contact-form-card:not(.lead-form),form.hv-authform{padding:28px}
 form.contact-form-card:not(.lead-form)>label,form.hv-authform>label{display:flex;flex-direction:column;gap:6px}
 @media(max-width:560px){form.contact-form-card:not(.lead-form),form.hv-authform{padding:20px}}
+
+/* Find a realtor: clean, modern layout */
+.fr-section{padding:44px 0 72px;background:#fff}
+.fr-wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.fr-wrap .lead-form{box-shadow:0 10px 34px rgba(20,27,52,.1);border:1px solid var(--ink-200);border-radius:14px}
+.lead-form--agent label:has([name=timeline]),.lead-form--agent label:has([name=agent]){grid-column:1/-1}
+.fr-good{display:flex;gap:12px;align-items:flex-start;margin:20px 0 0;padding:14px 16px;background:var(--blue-soft);border:1px solid rgba(31,79,181,.2);border-radius:12px;color:var(--ink-900)}
+.fr-good svg{flex:none;color:var(--blue);margin-top:1px}
+.fr-good p{margin:0;font-size:.9rem;line-height:1.55;color:var(--ink-700)}
+.fr-good b{color:var(--ink-950)}
+.fr-good a{color:var(--blue);text-decoration:underline;font-weight:600}
+.fr-more{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 28px;margin:22px 0 0;font-size:.92rem;color:var(--ink-600);text-align:center}
+.fr-more a{color:var(--blue);font-weight:600}
+.fr-more a:hover{text-decoration:underline}

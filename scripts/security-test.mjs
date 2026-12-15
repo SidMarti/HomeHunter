@@ -49,6 +49,7 @@ r = await post('/api/auth/login', { email, password: pw }); ok(r.status === 429,
 // --- leads
 const lead = { name: 'T Tester', email: 'lead@example.com', phone: '9195550100', consent: true, consentText: 'x', intent: 'test' };
 r = await post('/api/lead', { ...lead, consent: false }); ok(r.status === 400, 'lead requires consent', r.status);
+r = await post('/api/lead', { ...lead, consentKey: 'made-up' }); ok(r.status === 400, 'lead refuses an unknown consent form type', r.status);
 r = await post('/api/lead', lead, { origin: 'https://evil.example' }); ok(r.status === 403, 'lead blocks cross-site origin', r.status);
 r = await post('/api/lead', {}, { raw: JSON.stringify({ pad: 'x'.repeat(30000) }) }); ok(r.status === 413 || r.status === 429, 'oversized lead body refused', r.status);
 r = await post('/api/lead', { ...lead, name: '<script>alert(1)</script>' }); ok(r.status === 200, 'lead with markup is accepted (escaped when emailed)', r.status);

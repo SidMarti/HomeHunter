@@ -9,7 +9,6 @@ const extras = [
   { name: 'down', label: 'Down payment I could put down', options: ['Under 5%', '5% to 10%', '10% to 20%', '20% or more', 'Not sure'] },
   { name: 'timeline', label: 'Timeline', options: ['Within 3 months', '3 to 6 months', '6+ months', 'Just exploring'] },
 ];
-const consent = `By checking this box, I agree that ${site.brand}, operated by ${site.brokerage}, and mortgage lenders it works with may contact me by phone, text (including automated dialing or messaging) and email at the details above about financing options. Consent is not a condition of any purchase or service. Message and data rates may apply. Reply STOP to opt out of texts.`;
 const loans = [
   { t: 'Conventional', p: 'Not backed by the government. Down payments can be as low as 3% to 5%. Mortgage insurance (PMI) applies under 20% down and can be removed later.' },
   { t: 'FHA', p: 'Government-insured, with lower down payments and more flexible credit rules. Comes with mortgage insurance premiums that can last longer.' },
@@ -66,7 +65,7 @@ const loans = [
         <p class="eyebrow section-eyebrow">Talk to a lender</p>
         <h2 class="section-title" style="color:#fff">Get your questions answered</h2>
       </div>
-      <LeadForm intent="financing" extras={extras} consent={consent} heading="Tell us about your plans" button="Request a call" />
+      <LeadForm intent="financing" extras={extras} consentKey="financing" heading="Tell us about your plans" button="Request a call" />
       <p style="text-align:center;margin-top:1rem;color:rgba(255,255,255,.8)">We encourage you to compare more than one lender. Asking here does not obligate you to use anyone.</p>
     </div>
   </section>

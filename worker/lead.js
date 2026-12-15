@@ -1,4 +1,6 @@
 import { sendEmail, leadEmail } from './email.js';
+import site from '../src/data/site.json';
+import { consentFor, CONSENT_VERSION } from '../src/lib/consent.js';
 import { allow, clientIp, sameOrigin, tooMany, bodyTooBig } from './limits.js';
 // Lead capture handler for POST /api/lead (called from worker/index.js)
 // Bindings/vars (wrangler.toml / dashboard): DB (D1), TURNSTILE_SECRET (secret), CRM_WEBHOOK_URL (optional)
@@ -38,7 +40,13 @@ export async function handleLead(ctx) {
     return json({ error: 'invalid' }, 400);
   }
   if (data.consent !== true) return json({ error: 'consent_required' }, 400);
-  const consentText = clean(data.consentText, 1500);
+  // The wording on record comes from the server, never from the browser. If the browser says it showed
+  // something different, that is kept alongside for review.
+  const consentKey = clean(data.consentKey, 20) || 'default';
+  const serverText = consentFor(consentKey, site);
+  if (!serverText) return json({ error: 'invalid' }, 400);
+  const shown = clean(data.consentText, 1500);
+  const consentText = `[${CONSENT_VERSION} ${consentKey}] ${serverText}` + (shown && shown !== serverText ? ` || BROWSER SHOWED DIFFERENT TEXT: ${shown}` : '');
 
   // Turnstile verification (only enforced when a secret is configured)
   if (env.TURNSTILE_SECRET) {

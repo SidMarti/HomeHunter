@@ -38,6 +38,7 @@ Anything marked **ASK** is something Claude should raise with Sid again before l
 
 ## Legal and compliance (needs broker and an NC real estate attorney)
 - [ ] **ASK:** Broker-in-charge approval for the site and for taking leads.
+- [ ] Attorney review of all three consent wordings in `src/lib/consent.js` (default, sharing, financing), including the phone and text (automated dialing) language and whether the sharing form names who gets the information.
 - [ ] Attorney review of the "Find a Local Realtor" consent (shares info with independent agents).
 - [ ] Attorney review of the Financing form consent ("mortgage lenders it works with").
 - [ ] Decide the lead-sale structure (flat fee vs referral fee) before any agent is charged. NC and RESPA rules apply.
@@ -137,7 +138,7 @@ To do:
 ## Second security and speed pass (December 2026)
 Done: security headers on every API answer; unexpected errors return a plain "server_error" instead of crashing; a daily cleanup job (cron in `wrangler.toml`) removes expired sessions, email tokens and rate-limit counters; password-reset and email-confirm pages hide their link from other sites and stay out of search; lead form rejects non-object bodies. `npm run test:security` now has 37 checks, all passing. Page weight (uncompressed, local): home about 300 KB, buy guide pages about 190 KB, search about 550 KB including the map; Cloudflare compresses these to roughly a quarter.
 Known and accepted for now (worth a professional look before launch):
-- [ ] The consent text saved with each lead comes from the browser. A determined person could send different wording. Fix before selling leads: have the server store the exact consent wording by form type and version.
+- [x] Consent wording is now stored by the server, not taken from the browser: `src/lib/consent.js` holds the wording for each form type (default, sharing with independent agents, financing) and a version number (`v1`). Each consent record starts with `[v1 sharing]` etc. If a browser claims it showed different text, that is saved too after `BROWSER SHOWED DIFFERENT TEXT`. When a lawyer changes any wording, bump `CONSENT_VERSION` so old records still show what was displayed at the time.
 - [ ] Passwords use PBKDF2 with 100,000 rounds, the maximum Cloudflare Workers allows. It is acceptable but below current best practice (600,000). Consider a stronger scheme or passkeys later.
 - [ ] The session cookie could use the stricter `__Host-` name prefix. Small change; do it before launch so nobody has to sign in twice later.
 - [ ] No check against known-breached passwords at sign-up.

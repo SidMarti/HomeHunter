@@ -1,5 +1,6 @@
 ---
 import site from '../data/site.json';
+import { consentFor } from '../lib/consent.js';
 interface Props {
   intent?: string;
   heading?: string;
@@ -9,10 +10,8 @@ interface Props {
   neighborhood?: string;
   /** Extra dropdown questions, saved with the lead as "details". */
   extras?: { name: string; label: string; options?: string[]; type?: 'text' }[];
-  /** true = consent text says the visitor's info may be shared with independent agents. */
-  sharing?: boolean;
-  /** Fully custom consent wording (overrides the default and `sharing`). */
-  consent?: string;
+  /** Which consent wording to show: 'default', 'sharing' (info may go to independent agents) or 'financing'. The server stores this exact wording. */
+  consentKey?: 'default' | 'sharing' | 'financing';
 }
 const {
   intent = 'general',
@@ -22,17 +21,13 @@ const {
   town = '',
   neighborhood = '',
   extras = [],
-  sharing = false,
-  consent = '',
+  consentKey = 'default',
 } = Astro.props;
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY;
-const tail = 'Consent is not a condition of any purchase or service. Message and data rates may apply. Reply STOP to opt out of texts.';
-const consentText = consent ? consent : sharing
-  ? `By checking this box, I agree that ${site.brand}, operated by ${site.brokerage}, may share my information with independent real estate agents and brokerages, and that they and ${site.brokerage} may contact me by phone, text (including automated dialing or messaging) and email at the details above about my real estate request. ${tail}`
-  : `By checking this box, I agree that ${site.brokerage} and its agents may contact me by phone, text (including automated dialing or messaging) and email at the details above about real estate services. ${tail}`;
+const consentText = consentFor(consentKey, site);
 const formId = `lead-${intent}-${Math.random().toString(36).slice(2, 7)}`;
 ---
-<form class="lead-form contact-form contact-form-card" id={formId} data-intent={intent} data-town={town} data-neighborhood={neighborhood} novalidate>
+<form class="lead-form contact-form contact-form-card" id={formId} data-intent={intent} data-consent-key={consentKey} data-town={town} data-neighborhood={neighborhood} novalidate>
   <h3>{heading}</h3>
   <label for={`${formId}-name`}>Name
     <input type="text" id={`${formId}-name`} name="name" autocomplete="name" required />
@@ -91,6 +86,7 @@ const formId = `lead-${intent}-${Math.random().toString(36).slice(2, 7)}`;
         intent: form.dataset.intent, town: form.dataset.town, neighborhood: form.dataset.neighborhood,
         sourceUrl: location.href,
         consent: true,
+        consentKey: form.dataset.consentKey,
         consentText: form.querySelector('[data-consent-text]')!.textContent,
         turnstile: fd.get('cf-turnstile-response') || '',
         details: Object.fromEntries([...form.querySelectorAll('[data-extra]')].map((el) => [el.name, el.value])),

@@ -115,3 +115,21 @@ The importer is built and tested against a mock RESO feed only. It has never tou
 - [ ] After Spark is approved: in Cloudflare Builds, set the build command to `npm run build:mls` and add `SPARK_ACCESS_TOKEN` as a build secret. If the pull fails the build fails, so the last good site stays live. (Until then keep the normal `npm run build`.)
 - [ ] Create a Cloudflare deploy hook, save it as the GitHub secret `CF_DEPLOY_HOOK`, and set the GitHub variable `MLS_REFRESH_ENABLED` to `true`. The workflow `.github/workflows/refresh-listings.yml` then rebuilds hourly. Ask Doorify how often data must refresh.
 - [ ] Map tiles: pick a provider with a production plan (MapTiler, Stadia Maps, Mapbox or similar), then set `PUBLIC_MAP_TILES` (tile URL) and `PUBLIC_MAP_ATTRIBUTION` (the provider's required credit) as build variables. Until then the free OpenStreetMap tiles are fine for testing but not for launch traffic.
+
+## Security and performance review (December 2026)
+Done and tested (`npm run test:security` runs 34 checks against a local copy of the Worker and database):
+- [x] Rate limits: sign-in (per address and per account), sign-up, password reset, lead forms, listing stats. Stored in D1 using the `chat_usage` table, so `migrations/0006_chat_usage.sql` must be run for them to work. Without it they silently do nothing.
+- [x] Cross-site request checks on every form and API that changes data; oversized request bodies refused.
+- [x] Listing text from the MLS is escaped everywhere it becomes HTML (cards, map popups, structured data); photo links must be http(s).
+- [x] Sessions: HttpOnly, Secure, SameSite cookies; logout and password reset end sessions on the server; unknown-email and wrong-password errors look the same.
+- [x] Upgraded Astro 5 to 7 (fixes a critical XSS advisory and the high ones). Four moderate advisories remain in build-time tools only (svgo and css-what); nothing from them ships to visitors.
+- [x] Listing data moved out of the browser bundle and the Worker into one built file (`/listings.json`, no descriptions), so thousands of MLS listings will not slow the site down.
+- [x] Accessibility scan (axe, WCAG AA) on 9 key pages at desktop and phone size: color contrast fixed; no other violations found.
+- [x] Extra security headers; long caching for hashed assets and images.
+To do:
+- [ ] Run `migrations/0006_chat_usage.sql` (needed for the rate limits). Note: a person who types the wrong password 8 times in 15 minutes is locked out of that account for the rest of the window; that also lets someone annoy a known email address. Turnstile is the better long-term fix.
+- [ ] Turnstile on sign-in, sign-up and forms (listed above); the limits here are a backstop.
+- [ ] Add a Content-Security-Policy header. Skipped for now because the site uses inline scripts and map tiles; a wrong policy would break pages. Do it after launch hosts (tiles, Turnstile, analytics) are final.
+- [ ] Have someone other than the builder (a security-minded developer) look at sign-in and lead handling before real people's data goes in. These checks are automated and not a professional penetration test.
+- [ ] Re-run `npm audit` and `npm run test:security` after any dependency change. `schema.sql` and the numbered migrations overlap (running both gives harmless "duplicate column" errors on a fresh database).
+- [ ] The test uses a local database. Do not point it at the live site: it creates accounts and trips the limits.

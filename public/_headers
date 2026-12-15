@@ -2,7 +2,9 @@
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Cross-Origin-Opener-Policy: same-origin
+  X-Permitted-Cross-Domain-Policies: none
   Strict-Transport-Security: max-age=15552000; includeSubDomains
 
 /*.css
@@ -14,5 +16,11 @@
 /*.js
   Cache-Control: public, max-age=0, must-revalidate
 
-/images/*
+/_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+/img/*
+  Cache-Control: public, max-age=2592000
+
+/listings.json
+  Cache-Control: public, max-age=300

@@ -1,6 +1,7 @@
 // Accounts: email + password, server-side sessions in D1, HttpOnly cookie.
 // Passwords are hashed with PBKDF2-SHA256 (100k iterations is the Workers maximum) and a per-user salt.
 import { sendEmail, emailConfigured, resetEmail, verifyEmail } from './email.js';
+import { allow, clientIp, tooMany, bodyTooBig, sameOrigin as sharedSameOrigin } from './limits.js';
 const COOKIE = 'hh_session';
 const SESSION_DAYS = 30;
 const enc = new TextEncoder();
@@ -60,16 +61,13 @@ export async function getUser(request, env) {
 }
 
 // Cross-site request guard for state-changing calls (on top of SameSite=Lax).
-function sameOrigin(request) {
-  const origin = request.headers.get('origin');
-  if (!origin) return true;
-  return new URL(origin).host === new URL(request.url).host;
-}
+const sameOrigin = sharedSameOrigin;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const clean = (v, max) => String(v ?? '').trim().slice(0, max);
 
 async function readJson(request) {
+  if (bodyTooBig(request)) return null;
   try { return await request.json(); } catch { return null; }
 }
 
@@ -106,6 +104,7 @@ export async function handleAuth({ request, env, path, waitUntil = () => {} }) {
   if (!sameOrigin(request)) return json({ error: 'bad_origin' }, 403);
 
   if (path === '/api/auth/signup' && method === 'POST') {
+    if (!(await allow(env, request, 'signup', clientIp(request), 6, 60))) return tooMany();
     const d = await readJson(request);
     if (!d) return json({ error: 'bad_request' }, 400);
     const name = clean(d.name, 100), email = clean(d.email, 200).toLowerCase(), password = String(d.password ?? '');
@@ -133,6 +132,8 @@ export async function handleAuth({ request, env, path, waitUntil = () => {} }) {
     const d = await readJson(request);
     if (!d) return json({ error: 'bad_request' }, 400);
     const email = clean(d.email, 200).toLowerCase(), password = String(d.password ?? '');
+    // Slow down guessing: per address and per account.
+    if (!(await allow(env, request, 'login-ip', clientIp(request), 20, 15)) || !(await allow(env, request, 'login-acct', email, 8, 15))) return tooMany();
     const u = await env.DB.prepare('SELECT id, name, email, pw_hash, pw_salt FROM users WHERE email = ?').bind(email).first();
     // Hash even when the user is unknown so response time doesn't reveal which emails exist.
     const attempt = await hashPassword(password, u ? fromHex(u.pw_salt) : new Uint8Array(16));
@@ -149,6 +150,7 @@ export async function handleAuth({ request, env, path, waitUntil = () => {} }) {
 
   if (path === '/api/auth/forgot' && method === 'POST') {
     if (!emailConfigured(env)) return json({ error: 'email_not_configured' }, 503);
+    if (!(await allow(env, request, 'forgot', clientIp(request), 6, 60))) return tooMany();
     const d = await readJson(request);
     const email = clean(d?.email, 200).toLowerCase();
     if (EMAIL_RE.test(email)) {
@@ -168,6 +170,7 @@ export async function handleAuth({ request, env, path, waitUntil = () => {} }) {
   }
 
   if (path === '/api/auth/reset' && method === 'POST') {
+    if (!(await allow(env, request, 'reset', clientIp(request), 10, 60))) return tooMany();
     const d = await readJson(request);
     const password = String(d?.password ?? '');
     if (password.length < 10 || password.length > 200) return json({ error: 'password_length' }, 400);

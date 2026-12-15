@@ -1,7 +1,10 @@
 // AI helper for visitors. Calls Anthropic's Messages API with a few tools that run here on the server.
 // Settings (Cloudflare): ANTHROPIC_API_KEY (secret). Optional: CHAT_MODEL, CHAT_PER_PERSON_DAILY, CHAT_DAILY_LIMIT.
 // Conversations are not stored. Only a per-day message count is kept (to control cost).
-import listings, { isRecords } from '../src/data/listings.js';
+import site from '../src/data/site.json';
+import { loadListings } from './data.js';
+import { sameOrigin, bodyTooBig } from './limits.js';
+const isRecords = site.dataset === 'records';
 
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
@@ -82,7 +85,7 @@ const TOOLS = [
 
 const num = (v, d) => (Number.isFinite(Number(v)) && v !== null && v !== undefined && v !== '' ? Number(v) : d);
 
-function runTool(name, input = {}) {
+function runTool(name, input = {}, listings = []) {
   if (name === 'search_homes') {
     const t = input.town ? TOWNS[String(input.town).toLowerCase()] : null;
     const out = listings.filter((l) =>
@@ -140,9 +143,10 @@ async function underLimit(env, request) {
 
 export async function handleChat({ request, env }) {
   if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
-  const origin = request.headers.get('origin');
-  if (origin && new URL(origin).host !== new URL(request.url).host) return json({ error: 'bad_origin' }, 403);
+  if (!sameOrigin(request)) return json({ error: 'bad_origin' }, 403);
   if (!env.ANTHROPIC_API_KEY) return json({ error: 'not_configured' }, 503);
+  if (bodyTooBig(request, 60000)) return json({ error: 'too_large' }, 413);
+  const allListings = await loadListings(env, new URL(request.url).origin);
 
   let body; try { body = await request.json(); } catch { return json({ error: 'bad_request' }, 400); }
   const incoming = Array.isArray(body?.messages) ? body.messages.slice(-12) : [];
@@ -169,7 +173,7 @@ export async function handleChat({ request, env }) {
         convo.push({ role: 'assistant', content: data.content });
         convo.push({
           role: 'user',
-          content: data.content.filter((b) => b.type === 'tool_use').map((b) => ({ type: 'tool_result', tool_use_id: b.id, content: JSON.stringify(runTool(b.name, b.input)) })),
+          content: data.content.filter((b) => b.type === 'tool_use').map((b) => ({ type: 'tool_result', tool_use_id: b.id, content: JSON.stringify(runTool(b.name, b.input, allListings)) })),
         });
         continue;
       }

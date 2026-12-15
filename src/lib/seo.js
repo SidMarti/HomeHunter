@@ -96,3 +96,6 @@ export function listingSchema(base, l) {
     },
   };
 }
+
+// JSON for a <script type="application/ld+json"> block. Escapes "<" so listing text can never close the script tag.
+export const ld = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c');

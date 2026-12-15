@@ -1,4 +1,5 @@
 ---
+import { ld as ldJson } from '../lib/seo.js';
 interface Crumb { name: string; href?: string }
 const { items } = Astro.props as { items: Crumb[] };
 const base = Astro.site?.href.replace(/\/$/, '') ?? '';
@@ -22,5 +23,5 @@ const ld = {
       </>
     ))}
   </div>
-  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <script type="application/ld+json" set:html={ldJson(ld)} />
 </nav>

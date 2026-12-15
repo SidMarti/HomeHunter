@@ -1,10 +1,10 @@
 // Real first-party counts per listing: days on House Hunter, views, saves.
 // Nothing is faked or padded. If the table is missing the API says so and the page hides the line.
-import listings from '../src/data/listings.js';
+import { loadListings } from './data.js';
+import { allow, clientIp, sameOrigin, tooMany } from './limits.js';
 
 // Only count activity for listings that exist on the site. When the MLS feed replaces the sample data,
 // load the live listing IDs here instead.
-const KNOWN = new Set(listings.map((l) => l.id));
 const BOT = /bot|crawl|spider|slurp|preview|monitor|headless|curl|wget/i;
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
@@ -18,6 +18,7 @@ const shape = (row) => ({
 export async function handleStats({ request, env }) {
   if (!env.DB) return json({ error: 'not_configured' }, 503);
   const url = new URL(request.url);
+  const KNOWN = new Set((await loadListings(env, url.origin)).map((l) => l.id));
   const now = new Date().toISOString();
   try {
     if (request.method === 'GET' && url.pathname === '/api/listing-stats/all') {
@@ -34,8 +35,8 @@ export async function handleStats({ request, env }) {
       return json(shape(row));
     }
     if (request.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
-    const origin = request.headers.get('origin');
-    if (origin && new URL(origin).host !== url.host) return json({ error: 'bad_origin' }, 403);
+    if (!sameOrigin(request)) return json({ error: 'bad_origin' }, 403);
+    if (!(await allow(env, request, 'stats', clientIp(request), 300, 60))) return tooMany();
     let d; try { d = await request.json(); } catch { return json({ error: 'bad_request' }, 400); }
     const id = String(d?.id ?? '');
     if (!KNOWN.has(id)) return json({ error: 'not_found' }, 404);

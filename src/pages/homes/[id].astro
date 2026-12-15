@@ -15,6 +15,7 @@ export function getStaticPaths() {
 const { l } = Astro.props;
 const town = townName(l.town);
 const hood = hoodName(l.town, l.neighborhood);
+const photos = (l.photos || []).filter((u: string) => /^https?:\/\//i.test(u));
 const similar = listings.filter((x) => x.id !== l.id && x.town === l.town).slice(0, 3);
 const labels = ['Front', 'Backyard', 'Kitchen', 'Living room'];
 const sold = l.soldDate ? new Date(l.soldDate + 'T12:00:00').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
@@ -54,10 +55,10 @@ const facts: [string, string][] = l.record
       {l.record && <p class="hh-pending">Sold on {sold}. This home is not for sale. Details come from Wake County public records.</p>}
 
       <div class="hh-gallery">
-        {l.photos && l.photos.length ? (
+        {photos.length ? (
           <>
-            <div class="hh-gallery-main"><img class="hh-listphoto" src={l.photos[0]} alt={`Photo of ${l.address}`} /></div>
-            {l.photos.slice(1, 4).map((u, i) => <div class="hh-gallery-thumb"><img class="hh-listphoto" src={u} alt={`Photo ${i + 2} of ${l.address}`} loading="lazy" /></div>)}
+            <div class="hh-gallery-main"><img class="hh-listphoto" referrerpolicy="no-referrer" src={photos[0]} alt={`Photo of ${l.address}`} /></div>
+            {photos.slice(1, 4).map((u, i) => <div class="hh-gallery-thumb"><img class="hh-listphoto" src={u} alt={`Photo ${i + 2} of ${l.address}`} loading="lazy" /></div>)}
           </>
         ) : (<>
         <div class="hh-gallery-main" set:html={USE_SAMPLE_PHOTOS ? samplePhoto(l.id, 'lg') : art(l.id, 0, `Illustration of ${l.address}`)} />

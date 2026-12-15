@@ -8,6 +8,8 @@ const PALETTES = [
   { wall: '#efe7da', roof: '#2f3b4c', door: '#3b6b4f', sky: ['#dce9f6', '#f7fafd'], lawn: '#86ad72' },
 ];
 
+const escAttr = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
 export function hash(str) {
   let h = 2166136261;
   for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
@@ -56,7 +58,7 @@ export function art(seed, variant = 0, label = '') {
     ? `<rect width="400" height="300" fill="url(#sky${s}${v})"/><rect y="208" width="400" height="92" fill="${p.lawn}"/>`
     : '';
   const scene = v === 0 ? front(p, s) : v === 1 ? backyard(p) : v === 2 ? kitchen(p) : living(p);
-  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${label || 'Sample home illustration'}" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sky${s}${v}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.sky[0]}"/><stop offset="1" stop-color="${p.sky[1]}"/></linearGradient></defs>${bg}${scene}</svg>`;
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${escAttr(label || 'Sample home illustration')}" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sky${s}${v}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.sky[0]}"/><stop offset="1" stop-color="${p.sky[1]}"/></linearGradient></defs>${bg}${scene}</svg>`;
 }
 
 // TEMPORARY design stand-ins: three royalty-free exterior photos (Unsplash) rotated across homes.
@@ -67,5 +69,5 @@ export function samplePhoto(id, size = 'sm', alt = 'Sample photo, not this home'
   let h = 0;
   for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) % 9973;
   const n = (h % 3) + 1;
-  return `<img class="hh-samplephoto" src="/img/sample-${n}-${size}.webp" alt="${alt}" loading="lazy" decoding="async" />`;
+  return `<img class="hh-samplephoto" src="/img/sample-${n}-${size}.webp" alt="${escAttr(alt)}" loading="lazy" decoding="async" />`;
 }

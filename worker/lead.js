@@ -1,4 +1,5 @@
 import { sendEmail, leadEmail } from './email.js';
+import { allow, clientIp, sameOrigin, tooMany, bodyTooBig } from './limits.js';
 // Lead capture handler for POST /api/lead (called from worker/index.js)
 // Bindings/vars (wrangler.toml / dashboard): DB (D1), TURNSTILE_SECRET (secret), CRM_WEBHOOK_URL (optional)
 
@@ -9,6 +10,9 @@ const clean = (v, max = 300) => String(v ?? '').trim().slice(0, max);
 
 export async function handleLead(ctx) {
   const { request, env } = ctx;
+  if (!sameOrigin(request)) return json({ error: 'bad_origin' }, 403);
+  if (!(await allow(env, request, 'lead', clientIp(request), 8, 60))) return tooMany();
+  if (bodyTooBig(request)) return json({ error: 'too_large' }, 413);
   let data;
   try { data = await request.json(); } catch { return json({ error: 'bad_request' }, 400); }
 

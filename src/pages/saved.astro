@@ -18,11 +18,12 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
     </div>
   </section>
   <script>
-    import listings from '../data/listings.js';
+    import { loadListings } from '../lib/loadListings.js';
     import { cardHTML } from '../lib/card.js';
     import { getSaved } from '../lib/saved.js';
     const box = document.getElementById('saved-results');
     const empty = document.getElementById('saved-empty');
+    let listings = [];
     function draw() {
       const ids = getSaved();
       const list = ids.map((id) => listings.find((l) => l.id === id)).filter(Boolean);
@@ -31,6 +32,6 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
       window.dispatchEvent(new Event('hh:refresh-saved'));
     }
     window.addEventListener('hh:saved-changed', draw);
-    draw();
+    loadListings().then((rows) => { listings = rows; draw(); });
   </script>
 </Base>

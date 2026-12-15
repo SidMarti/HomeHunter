@@ -62,10 +62,12 @@ const fmt = (n: number) => '$' + n.toLocaleString('en-US');
 <script>
   import L from 'leaflet';
   import 'leaflet/dist/leaflet.css';
-  import listings from '../data/listings.js';
+  import { loadListings } from '../lib/loadListings.js';
   import { cardHTML } from '../lib/card.js';
   import { moneyShort, money, townName, hoodName, fullAddress, listingUrl } from '../lib/format.js';
 
+  let listings = [];
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const root = document.querySelector('.hh-search');
   const form = document.getElementById('filters');
   const results = document.getElementById('results');
@@ -130,7 +132,7 @@ const fmt = (n: number) => '$' + n.toLocaleString('en-US');
     list.filter((l) => l.lat != null && l.lng != null).forEach((l) => {
       const icon = L.divIcon({ className: 'hh-pin', html: `<span>${moneyShort(l.price)}</span>`, iconSize: [0, 0] });
       const m = L.marker([l.lat, l.lng], { icon }).addTo(layer);
-      m.bindPopup(`<a class="hh-popup" href="${listingUrl(l)}"><strong>${money(l.price)}</strong><br>${l.beds != null ? l.beds + ' bd · ' + l.baths + ' ba<br>' : ''}${l.address}</a>`);
+      m.bindPopup(`<a class="hh-popup" href="${esc(listingUrl(l))}"><strong>${money(l.price)}</strong><br>${l.beds != null ? esc(l.beds) + ' bd · ' + esc(l.baths) + ' ba<br>' : ''}${esc(l.address)}</a>`);
       m.on('click', () => highlight(l.id, true));
       pins.set(l.id, m);
     });
@@ -176,6 +178,5 @@ const fmt = (n: number) => '$' + n.toLocaleString('en-US');
     });
   });
 
-  render(true);
-  setTimeout(() => map.invalidateSize(), 100);
+  loadListings().then((rows) => { listings = rows; render(true); setTimeout(() => map.invalidateSize(), 100); });
 </script>

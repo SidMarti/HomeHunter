@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Disclaimer from '../components/Disclaimer.astro';
+import AgentNext from '../components/AgentNext.astro';
+const steps = [
+  { n: 1, title: 'Learn the true costs', text: 'The price is only the start. See what buying really costs: closing costs, taxes, insurance, repairs and the cash you need on day one.', href: '/learn/true-cost-of-buying/', cta: 'Read the true costs' },
+  { n: 2, title: 'See what you can afford', text: 'Work out a monthly payment, a down payment and your cash to close before you fall in love with a house.', href: '/buy/what-you-can-afford/', cta: 'See what you can afford' },
+  { n: 3, title: 'Follow the 10 steps', text: 'From "am I ready?" to the keys, in plain English and in the order it happens in North Carolina.', href: '/buy/', cta: 'Start the 10 steps', main: true },
+  { n: 4, title: 'Talk to the right agent', text: 'When you are ready, see how we choose agents and how agents get paid, so you know what to ask.', href: '/how-we-choose-agents/', cta: 'How we choose agents' },
+];
+---
+<Base title="Your Path to Buying a Home in NC" description="A simple path to buying a home in North Carolina: learn the true costs, see what you can afford, follow the 10 steps, then talk to the right agent.">
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Your path' }]} />
+  <section class="page-hero section-pad-sm">
+    <div class="container">
+      <p class="eyebrow">Buying in North Carolina</p>
+      <h1>Your path, one step at a time</h1>
+      <p class="lead-dark">Four steps, in order. No sign-up needed. The 10 steps guide is the heart of it.</p>
+      <p><a class="yp-btn yp-btn-light" href="/buy/">Go straight to the 10 steps</a></p>
+    </div>
+  </section>
+  <section class="page-section">
+    <div class="page-container" style="max-width:820px">
+      <ol class="yp-list">
+        {steps.map((s) => (
+          <li class={`yp-step${s.main ? ' is-main' : ''}`}>
+            <span class="yp-num" aria-hidden="true">{s.n}</span>
+            <div class="yp-body">
+              <h2>{s.title}</h2>
+              <p>{s.text}</p>
+              <a class={s.main ? "yp-btn" : "yp-link"} href={s.href}>{s.cta}{!s.main && <span aria-hidden="true"> &rarr;</span>}</a>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div class="yp-final">
+        <h2>Ready to begin?</h2>
+        <p>The 10 steps walk you through the whole purchase, with the money lesson for each one.</p>
+        <p><a class="yp-btn" href="/buy/">Start the 10 steps</a></p>
+      </div>
+      <Disclaimer kind="advice" />
+    </div>
+  </section>
+  <AgentNext />
+</Base>

@@ -19,29 +19,17 @@ const extras = [
     </div>
   </section>
 
-  <section class="page-section">
-    <div class="page-container">
-      <div class="hh-steps">
-        <div class="hh-step"><b>1</b><h3>Tell us what you need</h3><p>Buying, selling or both, where, and your timeline.</p></div>
-        <div class="hh-step"><b>2</b><h3>We match you</h3><p>Your request goes to a licensed agent for your area.</p></div>
-        <div class="hh-step"><b>3</b><h3>Talk to your agent</h3><p>The agent reaches out to answer questions and plan next steps.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="page-section">
-    <div class="page-container" style="max-width:760px"><p class="hv-box" style="padding:12px 16px">North Carolina law asks agents to explain who they work for when you first talk. Read the NC Real Estate Commission's <a href="https://www.ncrec.gov/" rel="noopener" target="_blank">Working with Real Estate Agents</a> brochure. Asking for an agent does not obligate you to sign with anyone.</p></div>
-  </section>
-
-  <section class="page-section dark-bg">
-    <div class="page-container">
-      <div class="section-header">
-        <p class="eyebrow section-eyebrow">Get Matched</p>
-        <h2 class="section-title" style="color:#fff">Request a local realtor</h2>
-      </div>
+  <section class="page-section fr-section">
+    <div class="fr-wrap">
       <LeadForm agentForm intent="realtor-match" extras={extras} consentKey="sharing" heading="Tell us about your move" button="Find My Realtor" />
-      {tel.length >= 10 && <p style="text-align:center;margin-top:1.5rem;color:rgba(255,255,255,.8)">Prefer to talk? Call <a href={`tel:+1${tel}`} style="color:#fff;text-decoration:underline">{site.phone}</a>.</p>}
+      <aside class="fr-good" aria-label="Good to know">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.5M12 7.6v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <p><b>Good to know.</b> North Carolina agents must explain who they work for when you first talk. Read the NC Real Estate Commission's <a href="https://www.ncrec.gov/" rel="noopener" target="_blank">Working with Real Estate Agents</a> brochure. Asking for an agent does not obligate you to sign with anyone.</p>
+      </aside>
+      <p class="fr-more">
+        {tel.length >= 10 && <span>Prefer to talk? Call <a href={`tel:+1${tel}`}>{site.phone}</a></span>}
+        <span>Are you an agent? <a href="/for-agents/">Get notified about local requests</a></span>
+      </p>
     </div>
   </section>
-  <section class="page-section"><div class="page-container" style="text-align:center"><p>Are you an agent? <a href="/for-agents/">Get notified about local buyer and seller requests.</a></p></div></section>
 </Base>

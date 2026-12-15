@@ -473,3 +473,20 @@ body{top:0!important}
 .hh-hood-go{grid-area:go;font-size:1.3rem;color:var(--blue);transition:transform .15s}
 .hh-hood:hover .hh-hood-go{transform:translateX(4px)}
 @media(max-width:560px){.hh-hoods{grid-template-columns:1fr}}
+
+/* New construction: town cards and tips */
+.hh-towns{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.hh-towncard{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:24px;background:#fff;border:1px solid var(--ink-200);border-radius:14px;color:var(--ink-900);text-decoration:none;box-shadow:0 1px 6px rgba(20,27,52,.06);transition:transform .15s,box-shadow .15s,border-color .15s}
+.hh-towncard:hover{transform:translateY(-2px);border-color:var(--blue);box-shadow:0 10px 26px rgba(47,91,224,.16)}
+.hh-towncard:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hh-towncard .hh-hood-pin{width:48px;height:48px;margin-bottom:8px}
+.hh-towncard-name{font-size:1.4rem;font-weight:700;color:var(--ink-950)}
+.hh-towncard-sub{color:var(--ink-600);font-size:.95rem;line-height:1.45}
+.hh-towncard-go{margin-top:10px;color:var(--blue);font-weight:700;font-size:.95rem}
+.hh-tipbox{margin-top:2.5rem;padding:22px 24px;background:var(--blue-soft);border-radius:14px}
+.hh-tipbox h2{margin:0 0 10px;font-size:1.2rem}
+.hh-tipbox ul{margin:0;padding-left:1.1rem}
+.hh-tipbox li{margin:6px 0}
+.hh-towncard-go{margin-top:auto;padding-top:12px}
+.hh-tipbox{text-align:left}
+.hh-tipbox h2{text-align:left}

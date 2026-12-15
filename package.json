@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "prelaunch": "node scripts/prelaunch-check.mjs",
     "import:mls": "node scripts/import_spark.mjs",
-    "test:mls": "node scripts/test-reso-map.mjs",
+    "import:simplyrets": "node scripts/import_simplyrets.mjs",
+    "test:mls": "node scripts/test-reso-map.mjs && node scripts/test-simplyrets-map.mjs",
     "deploy": "astro build && wrangler deploy"
   },
   "dependencies": {

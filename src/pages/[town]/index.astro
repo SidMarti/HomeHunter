@@ -66,7 +66,7 @@ const growth = pop ? Math.round((pop.estimate2025 / pop.census2020 - 1) * 1000) 
   <section class="page-section dark-bg">
     <div class="page-container">
       <div class="section-header"><p class="eyebrow section-eyebrow">Questions?</p><h2 class="section-title" style="color:#fff">Ask about {town.name}</h2></div>
-      <LeadForm intent="town-inquiry" town={town.slug} heading={`Ask about ${town.name}`} />
+      <LeadForm agentForm intent="town-inquiry" town={town.slug} heading={`Ask about ${town.name}`} />
     </div>
   </section>
   <div class="page-container"><Disclaimer kind="data" /></div>

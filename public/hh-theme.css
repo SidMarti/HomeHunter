@@ -658,3 +658,10 @@ body{top:0!important}
 .hf-bottom{margin-top:6px;padding-top:12px;font-size:.8rem}
 @media(max-width:768px){.hf{padding:22px 0 14px}.hf-col summary{padding:12px 0}}
 .hv-cards{background:linear-gradient(180deg,#eef3fb 0%,#e6edfa 100%);border-top:1px solid rgba(31,79,181,.2)}
+
+/* Agent forms: one shared layout everywhere */
+.lead-form--agent{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;padding:28px;max-width:none;width:100%}
+.lead-form--agent>h3,.lead-form--agent>.consent,.lead-form--agent>.cf-turnstile,.lead-form--agent>button,.lead-form--agent>.msg,.lead-form--agent>.form-note,.lead-form--agent>.hp{grid-column:1/-1}
+.lead-form--agent>h3{margin:0 0 2px}
+.lead-form--agent>label:not(.consent){display:flex;flex-direction:column;gap:6px;margin:0}
+@media(max-width:560px){.lead-form--agent{grid-template-columns:1fr;padding:20px}}

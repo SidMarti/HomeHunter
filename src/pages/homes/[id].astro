@@ -126,8 +126,8 @@ const facts: [string, string][] = l.record
 
         <aside class="hh-detail-side">
           {l.record
-            ? <LeadForm intent="sold-home-inquiry" town={l.town} neighborhood={l.neighborhood} heading="Curious about this area?" button="Ask a local agent" />
-            : <LeadForm intent="tour-request" town={l.town} neighborhood={l.neighborhood} heading="Request a tour" button="Request tour" />}
+            ? <LeadForm agentForm intent="sold-home-inquiry" town={l.town} neighborhood={l.neighborhood} heading="Curious about this area?" button="Ask a local agent" />
+            : <LeadForm agentForm intent="tour-request" town={l.town} neighborhood={l.neighborhood} heading="Request a tour" button="Request tour" />}
         </aside>
       </div>
 

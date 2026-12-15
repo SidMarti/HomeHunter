@@ -12,6 +12,8 @@ interface Props {
   extras?: { name: string; label: string; options?: string[]; type?: 'text' }[];
   /** Which consent wording to show: 'default', 'sharing' (info may go to independent agents) or 'financing'. The server stores this exact wording. */
   consentKey?: 'default' | 'sharing' | 'financing';
+  /** Forms that connect a person with an agent share one layout and the same questions (goal, area, language). Set false for alert or signup forms. */
+  agentForm?: boolean;
 }
 const {
   intent = 'general',
@@ -20,14 +22,26 @@ const {
   askAddress = false,
   town = '',
   neighborhood = '',
-  extras = [],
-  consentKey = 'default',
+  extras: passedExtras = [],
+  consentKey: passedConsentKey,
+  agentForm = false,
 } = Astro.props;
+const consentKey = passedConsentKey || (agentForm ? 'sharing' : 'default');
+const AGENT_DEFAULTS = [
+  { name: 'goal', label: 'I want to', options: ['Buy a home', 'Sell a home', 'Buy and sell'] },
+  { name: 'area', label: 'Area', options: ['Cary', 'Apex', 'Raleigh', 'Elsewhere in the Triangle'] },
+  { name: 'language', label: 'Preferred language', options: ['English', 'Spanish', 'Chinese (Mandarin)', 'Hindi', 'Telugu', 'Korean', 'Vietnamese', 'Arabic', 'Other'] },
+];
+const byName = (n) => passedExtras.find((x) => x.name === n);
+const extras = agentForm
+  ? [...AGENT_DEFAULTS.map((d) => ({ ...d, ...(byName(d.name) || {}) })), ...passedExtras.filter((x) => !AGENT_DEFAULTS.some((d) => d.name === x.name))]
+  : passedExtras;
+const townName = /^(cary|apex|raleigh)/.test(town) ? town.split('-')[0].replace(/^./, (c) => c.toUpperCase()) : '';
 const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY;
 const consentText = consentFor(consentKey, site);
 const formId = `lead-${intent}-${Math.random().toString(36).slice(2, 7)}`;
 ---
-<form class="lead-form contact-form contact-form-card" id={formId} data-intent={intent} data-consent-key={consentKey} data-town={town} data-neighborhood={neighborhood} novalidate>
+<form class={`lead-form contact-form contact-form-card${agentForm ? ' lead-form--agent' : ''}`} id={formId} data-intent={intent} data-consent-key={consentKey} data-town={town} data-neighborhood={neighborhood} novalidate>
   <h3>{heading}</h3>
   <label for={`${formId}-name`}>Name
     <input type="text" id={`${formId}-name`} name="name" autocomplete="name" required />
@@ -43,7 +57,7 @@ const formId = `lead-${intent}-${Math.random().toString(36).slice(2, 7)}`;
       {x.options ? (
         <select id={`${formId}-${x.name}`} name={x.name} data-extra required>
           <option value="">Select</option>
-          {x.options.map((o) => <option value={o}>{o}</option>)}
+          {x.options.map((o) => <option value={o} selected={x.name === 'area' && o === townName}>{o}</option>)}
         </select>
       ) : (
         <input type="text" id={`${formId}-${x.name}`} name={x.name} data-extra required />

@@ -63,7 +63,7 @@ const extras = [{ name: 'agent', label: 'Agent you are asking about', options: [
         <p style="margin-top:1rem"><a href="/agents/">&larr; All local agents</a></p>
       </div>
       <div>
-        <LeadForm intent="agent-profile" extras={extras} consentKey="sharing" heading={`Ask ${a.name.split(' ')[0]} to contact you`} button="Send my request" />
+        <LeadForm agentForm intent="agent-profile" extras={extras} consentKey="sharing" heading={`Ask ${a.name.split(' ')[0]} to contact you`} button="Send my request" />
       </div>
     </div>
   </section>

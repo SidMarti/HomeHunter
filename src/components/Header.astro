@@ -8,7 +8,8 @@ const path = Astro.url.pathname;
 const tabs = [
   { label: 'Search Homes', short: 'Search', href: '/homes/', menu: 'search' },
   { label: 'Buy in NC', short: 'Buy', href: '/your-path/', match: ['/your-path/', '/buy/'], menu: 'buy' },
-  { label: 'Home Value', short: 'Home Value', href: '/tools/home-value/', menu: 'sell' },
+  { label: 'Sell in NC', short: 'Sell', href: '/sell/', menu: 'sell' },
+  { label: 'Home Value', short: 'Value', href: '/tools/home-value/' },
   { label: 'Financing', href: '/financing/', menu: 'financing' },
 ];
 // Dropdowns (desktop only). Every page in them is also in the footer and reachable without a mouse.
@@ -48,14 +49,14 @@ const isActive = (href: string, match?: string[]) => (href === '/' ? path === '/
   <div class="hh-vbar">
     <div class="hh-vbar-inner">
       <nav class="hh-vlinks hh-vlinks-left" aria-label="Main">
-        {tabs.slice(0, 2).map((t) => (
+        {tabs.slice(0, 3).map((t) => (
           <a class="hh-vlink" href={t.href} aria-current={isActive(t.href, t.match) ? 'page' : undefined} data-menu={t.menu} aria-haspopup={t.menu ? 'true' : undefined}>{t.label}</a>
         ))}
       </nav>
       <a class="hh-brand notranslate" translate="no" href="/" aria-label={`${site.brand} home`}>House<span>Hunter</span></a>
       <div class="hh-vright">
       <nav class="hh-vlinks hh-vlinks-right" aria-label="More">
-        {tabs.slice(2).map((t) => (
+        {tabs.slice(3).map((t) => (
           <a class="hh-vlink" href={t.href} aria-current={isActive(t.href, t.match) ? 'page' : undefined} data-menu={t.menu} aria-haspopup={t.menu ? 'true' : undefined}>{t.label}</a>
         ))}
       </nav>

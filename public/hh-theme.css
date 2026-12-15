@@ -538,3 +538,11 @@ body{top:0!important}
 .hv-pathlist a{align-items:flex-start;text-align:left}.hv-pathlist b{text-align:left}
 .hv-hero .hv-search{margin:0 0 22px}.hv-hero{min-height:470px}
 .hv-hero .hv-search{margin:0}
+.hv-section h2{text-align:center}
+.hv-subhead.hv-subhead-center{text-align:center;margin:2px 0 14px;font-size:1.05rem;color:var(--ink-600)}
+/* Sold-homes section spacing */
+.hv-section{padding:56px 0 44px}
+.hv-section h2{margin:0 0 6px}
+.hv-subhead.hv-subhead-center{margin:0 0 20px}
+.hv-section .hv-rule{margin:0 0 24px}
+.hv-section .section-footer-link{margin:22px 0 0;text-align:center}

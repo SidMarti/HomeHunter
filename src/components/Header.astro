@@ -15,14 +15,8 @@ const tabs = [
 const menus: Record<string, { title: string; links: [string, string, string, string?][] }> = {
   search: { title: 'Find a home', links: [
     ['All recent sales', '/homes/', 'Search every home in the data'],
-    ['Cary', '/cary-nc/homes-for-sale/', 'Recent sales in Cary'],
-    ['Apex', '/apex-nc/homes-for-sale/', 'Recent sales in Apex'],
-    ['Raleigh', '/raleigh-nc/homes-for-sale/', 'Recent sales in Raleigh'],
-    ['Cary neighborhoods', '/cary-nc/neighborhoods/', 'Guides to Cary areas'],
-    ['Apex neighborhoods', '/apex-nc/neighborhoods/', 'Guides to Apex areas'],
-    ['Raleigh neighborhoods', '/raleigh-nc/neighborhoods/', 'Guides to Raleigh areas'],
+    ['Neighborhoods', '/neighborhoods/', 'Guides to Cary, Apex and Raleigh areas'],
     ['New construction', '/new-construction/', 'Builders and communities'],
-    ['Saved homes', '/saved/', 'Homes you saved', 'auth'],
   ] },
   buy: { title: 'How to buy in North Carolina', links: [
     ['Start here: the 10 steps', '/buy/', 'From "am I ready?" to the keys'],

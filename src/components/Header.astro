@@ -9,7 +9,7 @@ const tabs = [
   { label: 'Search Homes', short: 'Search', href: '/homes/', menu: 'search' },
   { label: 'Buy in NC', short: 'Buy', href: '/your-path/', match: ['/your-path/', '/buy/'], menu: 'buy' },
   { label: 'Sell in NC', short: 'Sell', href: '/sell/', menu: 'sell' },
-  { label: 'Home Value', short: 'Value', href: '/tools/home-value/', menu: 'value' },
+  { label: 'Home Value', short: 'Value', href: '/tools/sold-comps/', match: ['/tools/sold-comps/', '/tools/home-value/'], menu: 'value' },
   { label: 'Service Providers', short: 'Providers', href: '/service-providers/', menu: 'providers' },
   { label: 'Financial Literacy', short: 'Financing', href: '/financing/', menu: 'financing' },
 ];
@@ -36,8 +36,7 @@ const menus: Record<string, { title: string; links: [string, string, string, str
     ['Honest guides', '/learn/', 'Costs, contracts and how agents get paid'],
   ] },
   value: { title: 'What is my home worth?', links: [
-    ['Home value request', '/tools/home-value/', 'A local agent\'s opinion of value'],
-    ['Recent sales near you', '/tools/sold-comps/', 'Sold homes like yours'],
+    ['What is your home worth?', '/tools/sold-comps/', 'Recent sales and 3 local agent opinions'],
   ] },
   providers: { title: 'Who you will hire', links: [
     ['Overview', '/service-providers/', 'What each provider does'],

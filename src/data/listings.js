@@ -13,6 +13,8 @@ const listings = isMls ? mls : isRecords ? records : sample;
 export default listings;
 
 export const hasCoords = listings.some((l) => l.lat != null && l.lng != null);
+// The map also works from ZIP codes alone (approximate area bubbles) until exact coordinates are added.
+export const hasMap = hasCoords || listings.some((l) => l.zip);
 export const hasBeds = listings.some((l) => l.beds != null);
 export const notice = isMls ? '' : isRecords
   ? 'Recently sold homes from Wake County public records. These homes are not for sale.'

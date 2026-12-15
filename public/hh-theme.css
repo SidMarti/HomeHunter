@@ -449,3 +449,10 @@ body{top:0!important}
 .hh-sortrow .hh-reset{margin-left:auto;background:none;border:0;color:var(--ink-600);text-decoration:underline;cursor:pointer;font:inherit;font-weight:500}
 .hh-sortrow label{white-space:nowrap}
 .hh-sortrow select{width:auto;flex:0 1 240px;min-width:170px}
+.hh-area{background:none!important;border:0!important}
+.hh-area span{display:grid;place-items:center;border-radius:50%;background:rgba(47,91,224,.82);border:2px solid #fff;color:#fff;font-weight:700;font-size:.9rem;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:pointer}
+.hh-area:hover span,.hh-area:focus span{background:#1f43b3}
+.hh-mapnote{position:absolute;z-index:500;left:10px;bottom:28px;max-width:calc(100% - 20px);margin:0;padding:7px 12px;border-radius:8px;background:rgba(255,255,255,.95);font-size:.8rem;color:var(--ink-700);box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.hh-mapnote[hidden]{display:none}
+.hh-popbtn{margin-top:6px;padding:6px 10px;border:0;border-radius:6px;background:var(--blue);color:#fff;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+.hh-maptools[hidden]{display:none}

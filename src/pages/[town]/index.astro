@@ -3,11 +3,17 @@ import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import towns from '../../data/towns.json';
+import { townStats, SOURCES, hasTake } from '../../lib/townStats.js';
+import { money, num } from '../../lib/format.js';
 
 export function getStaticPaths() {
   return towns.map((t) => ({ params: { town: t.slug }, props: { town: t } }));
 }
 const { town } = Astro.props;
+const st = townStats(town.slug);
+const fmt = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+const pop = town.population;
+const growth = pop ? Math.round((pop.estimate2025 / pop.census2020 - 1) * 1000) / 10 : null;
 ---
 <Base title={`${town.name}, NC Homes and Neighborhoods`} description={`Neighborhood guides, new construction and market reports for ${town.name}, NC.`}>
   <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: `${town.name}, NC` }]} />
@@ -21,16 +27,26 @@ const { town } = Astro.props;
 
   <section class="page-section">
     <div class="page-container">
-      <div class="section-header"><p class="eyebrow section-eyebrow">Market Snapshot</p><h2 class="section-title">{town.name} by the numbers</h2></div>
+      <div class="section-header"><p class="eyebrow section-eyebrow">By the numbers</p><h2 class="section-title">{town.name} at a glance</h2></div>
       <div class="hh-stats">
-        <div class="stat-card"><div class="stat-value">&mdash;</div><div class="stat-label">Median sale price</div></div>
-        <div class="stat-card"><div class="stat-value">&mdash;</div><div class="stat-label">Days on market</div></div>
-        <div class="stat-card"><div class="stat-value">&mdash;</div><div class="stat-label">Active listings</div></div>
-        <div class="stat-card"><div class="stat-value">&mdash;</div><div class="stat-label">Months of supply</div></div>
+        {pop && <div class="stat-card"><div class="stat-value">{num(pop.estimate2025)}</div><div class="stat-label">People, July 2025 estimate</div></div>}
+        {growth != null && <div class="stat-card"><div class="stat-value">+{growth}%</div><div class="stat-label">Growth since April 2020</div></div>}
+        {st.count > 0 && <div class="stat-card"><div class="stat-value">{money(st.medianPrice!)}</div><div class="stat-label">Median price, recent sales</div></div>}
+        {st.medianPpsf && <div class="stat-card"><div class="stat-value">{money(st.medianPpsf)}</div><div class="stat-label">Median price per sq ft</div></div>}
       </div>
-      <p class="hh-pending">Numbers appear once the MLS data feed is connected. See the <a href={`/${town.slug}/market-report/`}><strong>market report</strong></a>.</p>
+      {st.count > 0 && <p class="hh-pending">Sale numbers come from {st.count} qualified sales recorded by Wake County between {fmt(st.from!)} and {fmt(st.to!)}. That is a recent sample, not the whole market. Days on market, inventory and months of supply need MLS data and will be added when our feed is connected. See the <a href={`/${town.slug}/market-report/`}><strong>market report</strong></a>.</p>}
+      <p class="hh-pending">Population: <a href={SOURCES.osbm.url} rel="noopener" target="_blank">{SOURCES.osbm.title}</a> (April 2020 base {num(pop.census2020)}). Sales: <a href={SOURCES.wakeTax.url} rel="noopener" target="_blank">{SOURCES.wakeTax.title}</a>.</p>
     </div>
   </section>
+
+  {hasTake(town) && (
+    <section class="page-section">
+      <div class="page-container hh-prose">
+        <h2>Local take</h2>
+        {town.localTake.split(/\n\n+/).map((para: string) => <p>{para}</p>)}
+      </div>
+    </section>
+  )}
 
   <section class="page-section alt-bg">
     <div class="page-container">

@@ -3,6 +3,8 @@ import Base from '../../../layouts/Base.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import LeadForm from '../../../components/LeadForm.astro';
 import towns from '../../../data/towns.json';
+import { townStats, hasTake } from '../../../lib/townStats.js';
+import { money } from '../../../lib/format.js';
 
 export function getStaticPaths() {
   return towns.flatMap((t) =>
@@ -10,6 +12,8 @@ export function getStaticPaths() {
   );
 }
 const { town, hood } = Astro.props;
+const st = townStats(town.slug);
+const thin = !hasTake(hood);
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Place',
@@ -17,7 +21,8 @@ const schema = {
   containedInPlace: { '@type': 'City', name: `${town.name}, NC` },
 };
 ---
-<Base title={`${hood.name}, ${town.name} NC: Homes, HOA and Schools`} description={`Guide to the ${hood.name} neighborhood in ${town.name}, NC.`} schema={schema}>
+<Base title={`${hood.name}, ${town.name} NC`} description={`${hood.name} is a neighborhood in ${town.name}, NC. Local notes and recent ${town.name} sale prices.`} schema={schema}>
+  {thin && <meta slot="head" name="robots" content="noindex" />}
   <Breadcrumbs items={[
     { name: 'Home', href: '/' },
     { name: `${town.name}, NC`, href: `/${town.slug}/` },
@@ -30,20 +35,23 @@ const schema = {
 
   <section class="page-section">
     <div class="page-container hh-prose">
-      <h2>At a glance</h2>
-      <table class="hh-facts-table">
-        <tbody>
-          <tr><th>Median sale price</th><td>&mdash;</td></tr>
-          <tr><th>Days on market</th><td>&mdash;</td></tr>
-          <tr><th>HOA dues</th><td>&mdash;</td></tr>
-          <tr><th>Builders and year built</th><td>&mdash;</td></tr>
-          <tr><th>Assigned schools</th><td>&mdash;</td></tr>
-        </tbody>
-      </table>
-      <p class="hh-pending" style="margin-top:1rem">Market figures fill in when the MLS feed connects. Verify HOA, builder and school details before publishing this page.</p>
-
-      <h2>Local take</h2>
-      <p class="hh-pending">Write 200+ words here: what this neighborhood is like, who it fits, trade-offs, and what you tell clients about it. Describe the homes, location and amenities, not the people who live here.</p>
+      <h2>About {hood.name}</h2>
+      <p>{hood.name} is a neighborhood in {town.name}, {town.county} County, NC.</p>
+      {hasTake(hood) ? (
+        hood.localTake.split(/\n\n+/).map((para: string) => <p>{para}</p>)
+      ) : (
+        <p class="hh-pending">We have not published verified details for {hood.name} yet: school assignments, HOA dues, builders and neighborhood-level prices are not in the public data we use, and we will not guess. A local agent can tell you more. In the meantime, here is the {town.name} picture.</p>
+      )}
+      {st.count > 0 && (
+        <table class="hh-facts-table">
+          <tbody>
+            <tr><th>{town.name} median sale price (recent sample)</th><td>{money(st.medianPrice!)}</td></tr>
+            {st.medianPpsf && <tr><th>{town.name} median price per sq ft</th><td>{money(st.medianPpsf)}</td></tr>}
+            <tr><th>Sales in the sample</th><td>{st.count}</td></tr>
+          </tbody>
+        </table>
+      )}
+      <p><a href={`/${town.slug}/`}>More about {town.name}</a> · <a href={`/${town.slug}/homes-for-sale/`}>Homes in {town.name}</a></p>
     </div>
   </section>
 

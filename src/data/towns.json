@@ -4,37 +4,96 @@
     "name": "Cary",
     "county": "Wake",
     "blurb": "Established Wake County town west of Raleigh.",
-    "intro": "Cary is a town in Wake County, part of the Raleigh-Durham-Chapel Hill Triangle. This page will carry current market numbers, neighborhood guides, new-construction coverage and school assignment information for Cary, built from MLS data and local knowledge.",
+    "intro": "Cary is a town in Wake County, west of Raleigh, in the Raleigh-Durham-Chapel Hill Triangle. This page shows what we can back up with public numbers: population and recent Wake County sale prices.",
     "neighborhoods": [
-      { "slug": "preston", "name": "Preston" },
-      { "slug": "lochmere", "name": "Lochmere" },
-      { "slug": "amberly", "name": "Amberly" },
-      { "slug": "carpenter", "name": "Carpenter" }
-    ]
+      {
+        "slug": "preston",
+        "name": "Preston",
+        "localTake": ""
+      },
+      {
+        "slug": "lochmere",
+        "name": "Lochmere",
+        "localTake": ""
+      },
+      {
+        "slug": "amberly",
+        "name": "Amberly",
+        "localTake": ""
+      },
+      {
+        "slug": "carpenter",
+        "name": "Carpenter",
+        "localTake": ""
+      }
+    ],
+    "population": {
+      "census2020": 174787,
+      "estimate2025": 190336
+    },
+    "localTake": ""
   },
   {
     "slug": "apex-nc",
     "name": "Apex",
     "county": "Wake",
     "blurb": "Fast-growing Wake County town southwest of Raleigh.",
-    "intro": "Apex is a town in Wake County, part of the Raleigh-Durham-Chapel Hill Triangle. This page will carry current market numbers, neighborhood guides, new-construction coverage and school assignment information for Apex, built from MLS data and local knowledge.",
+    "intro": "Apex is a town in Wake County, southwest of Raleigh, in the Raleigh-Durham-Chapel Hill Triangle. This page shows what we can back up with public numbers: population and recent Wake County sale prices.",
     "neighborhoods": [
-      { "slug": "downtown-apex", "name": "Downtown Apex" },
-      { "slug": "seagroves-farm", "name": "Seagroves Farm" },
-      { "slug": "weybridge", "name": "Weybridge" }
-    ]
+      {
+        "slug": "downtown-apex",
+        "name": "Downtown Apex",
+        "localTake": ""
+      },
+      {
+        "slug": "seagroves-farm",
+        "name": "Seagroves Farm",
+        "localTake": ""
+      },
+      {
+        "slug": "weybridge",
+        "name": "Weybridge",
+        "localTake": ""
+      }
+    ],
+    "population": {
+      "census2020": 64366,
+      "estimate2025": 77453
+    },
+    "localTake": ""
   },
   {
     "slug": "raleigh-nc",
     "name": "Raleigh",
     "county": "Wake",
     "blurb": "North Carolina's capital and the Triangle's largest city.",
-    "intro": "Raleigh is the capital of North Carolina and the largest city in the Triangle. This page will carry current market numbers, neighborhood guides, new-construction coverage and school assignment information for Raleigh, built from MLS data and local knowledge.",
+    "intro": "Raleigh is North Carolina's capital and the largest city in Wake County, in the Raleigh-Durham-Chapel Hill Triangle. This page shows what we can back up with public numbers: population and recent Wake County sale prices.",
     "neighborhoods": [
-      { "slug": "north-hills", "name": "North Hills" },
-      { "slug": "five-points", "name": "Five Points" },
-      { "slug": "oakwood", "name": "Oakwood" },
-      { "slug": "brier-creek", "name": "Brier Creek" }
-    ]
+      {
+        "slug": "north-hills",
+        "name": "North Hills",
+        "localTake": ""
+      },
+      {
+        "slug": "five-points",
+        "name": "Five Points",
+        "localTake": ""
+      },
+      {
+        "slug": "oakwood",
+        "name": "Oakwood",
+        "localTake": ""
+      },
+      {
+        "slug": "brier-creek",
+        "name": "Brier Creek",
+        "localTake": ""
+      }
+    ],
+    "population": {
+      "census2020": 468102,
+      "estimate2025": 504445
+    },
+    "localTake": ""
   }
 ]

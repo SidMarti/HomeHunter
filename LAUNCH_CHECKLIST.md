@@ -57,7 +57,7 @@ Anything marked **ASK** is something Claude should raise with Sid again before l
 - [ ] Turn off `showSampleListings`.
 - [ ] Show MLS days on market separately from "days on House Hunter".
 - [ ] Replace seeded neighborhood content with verified, real local content.
-- [ ] Triangle market pages with sourced data.
+- [x] Market report pages show real medians (price, price per sq ft, sale vs. assessed value) from the Wake County sold records, labeled as a recent sample. Days on market, inventory and months of supply wait for the MLS feed; check Doorify's rules on publishing statistics first.
 - [ ] Production map tiles (set `PUBLIC_MAP_TILES`); OpenStreetMap's free tiles are not for production traffic.
 - [ ] Real school-zone data for the school lookup.
 

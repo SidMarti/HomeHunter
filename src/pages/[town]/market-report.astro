@@ -3,11 +3,20 @@ import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import towns from '../../data/towns.json';
+import records from '../../data/listings.records.json';
+import { money } from '../../lib/format.js';
 
 export function getStaticPaths() {
   return towns.map((t) => ({ params: { town: t.slug }, props: { town: t } }));
 }
 const { town } = Astro.props;
+const median = (a: number[]) => { const v = [...a].sort((x, y) => x - y); const m = v.length >> 1; return v.length ? (v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2) : null; };
+const sales = (records as any[]).filter((r) => r.town === town.slug);
+const dates = sales.map((r) => r.soldDate).sort();
+const fmt = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+const medPrice = median(sales.map((r) => r.price));
+const medPpsf = median(sales.filter((r) => r.sqft).map((r) => r.price / r.sqft));
+const medOverAssessed = median(sales.filter((r) => r.assessedAtSale).map((r) => (r.price / r.assessedAtSale - 1) * 100));
 ---
 <Base title={`${town.name} Market Report`} description={`Monthly housing market report for ${town.name}, NC.`}>
   <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: `${town.name}, NC`, href: `/${town.slug}/` }, { name: 'Market report' }]} />
@@ -16,14 +25,19 @@ const { town } = Astro.props;
   </section>
   <section class="page-section">
     <div class="page-container">
-      <div class="hh-stats">
-        <div class="stat-card"><div class="stat-value">&mdash;</div><div class="stat-label">Median sale price</div></div>
-        <div class="stat-card"><div class="stat-value">&mdash;</div><div class="stat-label">Days on market</div></div>
-        <div class="stat-card"><div class="stat-value">&mdash;</div><div class="stat-label">Inventory</div></div>
-        <div class="stat-card"><div class="stat-value">&mdash;</div><div class="stat-label">Months of supply</div></div>
-        <div class="stat-card"><div class="stat-value">&mdash;</div><div class="stat-label">List-to-sale ratio</div></div>
-      </div>
-      <p class="hh-pending">Reports are generated monthly from MLS data once your feed is approved. Check your MLS rules on displaying statistics before publishing.</p>
+      {sales.length > 0 ? (
+        <>
+          <div class="hh-stats">
+            <div class="stat-card"><div class="stat-value">{money(medPrice!)}</div><div class="stat-label">Median sale price</div></div>
+            {medPpsf && <div class="stat-card"><div class="stat-value">{money(medPpsf)}</div><div class="stat-label">Median price per sq ft</div></div>}
+            {medOverAssessed != null && <div class="stat-card"><div class="stat-value">{medOverAssessed >= 0 ? '+' : ''}{Math.round(medOverAssessed)}%</div><div class="stat-label">Median sale vs. county assessed value</div></div>}
+            <div class="stat-card"><div class="stat-value">{sales.length}</div><div class="stat-label">Sales in this sample</div></div>
+          </div>
+          <p class="hh-pending">These numbers come from {sales.length} qualified sales recorded by Wake County between {fmt(dates[0])} and {fmt(dates[dates.length - 1])}. It is a recent sample, not the whole market, so treat it as a snapshot. Days on market, inventory, months of supply and list-to-sale ratio need MLS data and will be added when our MLS feed is connected.</p>
+        </>
+      ) : (
+        <p class="hh-pending">Market numbers will appear here once recent sales data is connected.</p>
+      )}
     </div>
   </section>
   <section class="page-section dark-bg">

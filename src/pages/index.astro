@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import LeadForm from '../components/LeadForm.astro';
 import site from '../data/site.json';
 import towns from '../data/towns.json';
-import listings, { notice, featuredHeading } from '../data/listings.js';
+import listings, { notice, featuredHeading, isRecords } from '../data/listings.js';
 import { cardHTML } from '../lib/card.js';
 
 const schema = {
@@ -26,18 +26,13 @@ const tools = [
   <section class="hv-hero">
     <svg class="hv-skyline" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 200V150h80v-40h60v40h50V90l50-30 50 30v60h70v-70h80v70h60V120h70v30h40V70l60-40 60 40v80h80v-50h70v50h60v-60h80v60h50V110h60v90z"/></svg>
     <div class="hv-hero-inner">
-      <h1>Real homes. Real numbers. Straight answers.</h1>
-      <p class="hv-sub">See what homes in Cary, Apex and Raleigh really sell for, and what buying really costs.</p>
+      <h1>Know what a home really costs before you talk to anyone.</h1>
+      <p class="hv-sub">Everything you should know before you hire an agent. How it works and who to trust.</p>
       <form class="hv-search" action="/homes/" method="get" role="search">
         <label class="hh-sr" for="hero-q">Search homes</label>
         <input id="hero-q" type="search" name="q" placeholder="Enter a town, street or address" />
         <button type="submit">Search</button>
       </form>
-      <div class="hv-chips">
-        {towns.map((t) => <a href={`/${t.slug}/homes-for-sale/`}>{t.name}</a>)}
-        <a href="/new-construction/">New construction</a>
-        <a href="/buy/">How to buy in NC</a>
-      </div>
     </div>
   </section>
 
@@ -52,17 +47,41 @@ const tools = [
     </div>
   </section>
 
-  <section class="hv-section">
+  <section class="hv-path" aria-labelledby="path-h">
     <div class="hv-wrap">
-      <h2>{featuredHeading}</h2>
-      <p class="hv-subhead">{notice || 'Real sale prices from county records.'}</p>
-      <hr class="hv-rule" />
-      <div class="hv-carousel">
-        <button class="hv-arrow hv-prev" type="button" aria-label="Previous homes" data-dir="-1"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="hv-track" id="hv-track" set:html={listings.slice(0, 12).map(cardHTML).join('')} />
-        <button class="hv-arrow hv-next" type="button" aria-label="Next homes" data-dir="1"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <h2 id="path-h">Your path, one step at a time</h2>
+      <ol class="hv-pathlist">
+        <li><a href="/learn/true-cost-of-buying/"><span class="hv-pathnum">1</span><b>Learn the true costs</b><span>What buying really costs beyond the price.</span></a></li>
+        <li><a href="/buy/what-you-can-afford/"><span class="hv-pathnum">2</span><b>See what you can afford</b><span>Payment, down payment and cash to close.</span></a></li>
+        <li><a href="/buy/"><span class="hv-pathnum">3</span><b>Follow the 10 steps</b><span>From "am I ready?" to the keys, in NC.</span></a></li>
+        <li><a href="/how-we-choose-agents/"><span class="hv-pathnum">4</span><b>Talk to the right agent</b><span>How we choose agents, and how they get paid.</span></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="hv-truecost" id="true-cost">
+    <div class="hv-wrap hv-truecost-inner">
+      <div>
+        <p class="hv-startkicker">Try it now. No sign-up.</p>
+        <h2>What would your monthly payment really be?</h2>
+        <p>The price is only part of it. Property tax, insurance and mortgage insurance (PMI) are added on top. Change the numbers to see.</p>
+        <p class="hv-tcnote">Starting values are examples. Estimates only, not a loan offer.</p>
+        <p><a class="hv-btn" href="/tools/mortgage-calculator/">Open the full calculator</a> <a class="hv-btn" href="/tools/cash-to-close/">Cash needed at closing</a></p>
       </div>
-      <p class="section-footer-link"><a class="section-text-link" href="/homes/">See all homes &rarr;</a></p>
+      <form class="hv-tcform" id="tc" onsubmit="return false" aria-label="Monthly payment estimate">
+        <label for="tc-price">Home price<input type="number" id="tc-price" value="450000" min="0" step="5000" inputmode="numeric" /></label>
+        <label for="tc-down">Down payment (%)<input type="number" id="tc-down" value="5" min="0" max="100" step="1" inputmode="decimal" /></label>
+        <label for="tc-rate">Interest rate (%)<input type="number" id="tc-rate" value="6.5" min="0" step="0.05" inputmode="decimal" /></label>
+        <div class="hv-tcout" aria-live="polite">
+          <div class="hv-tctotal"><span id="tc-total">&mdash;</span><small>per month, estimated</small></div>
+          <ul>
+            <li><span>Principal and interest</span><b id="tc-pi">&mdash;</b></li>
+            <li><span>Property tax</span><b id="tc-tx">&mdash;</b></li>
+            <li><span>Insurance</span><b id="tc-in">&mdash;</b></li>
+            <li><span>Mortgage insurance (PMI)</span><b id="tc-pm">&mdash;</b></li>
+          </ul>
+        </div>
+      </form>
     </div>
   </section>
 
@@ -89,11 +108,25 @@ const tools = [
     </div>
   </section>
 
+  <section class="hv-section">
+    <div class="hv-wrap">
+      <h2>{isRecords ? 'See what homes really sold for' : featuredHeading}</h2>
+      <p class="hv-subhead">{notice || 'Real sale prices from county records.'}</p>
+      <hr class="hv-rule" />
+      <div class="hv-carousel">
+        <button class="hv-arrow hv-prev" type="button" aria-label="Previous homes" data-dir="-1"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="hv-track" id="hv-track" set:html={listings.slice(0, 12).map(cardHTML).join('')} />
+        <button class="hv-arrow hv-next" type="button" aria-label="Next homes" data-dir="1"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <p class="section-footer-link"><a class="section-text-link" href="/homes/">See all homes &rarr;</a></p>
+    </div>
+  </section>
+
   <section class="hh-values">
     <div class="container hh-values-grid">
       <div><b>Honest numbers</b><span>Real sale prices from county records, with the source shown.</span></div>
       <div><b>No pressure</b><span>Compare lenders and agents. We tell you to.</span></div>
-      <div><b>Real local agents</b><span>Talk to a licensed agent who knows Cary, Apex and Raleigh.</span></div>
+      <div><b>Agents chosen with care</b><span>Licensed local agents. <a href="/how-we-choose-agents/">See how we choose them.</a></span></div>
     </div>
   </section>
 
@@ -135,6 +168,17 @@ const tools = [
     </div>
   </section>
 
+  <section class="hv-agentfunnel">
+    <div class="hv-wrap">
+      <h2>Ready to talk to someone? Know what to expect first.</h2>
+      <div class="hv-af-grid">
+        <div><b>How we choose agents</b><p>The checks we run and what we do not claim.</p><a class="text-link" href="/how-we-choose-agents/">Read our checklist &rarr;</a></div>
+        <div><b>How agents get paid</b><p>Commission in plain English, and what is negotiable.</p><a class="text-link" href="/learn/how-realtors-get-paid/">Read the guide &rarr;</a></div>
+        <div><b>See local agents</b><p>Licensed agents in Cary, Apex and Raleigh.</p><a class="text-link" href="/agents/">Browse agents &rarr;</a></div>
+      </div>
+    </div>
+  </section>
+
   <section class="page-section dark-bg">
     <div class="page-container">
       <div class="section-header">
@@ -145,6 +189,23 @@ const tools = [
     </div>
   </section>
 </Base>
+<script is:inline>
+  (function () {
+    var $ = function (id) { return document.getElementById(id); };
+    if (!$('tc')) return;
+    var fmt = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
+    function calc() {
+      var price = Math.max(0, +$('tc-price').value || 0), down = Math.min(100, Math.max(0, +$('tc-down').value || 0)) / 100;
+      var loan = price * (1 - down), r = (+$('tc-rate').value || 0) / 100 / 12, n = 360;
+      var pi = r === 0 ? loan / n : loan * r / (1 - Math.pow(1 + r, -n));
+      var tx = price * 0.009 / 12, ins = 1800 / 12, pm = down < 0.2 ? loan * 0.005 / 12 : 0;
+      $('tc-pi').textContent = fmt(pi); $('tc-tx').textContent = fmt(tx); $('tc-in').textContent = fmt(ins); $('tc-pm').textContent = fmt(pm);
+      $('tc-total').textContent = fmt(pi + tx + ins + pm);
+    }
+    document.querySelectorAll('#tc input').forEach(function (el) { el.addEventListener('input', calc); });
+    calc();
+  })();
+</script>
 <script>
   const track = document.getElementById('hv-track');
   document.querySelectorAll('.hv-arrow').forEach((b) => b.addEventListener('click', () => {

@@ -490,3 +490,51 @@ body{top:0!important}
 .hh-towncard-go{margin-top:auto;padding-top:12px}
 .hh-tipbox{text-align:left}
 .hh-tipbox h2{text-align:left}
+
+/* Home page: learning-first funnel */
+.hv-herobtns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:6px 0 16px}
+.hv-herobtn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border:2px solid #fff;border-radius:10px;color:#fff;font-weight:700;font-size:1.05rem;text-decoration:none}
+.hv-herobtn:hover{background:rgba(255,255,255,.14)}
+.hv-herobtn.is-solid{background:#fff;color:var(--blue-dark,#1f43b3)}
+.hv-herobtn.is-solid:hover{background:#eef2ff}
+.hv-herobtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hv-herolink{margin:0;color:rgba(255,255,255,.9);font-size:.98rem}
+.hv-herolink a{color:#fff;text-decoration:underline;font-weight:600}
+.hv-path{padding:44px 0 8px}
+.hv-path h2{margin:0 0 18px;font-size:1.6rem}
+.hv-pathlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.hv-pathlist a{display:flex;flex-direction:column;gap:6px;height:100%;padding:18px;background:#fff;border:1px solid var(--ink-200);border-radius:12px;color:var(--ink-900);text-decoration:none;box-shadow:0 1px 6px rgba(20,27,52,.06);transition:transform .15s,box-shadow .15s,border-color .15s}
+.hv-pathlist a:hover{transform:translateY(-2px);border-color:var(--blue);box-shadow:0 8px 22px rgba(47,91,224,.16)}
+.hv-pathlist a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hv-pathlist b{font-size:1.05rem;color:var(--ink-950)}
+.hv-pathlist a>span:last-child{font-size:.9rem;color:var(--ink-600);line-height:1.4}
+.hv-pathnum{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700}
+.hv-truecost{margin-top:36px;background:var(--blue-soft);border-block:1px solid rgba(47,91,232,.2)}
+.hv-truecost-inner{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;padding-block:40px}
+.hv-truecost h2{margin:0 0 10px;font-size:clamp(1.4rem,2.6vw,1.9rem);text-align:left}
+.hv-tcnote{font-size:.88rem;color:var(--ink-600)}
+.hv-tcform{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:20px;background:#fff;border-radius:14px;box-shadow:0 4px 18px rgba(20,27,52,.1)}
+.hv-tcform label{display:flex;flex-direction:column;gap:5px;font-size:.82rem;font-weight:600;color:var(--ink-700)}
+.hv-tcform input{box-sizing:border-box;width:100%;height:44px;padding:0 10px;border:1px solid var(--ink-300);border-radius:8px;font:inherit;font-size:1rem;color:var(--ink-900)}
+.hv-tcform input:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.hv-tcout{grid-column:1/-1;margin-top:4px;padding-top:14px;border-top:1px solid var(--ink-200)}
+.hv-tctotal span{display:block;font-size:2.2rem;font-weight:800;color:var(--ink-950);line-height:1.1}
+.hv-tctotal small{color:var(--ink-600);font-size:.88rem}
+.hv-tcout ul{list-style:none;margin:12px 0 0;padding:0}
+.hv-tcout li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--ink-100,#eee);font-size:.92rem;color:var(--ink-700)}
+.hv-agentfunnel{padding:48px 0}
+.hv-agentfunnel h2{margin:0 0 18px;font-size:1.5rem;text-align:left}
+.hv-af-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.hv-af-grid>div{padding:20px;background:#fff;border:1px solid var(--ink-200);border-radius:12px}
+.hv-af-grid b{display:block;font-size:1.05rem;color:var(--ink-950);margin-bottom:4px}
+.hv-af-grid p{margin:0 0 10px;color:var(--ink-600);font-size:.94rem}
+.hh-agentnext{margin:2.5rem 0 1rem;padding:22px 24px;background:var(--blue-soft);border:1px solid rgba(47,91,232,.25);border-radius:14px;text-align:left}
+.hh-agentnext h2{margin:0 0 8px;font-size:1.25rem;text-align:left}
+.hh-agentnext p{margin:0 0 10px}
+@media(max-width:900px){.hv-pathlist{grid-template-columns:1fr 1fr}.hv-truecost-inner{grid-template-columns:1fr}.hv-af-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.hv-pathlist{grid-template-columns:1fr}.hv-tcform{grid-template-columns:1fr 1fr}.hv-tcform label:first-child{grid-column:1/-1}.hv-herobtn{width:100%}}
+/* Town names on light cards were white on white */
+.page-section:not(.dark-bg) .location-card strong{color:var(--ink-950)!important}
+.hv-pathlist a{align-items:flex-start;text-align:left}.hv-pathlist b{text-align:left}
+.hv-hero .hv-search{margin:0 0 22px}.hv-hero{min-height:470px}
+.hv-hero .hv-search{margin:0}

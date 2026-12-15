@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Disclaimer from '../components/Disclaimer.astro';
+import site from '../data/site.json';
+---
+<Base title="How We Choose Agents" description="The checks we run before listing a local real estate agent, and what we do not claim.">
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'How we choose agents' }]} />
+  <section class="page-hero section-pad-sm">
+    <div class="container"><p class="eyebrow">Talking to an agent</p><h1>How we choose agents</h1><p class="lead-dark">An agent is a big choice. Here is what we check before we list someone, and what we do not promise.</p></div>
+  </section>
+  <section class="page-section">
+    <div class="page-container hh-prose" style="max-width:760px">
+      <p class="hh-pending">Draft checklist. The broker-in-charge at {site.brokerage} and an NC real estate attorney must confirm these criteria, and we must actually be doing each check, before this page goes live.</p>
+      <h2>What we check before listing an agent</h2>
+      <ul class="check-list">
+        <li><b>An active NC license.</b> We look the agent up with the NC Real Estate Commission. You can do the same on the <a href="https://www.ncrec.gov/" rel="noopener" target="_blank">NCREC website</a>.</li>
+        <li><b>Discipline history.</b> We check the Commission's public records for any disciplinary action.</li>
+        <li><b>Experience.</b> We ask how long they have been licensed and what kinds of deals they handle. We show it on their profile.</li>
+        <li><b>A conversation with us.</b> We talk with each agent before listing them, including how they explain fees and agency.</li>
+        <li><b>Our agent terms.</b> Every listed agent agrees to <a href="/agent-terms/">our agent terms</a>: fair housing, honest advertising, prompt follow-up, and no resale of your information.</li>
+        <li><b>Clear disclosures.</b> Agents must give you the NC "Working with Real Estate Agents" form at the first real conversation.</li>
+      </ul>
+      <h2>What we do not do</h2>
+      <ul class="check-list">
+        <li>We do not rank agents by reviews or by sales volume.</li>
+        <li>We do not guarantee any agent's work. Interview more than one agent, and ask for references.</li>
+        <li>We do not let payment change a vetting result. <b>Sponsored</b> agents pay for placement, and are labeled that way. A sponsor must pass the same checks.</li>
+        <li>We do not charge you anything, and you never have to sign with anyone we introduce.</li>
+      </ul>
+      <h2>Questions worth asking any agent</h2>
+      <ul class="check-list">
+        <li>How do you get paid, and what part of that is negotiable?</li>
+        <li>Will you represent only me, or might you represent both sides?</li>
+        <li>How many buyers or sellers like me have you helped in the last year?</li>
+        <li>How will we communicate, and how fast do you usually reply?</li>
+      </ul>
+      <p><a class="btn btn-primary" href="/find-a-realtor/">Find a local agent</a> <a class="text-link" href="/agents/">Browse agents &rarr;</a></p>
+      <p><a href="/learn/how-realtors-get-paid/">How agents get paid, in plain English</a></p>
+      <Disclaimer kind="advice" />
+    </div>
+  </section>
+</Base>

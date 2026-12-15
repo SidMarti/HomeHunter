@@ -200,3 +200,8 @@ Known and accepted for now (worth a professional look before launch):
 - [ ] The More filters panel hides any filter the loaded homes have no data for. After the Spark feed is connected, open the panel and confirm each filter appears and gives sensible counts.
 - [ ] Open house filter needs the MLS open-house data (not mapped yet). Confirm with Doorify/Spark.
 - [ ] Ask the BIC to approve the "55+ community" filter wording (housing for older persons is a fair-housing exemption with its own rules). No school, crime or "family-friendly" filters, by design.
+
+## Agent vetting claims (home page and /how-we-choose-agents/)
+- [ ] Decide the real vetting criteria with the BIC and an NC real estate attorney, and actually perform each check (license and discipline lookup on NCREC, experience, screening call, signed agent terms). Keep a written record for each agent.
+- [ ] Until that is true, remove or soften "agents we choose with care" on the home page and the "Agents chosen with care" tile, and keep the draft banner on /how-we-choose-agents/.
+- [ ] Keep sponsored placement separate from vetting. Payment must never change a vetting result.

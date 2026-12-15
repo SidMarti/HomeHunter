@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Disclaimer from '../../components/Disclaimer.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AgentNext from '../../components/AgentNext.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import guides from '../../data/guides.json';
 export function getStaticPaths() { return guides.map((g) => ({ params: { slug: g.slug }, props: { g } })); }
@@ -21,6 +22,7 @@ const { g } = Astro.props;
           {s.list && <ul style="padding-left:1.25rem">{s.list.map((i) => <li style="margin:.3rem 0">{i}</li>)}</ul>}
         </div>
       ))}
+      <AgentNext />
       <p class="form-note">General information, not legal, tax or financial advice. Rules and costs vary and change; confirm with a licensed professional.</p>
     </div>
   </section>

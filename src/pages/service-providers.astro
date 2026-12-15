@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Disclaimer from '../components/Disclaimer.astro';
+import site from '../data/site.json';
+const groups = [
+  { id: 'lenders', name: 'Mortgage lenders', what: 'Lend you the money and decide whether you qualify. Rates and fees differ, so compare at least three.', ask: ['What is the Loan Estimate for this exact loan?', 'What are your lender fees, and which can be negotiated?', 'Will you lock my rate, and for how long?'], href: '/financing/', link: 'How to compare lenders' },
+  { id: 'attorneys', name: 'Real estate attorneys', what: 'In North Carolina an attorney runs the closing, checks the title and handles the money. You choose the attorney.', ask: ['What is your total fee, itemized?', 'How do you protect my funds from wire fraud?', 'Who will actually handle my closing?'], href: '/buy/closing-day/', link: 'What happens on closing day' },
+  { id: 'inspectors', name: 'Home inspectors', what: 'Look over the house during due diligence and report what they find. Hire your own, not one the seller picks.', ask: ['What does the inspection cover, and what does it not?', 'Do you carry a current NC license?', 'When will I get the written report?'], href: '/buy/due-diligence/', link: 'The due diligence period' },
+  { id: 'insurance', name: 'Insurance agents', what: 'Homeowners insurance is usually required by your lender. Quotes vary a lot, so ask for more than one.', ask: ['What is excluded, such as flood or wind?', 'What is the deductible?', 'How does the price change if I add coverage?'], href: '/learn/', link: 'Honest cost guides' },
+  { id: 'others', name: 'Appraisers, surveyors and movers', what: 'Appraisers are chosen through your lender. Surveyors and movers you hire yourself. Get written quotes.', ask: ['What is the full price in writing?', 'Are you licensed and insured?', 'How soon can you start?'], href: '/tools/cash-to-close/', link: 'Cash to close estimator' },
+];
+---
+<Base title="Service Providers" description="Lenders, attorneys, inspectors and other people you will hire to buy or sell in North Carolina, and what to ask each one.">
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Service providers' }]} />
+  <section class="page-hero section-pad-sm">
+    <div class="container"><p class="eyebrow">Who you will hire</p><h1>Service providers</h1><p class="lead-dark">A home purchase or sale means hiring several people besides your agent. Here is who they are, what they do, and what to ask before you choose.</p></div>
+  </section>
+  <section class="page-section">
+    <div class="page-container hh-prose" style="max-width:760px">
+      <p class="hh-pending">We are not listing specific companies yet. The broker-in-charge at {site.brokerage} and an NC real estate attorney must approve how providers are chosen and shown before any names appear here. Until then, this page is a plain-English guide only.</p>
+      {groups.map((g) => (
+        <div id={g.id}>
+          <h2>{g.name}</h2>
+          <p>{g.what}</p>
+          <p><b>Questions to ask</b></p>
+          <ul class="check-list">{g.ask.map((q) => <li>{q}</li>)}</ul>
+          <p><a class="text-link" href={g.href}>{g.link} &rarr;</a></p>
+        </div>
+      ))}
+      <h2>How we handle providers</h2>
+      <ul class="check-list">
+        <li>You are free to choose anyone. Nobody has to use a provider we mention.</li>
+        <li>We do not take payment for sending you to a lender, attorney or inspector.</li>
+        <li>Ask your agent for names too, and compare more than one in each category.</li>
+      </ul>
+      <p><a class="btn btn-primary" href="/find-a-realtor/">Talk to a local agent</a></p>
+      <Disclaimer kind="advice" />
+    </div>
+  </section>
+</Base>

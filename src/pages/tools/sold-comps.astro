@@ -44,7 +44,7 @@ const isRecords = site.dataset === 'records';
       </div>
 
       <section class="vc-offer" aria-labelledby="vc-offer-h">
-        <p class="hh-pending">Draft. The price and checkout are not live. The broker-in-charge at {site.brokerage} and an NC real estate attorney must approve who is paid, how agents are chosen and the wording before this goes live. The button below sends a free request for now.</p>
+        <p class="hh-pending">Draft. The price and checkout are not live. The broker-in-charge at {site.brokerage} and an NC real estate attorney must approve who is paid, how agents are chosen and the wording before this goes live. The button below opens a placeholder checkout that sends a free request for now.</p>
         <div class="vc-offer-grid">
           <div>
             <p class="vc-kicker">Go beyond the numbers</p>
@@ -55,7 +55,7 @@ const isRecords = site.dataset === 'records';
               <li>A written opinion of value from each, to compare side by side</li>
               <li>No obligation to hire anyone</li>
             </ul>
-            <div class="vc-buy"><span class="vc-price">$100</span><a class="hv-btn is-solid" href="/tools/home-value/">Get my 3 opinions</a></div>
+            <div class="vc-buy"><span class="vc-price">$100</span><a class="hv-btn is-solid" href="/checkout/opinions/">Get my 3 opinions</a></div>
             <p class="vc-fine">An opinion of value is not an appraisal. Read the NC Real Estate Commission's <a href="https://www.ncrec.gov/" rel="noopener" target="_blank">Working with Real Estate Agents</a> brochure before you talk to any agent.</p>
           </div>
           <ol class="vc-steps">
@@ -119,7 +119,7 @@ const isRecords = site.dataset === 'records';
     function carry() {
       const q = new URLSearchParams();
       for (const [k, id] of [['town', 'c-town'], ['sqft', 'c-sqft'], ['year', 'c-year'], ['zip', 'c-zip']]) { const v = $(id).value; if (v) q.set(k, v); }
-      document.querySelectorAll('a[href^="/tools/home-value/"]').forEach((a) => { (a as HTMLAnchorElement).href = '/tools/home-value/' + (q.toString() ? '?' + q.toString() : ''); });
+      document.querySelectorAll('a[href^="/checkout/opinions/"]').forEach((a) => { (a as HTMLAnchorElement).href = '/checkout/opinions/' + (q.toString() ? '?' + q.toString() : ''); });
     }
     document.querySelectorAll('#comps input, #comps select').forEach((el) => el.addEventListener('input', () => { render(); carry(); }));
     loadListings().then((l) => { all = Array.isArray(l) ? l : []; render(); });

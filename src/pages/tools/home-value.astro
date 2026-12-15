@@ -11,8 +11,17 @@ import LeadForm from '../../components/LeadForm.astro';
   </section>
   <section class="page-section">
     <div class="page-container">
-      <LeadForm intent="home-value" askAddress heading="Request a home value" button="Request My Value" />
+      <LeadForm intent="home-value" askAddress heading="Request a home value" button="Request My Value" extras={[{ name: 'beds', label: 'Bedrooms', options: ['1', '2', '3', '4', '5', '6 or more'] }, { name: 'baths', label: 'Bathrooms', options: ['1', '1.5', '2', '2.5', '3', '3.5', '4 or more'] }]} />
     </div>
   </section>
   <div class="page-container"><Disclaimer kind="estimate" /></div>
+  <script>
+    // Carry the details from the "What is your home worth?" page into the request form.
+    const q = new URLSearchParams(location.search);
+    for (const k of ['beds', 'baths']) {
+      const el = document.querySelector<HTMLSelectElement>('select[name="' + k + '"]');
+      const v = q.get(k);
+      if (el && v && Array.from(el.options).some((o) => o.value === v)) el.value = v;
+    }
+  </script>
 </Base>

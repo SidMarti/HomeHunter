@@ -20,10 +20,14 @@ const isRecords = site.dataset === 'records';
             <select id="c-town"><option value="cary-nc">Cary</option><option value="apex-nc">Apex</option><option value="raleigh-nc">Raleigh</option><option value="">Any of the three</option></select></label>
           <label for="c-sqft">Living area (sq ft)<input type="number" id="c-sqft" value="2200" min="300" step="50" /></label>
           <div class="vc-pair">
-            <label for="c-year">Year built <span class="vc-opt">optional</span><input type="number" id="c-year" placeholder="e.g. 1998" min="1800" max="2100" /></label>
-            <label for="c-zip">ZIP code <span class="vc-opt">optional</span><input type="text" id="c-zip" placeholder="e.g. 27511" inputmode="numeric" maxlength="5" /></label>
+            <label for="c-beds">Bedrooms<select id="c-beds"><option value="">Select</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6 or more</option></select></label>
+            <label for="c-baths">Bathrooms<select id="c-baths"><option value="">Select</option><option>1</option><option>1.5</option><option>2</option><option>2.5</option><option>3</option><option>3.5</option><option>4 or more</option></select></label>
           </div>
-          <p class="vc-note">Homes within about 25% of your size come first, then we rank by ZIP code and age.</p>
+          <div class="vc-pair">
+            <label for="c-year">Year built<input type="number" id="c-year" placeholder="e.g. 1998" min="1800" max="2100" /></label>
+            <label for="c-zip">ZIP code<input type="text" id="c-zip" placeholder="e.g. 27511" inputmode="numeric" maxlength="5" /></label>
+          </div>
+          <p class="vc-note">The range uses size, ZIP code and age. Bedrooms and bathrooms are not in the public sales data, so we pass them to the agents with your request.</p>
         </form>
         <div class="vc-results">
           <div class="vc-range"><div class="vc-kicker">Range from recent sales</div><div class="stat-value" id="c-range">&mdash;</div><div class="stat-label" id="c-sub">Loading recent sales&hellip;</div></div>
@@ -36,7 +40,7 @@ const isRecords = site.dataset === 'records';
           <div class="vc-gap">
             <div>
               <b>What these numbers cannot see</b>
-              <p>Condition, updates, bedrooms, bathrooms, lot and the street itself. Those decide where your home lands in the range.</p>
+              <p>Condition, updates, lot and the street itself. Those decide where your home lands in the range.</p>
             </div>
             <a class="hv-btn is-solid" href="#vc-offer-h">See how an agent prices it</a>
           </div>
@@ -116,7 +120,12 @@ const isRecords = site.dataset === 'records';
           + '<span style="text-align:right"><b>' + money(l.price) + '</b><br><small>sold ' + esc(d) + '</small></span></a>';
       }).join('');
     }
-    document.querySelectorAll('#comps input, #comps select').forEach((el) => el.addEventListener('input', render));
+    function carry() {
+      const q = new URLSearchParams();
+      for (const [k, id] of [['town', 'c-town'], ['sqft', 'c-sqft'], ['beds', 'c-beds'], ['baths', 'c-baths'], ['year', 'c-year'], ['zip', 'c-zip']]) { const v = $(id).value; if (v) q.set(k, v); }
+      document.querySelectorAll('a[href^="/tools/home-value/"]').forEach((a) => { (a as HTMLAnchorElement).href = '/tools/home-value/' + (q.toString() ? '?' + q.toString() : ''); });
+    }
+    document.querySelectorAll('#comps input, #comps select').forEach((el) => el.addEventListener('input', () => { render(); carry(); }));
     loadListings().then((l) => { all = Array.isArray(l) ? l : []; render(); });
   </script>
 </Base>

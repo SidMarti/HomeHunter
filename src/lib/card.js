@@ -11,9 +11,9 @@ export function cardHTML(l) {
   const statusClass = l.status === 'Sold' ? ' is-sold' : l.status === 'Pending' ? ' is-pending' : l.status === 'New' || l.status === 'Coming soon' ? ' is-new' : '';
   return `<article class="hh-card" data-id="${l.id}">
   <a class="hh-card-photo" href="${listingUrl(l)}" aria-label="${fullAddress(l)}">
-    ${USE_SAMPLE_PHOTOS ? samplePhoto(l.id, 'sm') : art(l.id, 0, 'Illustration of ' + l.address)}
+    ${l.photos && l.photos.length ? `<img class="hh-listphoto" src="${l.photos[0]}" alt="Photo of ${l.address}" loading="lazy">` : USE_SAMPLE_PHOTOS ? samplePhoto(l.id, 'sm') : art(l.id, 0, 'Illustration of ' + l.address)}
     <span class="hh-badge${statusClass}">${l.status}</span>
-    ${l.demo ? '<span class="hh-badge demo">Sample</span>' : l.record ? `<span class="hh-badge demo">${USE_SAMPLE_PHOTOS ? 'Sample photo' : 'Illustration'}</span>` : ''}
+    ${l.mls ? '' : l.demo ? '<span class="hh-badge demo">Sample</span>' : l.record ? `<span class="hh-badge demo">${USE_SAMPLE_PHOTOS ? 'Sample photo' : 'Illustration'}</span>` : ''}
   </a>
   <button class="hh-heart" type="button" data-save="${l.id}" aria-pressed="false" aria-label="Save ${l.address}">${HEART}</button>
   <a class="hh-card-body" href="${listingUrl(l)}">
@@ -21,6 +21,7 @@ export function cardHTML(l) {
     <p class="hh-facts">${l.beds != null ? `<b>${l.beds}</b> bd<i></i><b>${l.baths}</b> ba<i></i>` : ''}<b>${num(l.sqft)}</b> sqft${l.beds == null && l.yearBuilt ? `<i></i>Built <b>${l.yearBuilt}</b>` : ''}</p>
     <p class="hh-addr">${l.address}</p>
     <p class="hh-meta">${townName(l.town)} · ${l.type}${l.soldDate ? ' · Sold ' + shortDate(l.soldDate) : ''}</p>
+ ${l.mls && l.listOffice ? `<p class="hh-courtesy">Listing courtesy of ${l.listOffice}</p>` : ''}
     <p class="hh-card-stats" data-card-stats="${l.id}" hidden></p>
   </a>
 </article>`;

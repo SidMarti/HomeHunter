@@ -89,3 +89,12 @@ Anything marked **ASK** is something Claude should raise with Sid again before l
 - [ ] Confirm current NC Home Advantage limits at NCHomeAdvantage.com (the guide cites the June 2025 announcement: $152,000 income, $495,000 price, $15,000 down payment help, 640 credit score).
 - [ ] The "Offer to Purchase and Contract" is described only in general terms. Confirm wording against the current standard form.
 - [ ] Add more local detail later: Wake County property tax pages, local lenders and attorneys.
+
+## MLS feed (Spark API / Doorify MLS)
+The importer is built and tested against a mock RESO feed only. It has never touched the real feed.
+- [ ] Register at sparkplatform.com/register/developers, then request an IDX key in the Spark Datamart ("Purchase with approval"). Your BIC approves by email. Questions: Doorify Data Distribution, 919-654-5419 option 3, datafeeds@DoorifyMLS.com.
+- [ ] Run `SPARK_ACCESS_TOKEN=... npm run import:mls` (token lives only in your shell or Cloudflare secrets, never in the repo). Compare the output with a few listings on Doorify and fix any field names in `scripts/lib/reso-map.mjs` that differ (subdivision, HOA, status values, photo category).
+- [ ] Set `"dataset": "mls"` in `src/data/site.json` and fill `mlsName` and `idxDisclaimer` with the exact wording Doorify requires.
+- [ ] Confirm Doorify's IDX display rules: broker attribution format, refresh frequency, sold-data display, photo limits, and whether the feed may be copied into this site's files. The importer shows the listing office on cards and detail pages and drops withdrawn, expired and address-hidden listings.
+- [ ] Refresh: IDX data must stay current. Add a scheduled job (GitHub Action or Cloudflare cron plus deploy hook) that runs the importer and rebuilds the site.
+- [ ] Remove the sample-photo notes once real photos flow; listings without photos still fall back to sample photos.

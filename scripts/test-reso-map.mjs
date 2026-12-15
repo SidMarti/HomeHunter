@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { mapAll } from './lib/reso-map.mjs';
+const rows = JSON.parse(readFileSync(new URL('./fixtures/reso-sample.json', import.meta.url))).value;
+const out = mapAll(rows, new Date('2026-12-14'));
+assert.equal(out.length, 3, 'withdrawn, out-of-town and address-hidden records are dropped');
+const [a, b, c] = out;
+assert.equal(a.id, 'mls-test1001'); assert.equal(a.town, 'cary-nc'); assert.equal(a.status, 'New');
+assert.equal(a.address, '101 Example Ln'); assert.equal(a.baths, 3.5); assert.equal(a.hoaMonthly, 50);
+assert.deepEqual(a.photos, ['https://example.com/a.jpg', 'https://example.com/b.jpg']);
+assert.equal(b.status, 'Sold'); assert.equal(b.price, 492000); assert.equal(b.soldDate, '2026-11-20'); assert.equal(b.type, 'Townhome');
+assert.equal(c.status, 'Pending'); assert.equal(c.type, 'Condo');
+console.log('reso-map tests passed');

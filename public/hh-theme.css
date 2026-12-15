@@ -257,3 +257,9 @@ h2{letter-spacing:0!important}
 .hv-startbanner p{margin:0;color:var(--ink-700);max-width:640px;line-height:1.5}
 .hv-startactions{display:flex;gap:12px;flex-wrap:wrap;flex:none}
 @media(max-width:860px){.hv-startbanner-inner{flex-direction:column;align-items:flex-start}}
+
+/* Real MLS photos */
+.hh-listphoto{width:100%;height:100%;object-fit:cover;display:block}
+.hh-card-photo .hh-listphoto{position:absolute;inset:0}
+.hh-gallery-thumb .hh-listphoto{min-height:100%}
+.hh-courtesy{font-size:.72rem;color:var(--ink-3,#6b7280);margin:.35rem 0 0;line-height:1.3}

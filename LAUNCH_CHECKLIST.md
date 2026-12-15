@@ -151,3 +151,10 @@ Known and accepted for now (worth a professional look before launch):
 - [x] `/tools/sold-comps/`: closest sold homes by size, ZIP and age, from `/listings.json`. Today it uses the Wake County sample (no beds/baths/condition), and says so. Revisit once the MLS feed is on (add beds, baths, and attribution on any MLS rows).
 - [ ] Sold-comps output is a rough range, not an opinion of value. Confirm wording with the BIC before launch.
 - Closing-cost estimator skipped on purpose: `/tools/cash-to-close/` already covers it.
+
+## Agents directory (`/agents/`, `/agents/<slug>/`)
+- Data lives in `src/data/agents.json`. The 3 entries are SAMPLES (`"sample": true`): replace them with real agents before launch. Samples are left out of the sitemap and get no structured data.
+- `"featured": true` shows the "Sponsored" label and the paid-advertising notice. Only the real fee structure should back that label.
+- BIC / NC attorney to approve before launch: the sponsored-placement fee model (flat advertising fee, never per lead or per closing), the "we check the license" claim (check each license on the NC Real Estate Commission site first), and the "ask for an introduction" form, which sends consent wording for sharing with independent agents.
+- The profile form saves the agent's name with the lead (`intent: agent-profile`). Nothing routes it to that agent automatically yet.
+- Agents must show their own brokerage name. Get each agent's written OK for their photo, bio and license number.

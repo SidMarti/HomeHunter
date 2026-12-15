@@ -293,3 +293,24 @@ a.section-text-link{color:#2347c9!important}
 [data-auth-only][hidden]{display:none!important}
 
 @media(max-width:360px){.hh-tab{font-size:.6rem;padding:0 2px}.hh-tabs-inner{gap:6px}}
+
+/* Agents page */
+.hh-agent-filter{display:flex;flex-wrap:wrap;gap:8px}
+.hh-agent-filter .btn.is-on{background:#2f5be8;color:#fff;border-color:#2f5be8}
+.hh-agents{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-top:1rem}
+.hh-agent{position:relative;background:#fff;border:1px solid rgba(126,138,153,.25);border-radius:14px;padding:18px;box-shadow:0 3px 10px rgba(6,26,58,.06);display:flex;flex-direction:column;gap:10px}
+.hh-agent[hidden]{display:none}
+.hh-agent-featured{border-color:#2f5be8;box-shadow:0 6px 18px rgba(47,91,232,.14)}
+.hh-agent-tag{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#1f3fa8;background:#e8eeff;border-radius:999px;padding:3px 10px}
+.hh-agent-head{display:flex;gap:12px;align-items:center}
+.hh-agent-head h3{margin:0;font-size:1.1rem}
+.hh-agent-brk{margin:2px 0 0;font-size:.85rem;opacity:.8}
+.hh-agent-avatar{flex:none;width:56px;height:56px;border-radius:50%;background:#e8eeff;color:#1f3fa8;display:grid;place-items:center;font-weight:700;overflow:hidden}
+.hh-agent-avatar img{width:100%;height:100%;object-fit:cover}
+.hh-agent-bio{margin:0;font-size:.95rem}
+.hh-agent-meta{list-style:none;margin:0;padding:0;font-size:.9rem;display:grid;gap:3px}
+.hh-agent-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.hh-agent-page{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:800px){.hh-agent-page{grid-template-columns:1fr}}
+.hh-agent-head h3 a{color:inherit;text-decoration:none}
+.hh-agent-head h3 a:hover{text-decoration:underline}

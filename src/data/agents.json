@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "sample-agent-one",
+    "sample": true,
+    "featured": true,
+    "name": "Sample Agent One",
+    "brokerage": "Sample Realty",
+    "license": "000000",
+    "towns": ["cary-nc", "apex-nc"],
+    "focus": ["Buyers", "First-time buyers"],
+    "languages": ["English", "Spanish"],
+    "years": 8,
+    "bio": "Example profile so you can see the layout. Replace with a real, licensed agent before launch.",
+    "photo": "",
+    "website": ""
+  },
+  {
+    "slug": "sample-agent-two",
+    "sample": true,
+    "featured": true,
+    "name": "Sample Agent Two",
+    "brokerage": "Sample Realty",
+    "license": "000001",
+    "towns": ["raleigh-nc"],
+    "focus": ["Sellers", "Relocation"],
+    "languages": ["English"],
+    "years": 12,
+    "bio": "Example profile so you can see the layout. Replace with a real, licensed agent before launch.",
+    "photo": "",
+    "website": ""
+  },
+  {
+    "slug": "sample-agent-three",
+    "sample": true,
+    "featured": false,
+    "name": "Sample Agent Three",
+    "brokerage": "Sample Realty",
+    "license": "000002",
+    "towns": ["apex-nc", "cary-nc", "raleigh-nc"],
+    "focus": ["Buyers", "Sellers", "New construction"],
+    "languages": ["English"],
+    "years": 4,
+    "bio": "Example profile so you can see the layout. Replace with a real, licensed agent before launch.",
+    "photo": "",
+    "website": ""
+  }
+]

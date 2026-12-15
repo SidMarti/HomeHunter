@@ -17,7 +17,7 @@ Anything marked **ASK** is something Claude should raise with Sid again before l
 - [x] `migrations/0003_accounts.sql`
 - [ ] `migrations/0004_listing_stats.sql` (listing views and saves)
 - [ ] `migrations/0005_email.sql`
-- [ ] `migrations/0006_chat_usage.sql` (AI helper daily caps)
+- [x] `migrations/0006_chat_usage.sql` (AI helper daily caps and rate limits)
 
 ## AI helper
 - [ ] Add `ANTHROPIC_API_KEY` (Secret) in Cloudflare; set a monthly spending limit in the Anthropic console.
@@ -127,7 +127,7 @@ Done and tested (`npm run test:security` runs 34 checks against a local copy of 
 - [x] Accessibility scan (axe, WCAG AA) on 9 key pages at desktop and phone size: color contrast fixed; no other violations found.
 - [x] Extra security headers; long caching for hashed assets and images.
 To do:
-- [ ] Run `migrations/0006_chat_usage.sql` (needed for the rate limits). Note: a person who types the wrong password 8 times in 15 minutes is locked out of that account for the rest of the window; that also lets someone annoy a known email address. Turnstile is the better long-term fix.
+- [x] Ran `migrations/0006_chat_usage.sql` (needed for the rate limits). Note: a person who types the wrong password 8 times in 15 minutes is locked out of that account for the rest of the window; that also lets someone annoy a known email address. Turnstile is the better long-term fix.
 - [ ] Turnstile on sign-in, sign-up and forms (listed above); the limits here are a backstop.
 - [ ] Add a Content-Security-Policy header. Skipped for now because the site uses inline scripts and map tiles; a wrong policy would break pages. Do it after launch hosts (tiles, Turnstile, analytics) are final.
 - [ ] Have someone other than the builder (a security-minded developer) look at sign-in and lead handling before real people's data goes in. These checks are automated and not a professional penetration test.

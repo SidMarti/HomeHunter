@@ -15,3 +15,7 @@ run_worker_first = ["/api/*"]
 binding = "DB"
 database_name = "househunt"
 database_id = "138ea2a6-e248-4ed9-a780-d87c6bbc3361"
+
+# Daily cleanup of expired sessions, email tokens and rate-limit counters (see scheduled() in worker/index.js).
+[triggers]
+crons = ["17 8 * * *"]

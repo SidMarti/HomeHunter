@@ -133,3 +133,12 @@ To do:
 - [ ] Have someone other than the builder (a security-minded developer) look at sign-in and lead handling before real people's data goes in. These checks are automated and not a professional penetration test.
 - [ ] Re-run `npm audit` and `npm run test:security` after any dependency change. `schema.sql` and the numbered migrations overlap (running both gives harmless "duplicate column" errors on a fresh database).
 - [ ] The test uses a local database. Do not point it at the live site: it creates accounts and trips the limits.
+
+## Second security and speed pass (December 2026)
+Done: security headers on every API answer; unexpected errors return a plain "server_error" instead of crashing; a daily cleanup job (cron in `wrangler.toml`) removes expired sessions, email tokens and rate-limit counters; password-reset and email-confirm pages hide their link from other sites and stay out of search; lead form rejects non-object bodies. `npm run test:security` now has 37 checks, all passing. Page weight (uncompressed, local): home about 300 KB, buy guide pages about 190 KB, search about 550 KB including the map; Cloudflare compresses these to roughly a quarter.
+Known and accepted for now (worth a professional look before launch):
+- [ ] The consent text saved with each lead comes from the browser. A determined person could send different wording. Fix before selling leads: have the server store the exact consent wording by form type and version.
+- [ ] Passwords use PBKDF2 with 100,000 rounds, the maximum Cloudflare Workers allows. It is acceptable but below current best practice (600,000). Consider a stronger scheme or passkeys later.
+- [ ] The session cookie could use the stricter `__Host-` name prefix. Small change; do it before launch so nobody has to sign in twice later.
+- [ ] No check against known-breached passwords at sign-up.
+- [ ] Sign-up reveals whether an email already has an account (needed for a clear message). The sign-up limit makes bulk checking slow.

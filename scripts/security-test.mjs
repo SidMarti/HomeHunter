@@ -63,6 +63,9 @@ r = await post('/api/listing-stats/view', { id: 'x' }, { origin: 'https://evil.e
 r = await post('/api/chat', { messages: [{ role: 'user', content: 'hi' }] }, { origin: 'https://evil.example' }); ok(r.status === 403, 'chat blocks cross-site origin', r.status);
 
 // --- misc
+r = await fetch(BASE + '/api/listing-stats/all'); ok(r.headers.get('x-content-type-options') === 'nosniff', 'API answers carry nosniff');
+r = await post('/api/lead', {}, { raw: 'null' }); ok(r.status === 400 || r.status === 429, 'lead handles a null body without crashing', r.status);
+r = await post('/api/auth/login', {}, { raw: '[1,2]' }); ok(r.status < 500, 'login handles odd JSON without crashing', r.status);
 r = await fetch(BASE + '/api/nope'); ok(r.status !== 500, 'unknown api path does not crash', r.status);
 r = await fetch(BASE + '/.env'); ok(r.status === 404 || (await r.text()).length < 5000 && !/SECRET|API_KEY/i.test(await r.clone().text()), 'no secrets served at /.env');
 console.log(`\n${pass} passed, ${fail} failed`);

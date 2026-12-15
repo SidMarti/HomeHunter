@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 ---
 <Base title="Confirm Email" description="Confirm your email address.">
+  <meta slot="head" name="referrer" content="no-referrer" />
   <meta slot="head" name="robots" content="noindex" />
   <meta slot="head" name="referrer" content="no-referrer" />
   <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Confirm email' }]} />

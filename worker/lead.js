@@ -16,6 +16,8 @@ export async function handleLead(ctx) {
   let data;
   try { data = await request.json(); } catch { return json({ error: 'bad_request' }, 400); }
 
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return json({ error: 'bad_request' }, 400);
+
   // Honeypot: pretend success so bots move on
   if (clean(data.website)) return json({ ok: true });
 

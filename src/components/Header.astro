@@ -8,7 +8,7 @@ const path = Astro.url.pathname;
 const tabs = [
   { label: 'Search Homes', short: 'Search', href: '/homes/', menu: 'search' },
   { label: 'Buy in NC', short: 'Buy', href: '/your-path/', match: ['/your-path/', '/buy/'], menu: 'buy' },
-  { label: 'Sell in NC', short: 'Sell', href: '/sell/', menu: 'sell' },
+  { label: 'Sell in NC', short: 'Sell', href: '/how-to-sell/', match: ['/how-to-sell/', '/sell/'], menu: 'sell' },
   { label: 'Home Value', short: 'Value', href: '/tools/sold-comps/', match: ['/tools/sold-comps/', '/tools/home-value/'], menu: 'value' },
   { label: 'Service Providers', short: 'Providers', href: '/service-providers/', menu: 'providers' },
   { label: 'Financial Literacy', short: 'Financing', href: '/financing/', menu: 'financing' },
@@ -44,12 +44,14 @@ const menus: Record<string, { title: string; links: [string, string, string, str
     ['Real estate attorneys', '/service-providers/#attorneys', 'Who runs your closing'],
     ['Home inspectors', '/service-providers/#inspectors', 'Hire your own'],
   ] },
-  sell: { title: 'Selling', links: [
-    ['How to sell in NC', '/sell/', 'Eight steps with the money lessons'],
-    ['Recent sales near you', '/tools/sold-comps/', 'Sold homes like yours'],
-    ['Seller net estimator', '/tools/seller-net/', 'What you keep after costs'],
-    ['What it costs to sell in NC', '/learn/selling-costs-nc/', 'The full cost list'],
-    ['Find a local realtor', '/find-a-realtor/', 'Talk to a person'],
+  sell: { title: 'How to sell in North Carolina', links: [
+    ['How to sell in NC', '/how-to-sell/', 'Four steps, one at a time'],
+    ['The 8 steps', '/sell/', 'From pricing to your proceeds'],
+    ['Offers and negotiation', '/sell/offers-and-negotiation/', 'Compare offers by what you net'],
+    ['Inspections and repairs', '/sell/under-contract/', 'What the buyer can ask for'],
+    ['Closing and your proceeds', '/sell/closing-and-proceeds/', 'The attorney, the costs, when you get paid'],
+    ['Local agents', '/agents/', 'Licensed agents in Cary, Apex and Raleigh'],
+    ['Glossary', '/glossary/', 'Plain-English definitions'],
   ] },
 };
 const isActive = (href: string, match?: string[]) => (href === '/' ? path === '/' : (match || [href]).some((m) => path.startsWith(m)));

@@ -211,3 +211,7 @@ Known and accepted for now (worth a professional look before launch):
 - [ ] Before starting, pick the voice (for example plain, warm, no hype, no jargon) and the scope (headlines and buttons only, or full pages).
 - [ ] Guardrails for every rewrite: keep fair housing wording, disclaimers and draft banners; no "agents we vet" claim until the BIC confirms the real checklist; no "best", "guaranteed" or steering language; keep MLS/IDX attribution.
 - [ ] Show screenshots and get approval for each batch before committing.
+
+## Home page lead form (language matching)
+- [ ] The home page "Tell us what you are looking for" form now asks for a preferred language and uses the "sharing" consent wording (info may go to independent agents), the same as /find-a-realtor/. Attorney to confirm that wording fits, and that the "we will look for an agent who speaks it" promise is okay.
+- [ ] Only say a language is matched when a listed agent really speaks it. Languages are self-reported (see Languages section). Never guess a person's language or background.

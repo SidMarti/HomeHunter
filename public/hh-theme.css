@@ -621,3 +621,20 @@ body{top:0!important}
   .hf-col a{display:inline-block;padding:4px 0}
   .hf-bottom{flex-direction:column;align-items:flex-start}
 }
+/* Home lead section: copy on the left, compact form on the right */
+.hv-lead{padding:64px 0}
+.hv-lead-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:start}
+.hv-lead-copy .section-title{text-align:left;margin:0 0 14px;font-size:clamp(1.8rem,3.2vw,2.4rem)}
+.hv-lead-copy .eyebrow{text-align:left}
+.hv-lead-lede{color:rgba(255,255,255,.88);font-size:1.1rem;line-height:1.6;margin:0 0 22px}
+.hv-lead-points{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.hv-lead-points li{color:rgba(255,255,255,.82);line-height:1.5;padding-left:18px;position:relative}
+.hv-lead-points li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:#7fa2f5}
+.hv-lead-points b{color:#fff}
+.hv-lead .lead-form{margin:0;max-width:none;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;padding:28px}
+.hv-lead .lead-form>h3,.hv-lead .lead-form>.consent,.hv-lead .lead-form>.cf-turnstile,.hv-lead .lead-form>button,.hv-lead .lead-form>.msg,.hv-lead .lead-form>.form-note,.hv-lead .lead-form>.hp{grid-column:1/-1}
+.hv-lead .lead-form>h3{margin:0 0 2px}
+.hv-lead .lead-form label{margin:0}
+@media(max-width:900px){.hv-lead-grid{grid-template-columns:1fr;gap:32px}}
+@media(max-width:560px){.hv-lead .lead-form{grid-template-columns:1fr;padding:20px}}
+.hv-lead .lead-form>label:not(.consent){display:flex;flex-direction:column;gap:6px}

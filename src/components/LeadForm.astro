@@ -60,7 +60,7 @@ const formId = `lead-${intent}-${Math.random().toString(36).slice(2, 7)}`;
   </div>
   <label class="consent">
     <input type="checkbox" name="consent" required />
-    <span data-consent-text>{consentText}</span>
+    <span data-consent-text translate="no" class="notranslate">{consentText}</span>
   </label>
   {siteKey && <div class="cf-turnstile" data-sitekey={siteKey}></div>}
   <button class="btn btn-primary" type="submit">{button}</button>

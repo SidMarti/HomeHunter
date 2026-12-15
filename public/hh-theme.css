@@ -30,7 +30,7 @@ h1,h2,h3,h4{font-family:var(--font-sans);font-weight:700;letter-spacing:0}
   .hh-vcta{background:var(--blue);color:#fff;font-weight:700;font-size:.92rem;padding:10px 16px;border-radius:8px;white-space:nowrap}
   .hh-vcta:hover{background:var(--blue-dark)}
 }
-@media(max-width:1180px) and (min-width:901px){.hh-vbar-inner{gap:26px}.hh-vlinks{gap:16px}.hh-vlink{font-size:.92rem}.hh-vutils{gap:12px}.hh-vright{gap:26px}.hh-vcta{padding:9px 12px;font-size:.82rem}.hh-vutils .hh-vicon{display:none}}
+@media(max-width:1400px) and (min-width:901px){.hh-vbar-inner{gap:26px}.hh-vlinks{gap:16px}.hh-vlink{font-size:.92rem}.hh-vutils{gap:12px}.hh-vright{gap:26px}.hh-vcta{padding:9px 12px;font-size:.82rem}.hh-vutils .hh-vicon{display:none}}
 
 /* Buttons */
 .btn-primary,.hh-hero-search .btn{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -346,3 +346,41 @@ a.section-text-link{color:#2347c9!important}
   .hh-search .hh-filters select{width:100%;min-width:0;font-size:16px}
   .hh-search .hh-reset{justify-self:start;font-size:.95rem}
 }
+
+/* Language picker */
+.hh-lang{position:relative;display:inline-flex;align-items:center;gap:6px;color:var(--ink-700,#383844)}
+.hh-lang select{font:inherit;font-size:.9rem;color:inherit;background:transparent;border:0;cursor:pointer;padding:4px 2px}
+.hh-lang-head{width:36px;height:36px;justify-content:center;border-radius:8px}
+.hh-lang-head:hover{background:var(--ink-50,#f5f5f6);color:var(--blue)}
+.hh-lang-head select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+.hh-lang-head:focus-within{outline:2px solid var(--blue);outline-offset:1px}
+.hh-lang-foot{color:rgba(255,255,255,.85)}
+.hh-lang-foot select{color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:6px 10px}
+.hh-lang-foot select option{color:#1b1b28;background:#fff}
+.hh-topbar-actions .hh-lang-head{margin-right:2px}
+/* Translation notice */
+.hh-tr-note{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 16px;background:#fff8e1;border-bottom:1px solid #f0d98a;color:#4a3b00;font-size:.88rem;text-align:center}
+.hh-tr-note[hidden]{display:none}
+.hh-tr-note button{background:none;border:1px solid currentColor;border-radius:999px;padding:3px 12px;font:inherit;color:inherit;cursor:pointer}
+/* Hide Google's own toolbar and highlights; we use our own picker and notice */
+body{top:0!important}
+.goog-te-banner-frame,.skiptranslate>iframe,#goog-gt-tt,.goog-tooltip{display:none!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
+#hh-gt{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+.hh-agent-lang{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-weight:600;font-size:.92rem}
+.hh-agent-lang select{height:40px;border:1px solid var(--ink-300);border-radius:8px;padding:0 10px;background:#fff;font:inherit;font-weight:500}
+.hh-agent-langnote{margin:.6rem 0 0;font-size:.85rem;opacity:.75}
+@media(max-width:1050px) and (min-width:901px){.hh-lang-head{width:28px;height:30px}.hh-vutils{gap:6px}.hh-vsign{padding-left:6px;margin-left:0}}
+/* Make room for the language icon when signed in (heart + Account + button) on mid and wide desktops. */
+@media(min-width:1401px){.hh-vbar-inner{gap:40px;max-width:1480px}.hh-vright{gap:20px}.hh-vutils{gap:10px}.hh-lang-head{width:32px}.hh-vsign{padding-left:12px}}
+/* Mid-width desktops: a little tighter so Sign in, the language icon and the button always fit. */
+@media(max-width:1400px) and (min-width:901px){.hh-vbar-inner{gap:20px}.hh-vright{gap:18px}.hh-vutils{gap:6px}.hh-lang-head{width:28px;height:30px}.hh-vsign{padding-left:8px;margin-left:0;font-size:.82rem}.hh-vlinks{gap:14px}}
+@media(max-width:960px) and (min-width:901px){.hh-vutils{gap:3px}.hh-vlinks{gap:7px}.hh-vlink{font-size:.8rem}.hh-vsign{font-size:.76rem;padding-left:5px}.hh-vcta{padding:7px 8px;font-size:.72rem}}
+@media(max-width:700px){.hh-agent-lang{margin-left:0;width:100%;justify-content:space-between}.hh-agent-lang select{flex:1;max-width:240px}}
+@media(max-width:430px){
+  .hh-topbar-actions{gap:6px}
+  .hh-topbar .hh-cta{padding:8px 9px;font-size:.72rem}
+  .hh-topbar .hh-signin{font-size:.8rem;padding:8px 2px}
+  .hh-topbar .hh-lang-head{width:28px}
+}
+@media(max-width:380px){.hh-topbar-actions{gap:3px}.hh-topbar .hh-cta{padding:8px 7px;font-size:.68rem}.hh-topbar .hh-signin{font-size:.74rem}.hh-topbar .hh-lang-head{width:24px}.hh-topbar .hh-brand{font-size:1.15rem}}

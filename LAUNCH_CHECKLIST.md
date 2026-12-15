@@ -170,3 +170,16 @@ Known and accepted for now (worth a professional look before launch):
 - BIC and attorney review: the agent terms (what agents agree to when approved: prompt follow-up, TCPA and DNC compliance, no sharing of lead data, license kept active), and how long agents may keep a lead's data.
 - Tests: `npm run test:agents` against a fresh local database (see the top of `scripts/agent-test.mjs`). 44 checks pass.
 - Not built yet: agent profile editing by the agent, lead export, a way to remove an agent's access to old leads, and reminders for leads nobody has contacted.
+
+## Languages (translation and agents who speak your language)
+- Phase 1 (built): a globe language picker in the header and footer. English readers load nothing from Google. When someone picks a language, the browser loads Google Website Translator and shows a notice that the translation is automatic and English is the official version. Languages: Spanish, Chinese (Simplified), Hindi, Telugu, Korean, Vietnamese, Arabic, French, Portuguese, Russian.
+- NOT tested against the real Google service (this workspace can't reach it). After deploy, open the live site, pick Spanish and check the page translates, the notice shows, and "Show English" returns to normal.
+- Consent wording is marked do-not-translate so what people see is exactly what we store. Have the attorney decide whether to provide approved Spanish (and other) consent wording. Until then, consent stays English.
+- If a Content-Security-Policy is added later, allow translate.google.com, translate.googleapis.com, www.gstatic.com and fonts.gstatic.com.
+- Privacy page now says the page text goes to Google when a language is picked. Attorney to review.
+- Agents: each profile lists the languages the agent speaks (`languages` in `src/data/agents.json`). The agents page has a "Speaks" filter (and links like `/agents/?lang=Spanish&town=cary-nc`). Languages are self-reported and not tested; the page says so.
+- Find-a-realtor form now asks for a preferred language. The admin dashboard shows it on the lead and puts agents who speak it first in the assign list (marked with a star).
+- Fair housing: language matching is only done when the person asks for it. Never steer people by guessing their language or background.
+- Phase 2 (later): properly translated and reviewed Spanish pages for the main pages and guides (better quality and better for Google search than machine translation). Then Chinese and Hindi/Telugu if there is demand.
+- The AI helper now answers in the language the person writes in.
+- Add a "Languages you speak" field to the agent application, so admin can verify against the profile.

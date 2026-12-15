@@ -35,7 +35,7 @@ const extras = [{ name: 'agent', label: 'Agent you are asking about', options: [
   <section class="page-hero section-pad-sm">
     <div class="container">
       <p class="eyebrow">{a.sponsored || a.featured ? 'Sponsored agent' : 'Local agent'} · {names.join(' · ')}</p>
-      <h1>{a.name}</h1>
+      <h1 translate="no">{a.name}</h1>
       <p class="lead-dark">{a.brokerage} · NC License #{a.license}</p>
     </div>
   </section>
@@ -52,7 +52,7 @@ const extras = [{ name: 'agent', label: 'Agent you are asking about', options: [
         <ul class="hh-agent-meta" style="font-size:1rem">
           <li><b>Works in:</b> {names.join(', ')}</li>
           <li><b>Focus:</b> {a.focus.join(', ')}</li>
-          <li><b>Languages:</b> {a.languages.join(', ')}</li>
+          <li><b>Speaks:</b> <span translate="no">{a.languages.join(', ')}</span></li>
           {a.years && <li><b>Years licensed:</b> {a.years}</li>}
           <li><b>Brokerage:</b> {a.brokerage}</li>
           <li><b>NC license:</b> #{a.license}. You can look it up with the <a href="https://www.ncrec.gov/" rel="noopener" target="_blank">NC Real Estate Commission</a>.</li>

@@ -50,7 +50,9 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
           var who = l.agent_name ? 'Assigned to ' + l.agent_name : (l.requested_agent ? 'Asked for ' + l.requested_agent + ' (not assigned)' : 'Not assigned');
           card.appendChild(el('p', { text: who + (l.can_share ? '' : ' · Not shareable with other agents'), style: 'margin:0;font-size:.85rem;font-weight:700' }));
           var sel = el('select', { 'aria-label': 'Assign to agent' }, [el('option', { value: '', text: 'Assign to agent...' })]);
-          agents.forEach(function (a) { var o = el('option', { value: String(a.user_id), text: a.name + ' (' + a.brokerage + ')' }); if (l.agent_user_id === a.user_id) o.selected = true; sel.appendChild(o); });
+          var want = ''; try { want = JSON.parse(l.details || '{}').language || ''; } catch (e) {}
+          var list = agents.slice().sort(function (x, y) { return (y.languages || []).indexOf(want) >= 0 ? 1 : (x.languages || []).indexOf(want) >= 0 ? -1 : 0; });
+          list.forEach(function (a) { var match = want && want !== 'English' && (a.languages || []).indexOf(want) >= 0; var o = el('option', { value: String(a.user_id), text: (match ? '\u2605 ' : '') + a.name + ' (' + a.brokerage + ')' + (match ? ' speaks ' + want : '') }); if (l.agent_user_id === a.user_id) o.selected = true; sel.appendChild(o); });
           if (!l.can_share) sel.disabled = true;
           var amsg = el('span', { class: 'msg', style: 'font-size:.85rem' });
           sel.addEventListener('change', function () {

@@ -59,9 +59,11 @@ export async function handleAgent({ request, env, path, waitUntil = () => {} }) 
            FROM leads l LEFT JOIN users u ON u.id = l.agent_user_id ORDER BY l.created_at DESC LIMIT 300`
         ).all()).results;
         const agents = (await env.DB.prepare(
-          `SELECT a.user_id, u.name, a.brokerage, a.status FROM agent_accounts a JOIN users u ON u.id = a.user_id WHERE a.status = 'approved' ORDER BY u.name`
+          `SELECT a.user_id, u.name, a.brokerage, a.status, a.agent_slug FROM agent_accounts a JOIN users u ON u.id = a.user_id WHERE a.status = 'approved' ORDER BY u.name`
         ).all()).results;
-        return json({ leads, agents });
+        // Languages come from the public profile this agent account is linked to.
+        const withLangs = agents.map(({ agent_slug, ...a }) => ({ ...a, languages: agentsData.find((x) => x.slug === agent_slug)?.languages || [] }));
+        return json({ leads, agents: withLangs });
       }
       if (!approved) return json({ error: 'forbidden' }, 403);
       const leads = (await env.DB.prepare(

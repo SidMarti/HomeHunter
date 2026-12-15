@@ -1,5 +1,6 @@
 ---
 import site from '../data/site.json';
+import LanguagePicker from './LanguagePicker.astro';
 import towns from '../data/towns.json';
 const year = new Date().getFullYear();
 const set = (v) => v && !String(v).startsWith('FILL IN');
@@ -83,6 +84,7 @@ const tools = [
     <p class="footer-text">{[site.agentName, site.agentLicense, site.brokerage, site.brokerageLicense].filter((v) => v && !String(v).startsWith('FILL IN')).length > 1 ? [site.agentName && !String(site.agentName).startsWith('FILL IN') ? site.agentName : '', site.agentLicense && !String(site.agentLicense).startsWith('FILL IN') ? `NC license ${site.agentLicense}` : '', site.brokerage, site.brokerageLicense && !String(site.brokerageLicense).startsWith('FILL IN') ? `Brokerage license ${site.brokerageLicense}` : ''].filter(Boolean).join(' · ') : ''}</p>
     {site.idxDisclaimer && !String(site.idxDisclaimer).startsWith('FILL IN') && <p class="footer-text">{site.idxDisclaimer}</p>}
     <div class="footer-bottom">
+      <LanguagePicker class="hh-lang-foot" />
       <p>&copy; {year} {site.brand}. {site.brokerage}.</p>
       <p><a href="/privacy/">Privacy</a> &nbsp;·&nbsp; <a href="/terms/">Terms</a> &nbsp;·&nbsp; <a href="/fair-housing/">Fair Housing</a> &nbsp;·&nbsp; <a href="/about/">About</a></p>
     </div>

@@ -45,6 +45,11 @@ const fullTitle = title === site.brand ? `${site.brand} | ${site.tagline}` : `${
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
+    <div id="hh-tr-note" class="hh-tr-note" hidden>
+      <span>This page was translated automatically by Google Translate. It can contain mistakes. The English page is the official version.</span>
+      <button type="button">Show English</button>
+    </div>
+    <div id="hh-gt" class="notranslate" translate="no" aria-hidden="true"></div>
     <Header />
     <main id="main"><slot /></main>
     <Footer />
@@ -52,8 +57,10 @@ const fullTitle = title === site.brand ? `${site.brand} | ${site.tagline}` : `${
     <script>
       import { initSaved } from '../lib/saved.js';
       import { initCardStats } from '../lib/cardStats.js';
+      import { initTranslate } from '../lib/translate.js';
       initSaved();
       initCardStats();
+      initTranslate();
     </script>
   </body>
 </html>

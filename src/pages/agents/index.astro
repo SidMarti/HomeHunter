@@ -9,6 +9,7 @@ const hasSample = agents.some((a: any) => a.sample);
 const featured = agents.filter((a: any) => a.featured);
 const rest = agents.filter((a: any) => !a.featured);
 const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+const allLangs = [...new Set(agents.flatMap((a: any) => a.languages))].sort((x: string, y: string) => (x === 'English' ? -1 : y === 'English' ? 1 : x.localeCompare(y)));
 const safeUrl = (u: string) => (/^https?:\/\//i.test(u) ? u : '');
 ---
 <Base title="Local Real Estate Agents" description="Licensed real estate agents who work in Cary, Apex and Raleigh, NC. See who they are, where they work and how listings on this page are chosen.">
@@ -28,7 +29,14 @@ const safeUrl = (u: string) => (/^https?:\/\//i.test(u) ? u : '');
       <div class="hh-agent-filter" role="group" aria-label="Filter by town">
         <button type="button" class="btn btn-secondary is-on" data-town="">All towns</button>
         {towns.map((t: any) => <button type="button" class="btn btn-secondary" data-town={t.slug}>{t.name}</button>)}
+        <label class="hh-agent-lang">Speaks
+          <select id="agent-lang" aria-label="Language the agent speaks">
+            <option value="">Any language</option>
+            {allLangs.map((l: string) => <option value={l}>{l}</option>)}
+          </select>
+        </label>
       </div>
+      <p class="hh-agent-langnote">Languages are what each agent tells us they speak. We do not test them. Ask the agent how comfortable they are in your language.</p>
 
       {featured.length > 0 && (
         <div class="section-header" style="margin-top:2rem"><h2 class="section-title">Sponsored agents</h2>
@@ -36,17 +44,17 @@ const safeUrl = (u: string) => (/^https?:\/\//i.test(u) ? u : '');
       )}
       <div class="hh-agents" id="featured-grid">
         {featured.map((a: any) => (
-          <article class="hh-agent hh-agent-featured" data-towns={a.towns.join(' ')}>
+          <article class="hh-agent hh-agent-featured" data-towns={a.towns.join(' ')} data-langs={a.languages.join('|')}>
             <span class="hh-agent-tag">Sponsored</span>
             <div class="hh-agent-head">
               <div class="hh-agent-avatar" aria-hidden="true">{a.photo ? <img src={a.photo} alt="" loading="lazy" /> : initials(a.name)}</div>
-              <div><h3><a href={`/agents/${a.slug}/`}>{a.name}</a></h3><p class="hh-agent-brk">{a.brokerage} · NC License #{a.license}</p></div>
+              <div><h3 translate="no"><a href={`/agents/${a.slug}/`}>{a.name}</a></h3><p class="hh-agent-brk">{a.brokerage} · NC License #{a.license}</p></div>
             </div>
             <p class="hh-agent-bio">{a.bio}</p>
             <ul class="hh-agent-meta">
               <li><b>Works in:</b> {a.towns.map(townName).join(', ')}</li>
               <li><b>Focus:</b> {a.focus.join(', ')}</li>
-              <li><b>Languages:</b> {a.languages.join(', ')}</li>
+              <li><b>Speaks:</b> <span translate="no">{a.languages.join(', ')}</span></li>
               {a.years && <li><b>Years licensed:</b> {a.years}</li>}
             </ul>
             <div class="hh-agent-actions">
@@ -62,22 +70,22 @@ const safeUrl = (u: string) => (/^https?:\/\//i.test(u) ? u : '');
       )}
       <div class="hh-agents" id="rest-grid">
         {rest.map((a: any) => (
-          <article class="hh-agent" data-towns={a.towns.join(' ')}>
+          <article class="hh-agent" data-towns={a.towns.join(' ')} data-langs={a.languages.join('|')}>
             <div class="hh-agent-head">
               <div class="hh-agent-avatar" aria-hidden="true">{a.photo ? <img src={a.photo} alt="" loading="lazy" /> : initials(a.name)}</div>
-              <div><h3><a href={`/agents/${a.slug}/`}>{a.name}</a></h3><p class="hh-agent-brk">{a.brokerage} · NC License #{a.license}</p></div>
+              <div><h3 translate="no"><a href={`/agents/${a.slug}/`}>{a.name}</a></h3><p class="hh-agent-brk">{a.brokerage} · NC License #{a.license}</p></div>
             </div>
             <p class="hh-agent-bio">{a.bio}</p>
             <ul class="hh-agent-meta">
               <li><b>Works in:</b> {a.towns.map(townName).join(', ')}</li>
               <li><b>Focus:</b> {a.focus.join(', ')}</li>
-              <li><b>Languages:</b> {a.languages.join(', ')}</li>
+              <li><b>Speaks:</b> <span translate="no">{a.languages.join(', ')}</span></li>
             </ul>
             <div class="hh-agent-actions"><a class="btn btn-primary" href={`/agents/${a.slug}/`}>View profile</a></div>
           </article>
         ))}
       </div>
-      <p id="agents-empty" hidden style="margin-top:1.5rem">No agents listed for that town yet. <a href="/find-a-realtor/">Tell us what you need</a> and we will help.</p>
+      <p id="agents-empty" hidden style="margin-top:1.5rem">No agents listed for that town and language yet. <a href="/find-a-realtor/">Tell us what you need</a> and we will help.</p>
 
       <div class="hv-box" style="margin-top:2.5rem"><h3>How agents get on this page</h3>
         <ul>
@@ -93,13 +101,30 @@ const safeUrl = (u: string) => (/^https?:\/\//i.test(u) ? u : '');
 
   <script>
     const btns = document.querySelectorAll<HTMLButtonElement>('.hh-agent-filter button');
+    const langSel = document.getElementById('agent-lang') as HTMLSelectElement;
     const cards = document.querySelectorAll<HTMLElement>('.hh-agent');
-    function apply(town: string) {
+    let town = '';
+    function apply() {
       let shown = 0;
-      cards.forEach((c) => { const ok = !town || (c.dataset.towns || '').split(' ').includes(town); c.hidden = !ok; if (ok) shown++; });
+      const lang = langSel.value;
+      cards.forEach((c) => {
+        const okTown = !town || (c.dataset.towns || '').split(' ').includes(town);
+        const okLang = !lang || (c.dataset.langs || '').split('|').includes(lang);
+        c.hidden = !(okTown && okLang); if (!c.hidden) shown++;
+      });
       btns.forEach((b) => b.classList.toggle('is-on', (b.dataset.town || '') === town));
       (document.getElementById('agents-empty') as HTMLElement).hidden = shown > 0;
+      const u = new URL(location.href);
+      lang ? u.searchParams.set('lang', lang) : u.searchParams.delete('lang');
+      town ? u.searchParams.set('town', town) : u.searchParams.delete('town');
+      history.replaceState(null, '', u);
     }
-    btns.forEach((b) => b.addEventListener('click', () => apply(b.dataset.town || '')));
+    btns.forEach((b) => b.addEventListener('click', () => { town = b.dataset.town || ''; apply(); }));
+    langSel.addEventListener('change', apply);
+    // Links like /agents/?lang=Spanish open already filtered.
+    const q = new URLSearchParams(location.search);
+    if ([...langSel.options].some((o) => o.value === q.get('lang'))) langSel.value = q.get('lang') as string;
+    town = q.get('town') || '';
+    if (langSel.value || town) apply();
   </script>
 </Base>

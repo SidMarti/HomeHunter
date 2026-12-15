@@ -81,3 +81,11 @@ Anything marked **ASK** is something Claude should raise with Sid again before l
 - [ ] Agent-facing lead marketplace (only after legal sign-off).
 - [ ] Bank/lender partnership (the bank owner): needs attorney review first.
 - [ ] Remove the temporary sample house photos before launch: set USE_SAMPLE_PHOTOS to false in src/lib/homeArt.js and delete public/img/sample-*.webp. Use real MLS photos only.
+
+## Buy in NC and Sell in NC guides (src/data/pathways.js)
+- [ ] Have the broker-in-charge and an NC real estate attorney review every step page and the glossary before launch.
+- [ ] Re-check every source link and the "Last reviewed" date (REVIEWED in src/data/pathways.js).
+- [ ] The NC Real Estate Commission proposed new agency rules (58A .0205, .0206, .0207; effective date October 1, 2026 in the draft). I could not confirm they were adopted. Check the current rules and update the "Choosing an agent" pages.
+- [ ] Confirm current NC Home Advantage limits at NCHomeAdvantage.com (the guide cites the June 2025 announcement: $152,000 income, $495,000 price, $15,000 down payment help, 640 credit score).
+- [ ] The "Offer to Purchase and Contract" is described only in general terms. Confirm wording against the current standard form.
+- [ ] Add more local detail later: Wake County property tax pages, local lenders and attorneys.

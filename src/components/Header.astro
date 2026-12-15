@@ -6,10 +6,10 @@ const path = Astro.url.pathname;
 const tabs = [
   { label: 'Home', href: '/' },
   { label: 'Search Homes', href: '/homes/', menu: 'search' },
+  { label: 'Buy in NC', href: '/buy/', menu: 'buy' },
   { label: 'New Construction', href: '/new-construction/' },
   { label: 'Financing', href: '/financing/', menu: 'financing' },
   { label: 'Home Value', href: '/tools/home-value/', menu: 'sell' },
-  { label: 'Calculator', href: '/tools/mortgage-calculator/' },
   { label: 'Saved', href: '/saved/', saved: true },
 ];
 // Dropdowns (desktop only). Every page in them is also in the footer and reachable without a mouse.
@@ -21,6 +21,13 @@ const menus: Record<string, { title: string; links: [string, string, string][] }
     ['Raleigh', '/raleigh-nc/homes-for-sale/', 'Recent sales in Raleigh'],
     ['Saved homes', '/saved/', 'Homes you saved'],
   ] },
+  buy: { title: 'How to buy in North Carolina', links: [
+    ['Start here: the 10 steps', '/buy/', 'From "am I ready?" to the keys'],
+    ['Making an offer', '/buy/make-an-offer/', 'Earnest money and the due diligence fee'],
+    ['The due diligence period', '/buy/due-diligence/', 'Inspect, negotiate, decide'],
+    ['Closing day', '/buy/closing-day/', 'The attorney, the costs, wire fraud'],
+    ['Glossary', '/glossary/', 'Plain-English definitions'],
+  ] },
   financing: { title: 'Money and mortgages', links: [
     ['Financing overview', '/financing/', 'Loan types and how to compare lenders'],
     ['Payment calculator', '/tools/mortgage-calculator/', 'Monthly payment with taxes and PMI'],
@@ -29,6 +36,7 @@ const menus: Record<string, { title: string; links: [string, string, string][] }
   ] },
   sell: { title: 'Selling', links: [
     ['Home value request', '/tools/home-value/', 'A local agent\'s opinion of value'],
+    ['How to sell in NC', '/sell/', 'Eight steps with the money lessons'],
     ['Seller net estimator', '/tools/seller-net/', 'What you keep after costs'],
     ['What it costs to sell in NC', '/learn/selling-costs-nc/', 'The full cost list'],
     ['Find a local realtor', '/find-a-realtor/', 'Talk to a person'],

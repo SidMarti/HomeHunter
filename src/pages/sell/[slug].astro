@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import PathStep from '../../components/PathStep.astro';
+import { sell as path } from '../../data/pathways.js';
+export function getStaticPaths() {
+  return path.steps.map((step, index) => ({ params: { slug: step.slug }, props: { step, index } }));
+}
+const { step, index } = Astro.props;
+---
+<Base title={`${step.title} | ${path.title}`} description={step.intro}>
+  <PathStep path={path} step={step} index={index} />
+</Base>

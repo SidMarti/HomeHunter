@@ -59,6 +59,17 @@ const fmt = (n: number) => '$' + n.toLocaleString('en-US');
   </div>
 </section>
 
+<script is:inline>
+  // Highlight a filter dropdown once it has a value chosen.
+  (function () {
+    var f = document.getElementById('filters'); if (!f) return;
+    function mark() { f.querySelectorAll('select').forEach(function (s) { s.classList.toggle('is-set', s.value !== '' && s.id !== 'f-sort'); }); }
+    f.addEventListener('change', mark); f.addEventListener('input', mark);
+    var r = document.getElementById('reset'); if (r) r.addEventListener('click', function () { setTimeout(mark, 0); });
+    mark();
+  })();
+</script>
+
 <script>
   import L from 'leaflet';
   import 'leaflet/dist/leaflet.css';

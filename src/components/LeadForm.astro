@@ -41,7 +41,7 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY;
 const consentText = consentFor(consentKey, site);
 const formId = `lead-${intent}-${Math.random().toString(36).slice(2, 7)}`;
 ---
-<form class={`lead-form contact-form contact-form-card${agentForm ? ' lead-form--agent' : ''}`} id={formId} data-intent={intent} data-consent-key={consentKey} data-town={town} data-neighborhood={neighborhood} novalidate>
+<form class="lead-form contact-form contact-form-card lead-form--agent" id={formId} data-intent={intent} data-consent-key={consentKey} data-town={town} data-neighborhood={neighborhood} novalidate>
   <h3>{heading}</h3>
   <label for={`${formId}-name`}>Name
     <input type="text" id={`${formId}-name`} name="name" autocomplete="name" required />

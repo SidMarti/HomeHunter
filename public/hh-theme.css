@@ -665,3 +665,8 @@ body{top:0!important}
 .lead-form--agent>h3{margin:0 0 2px}
 .lead-form--agent>label:not(.consent){display:flex;flex-direction:column;gap:6px;margin:0}
 @media(max-width:560px){.lead-form--agent{grid-template-columns:1fr;padding:20px}}
+
+/* Same card look for the account and tool forms (single column) */
+form.contact-form-card:not(.lead-form),form.hv-authform{padding:28px}
+form.contact-form-card:not(.lead-form)>label,form.hv-authform>label{display:flex;flex-direction:column;gap:6px}
+@media(max-width:560px){form.contact-form-card:not(.lead-form),form.hv-authform{padding:20px}}

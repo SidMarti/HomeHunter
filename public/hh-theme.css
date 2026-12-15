@@ -456,3 +456,20 @@ body{top:0!important}
 .hh-mapnote[hidden]{display:none}
 .hh-popbtn{margin-top:6px;padding:6px 10px;border:0;border-radius:6px;background:var(--blue);color:#fff;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
 .hh-maptools[hidden]{display:none}
+
+/* Neighborhood cards: the whole card is the link */
+.hh-hood-town{margin-bottom:2.75rem}
+.hh-hood-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin-bottom:14px}
+.hh-hood-head h2{margin:0;font-size:1.5rem}
+.hh-hood-head h2 a{color:var(--ink-950)}
+.hh-hood-head .text-link{font-size:.95rem}
+.hh-hoods{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.hh-hood{position:relative;display:grid;grid-template-columns:44px 1fr auto;grid-template-areas:"pin name go" "pin sub go";align-items:center;column-gap:14px;row-gap:2px;padding:16px 18px;background:#fff;border:1px solid var(--ink-200);border-radius:12px;color:var(--ink-900);text-decoration:none;box-shadow:0 1px 6px rgba(20,27,52,.06);transition:transform .15s,box-shadow .15s,border-color .15s}
+.hh-hood:hover{transform:translateY(-2px);border-color:var(--blue);box-shadow:0 8px 22px rgba(47,91,224,.16)}
+.hh-hood:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hh-hood-pin{grid-area:pin;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--blue-soft);color:var(--blue)}
+.hh-hood-name{grid-area:name;font-size:1.08rem;font-weight:700;color:var(--ink-950);line-height:1.25}
+.hh-hood-sub{grid-area:sub;font-size:.82rem;color:var(--ink-600)}
+.hh-hood-go{grid-area:go;font-size:1.3rem;color:var(--blue);transition:transform .15s}
+.hh-hood:hover .hh-hood-go{transform:translateX(4px)}
+@media(max-width:560px){.hh-hoods{grid-template-columns:1fr}}

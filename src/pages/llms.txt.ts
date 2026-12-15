@@ -20,7 +20,6 @@ export function GET({ site: origin }: { site: URL }) {
     '## Tools',
     `- [Mortgage payment calculator](${u('/tools/mortgage-calculator/')}): monthly payment with property tax, insurance and HOA`,
     `- [Cash to close calculator](${u('/tools/cash-to-close/')}): the cash needed on closing day`,
-    `- [Rent vs buy calculator](${u('/tools/rent-vs-buy/')}): compares the total cost of renting and owning over the years you stay`,
     `- [Recent sales near you](${u('/tools/sold-comps/')}): closest sold homes and the price range they suggest`,
     `- [Seller net estimator](${u('/tools/seller-net/')}): what a seller keeps after payoff, commission and closing costs`,
     `- [Glossary](${u('/glossary/')}): plain-English real estate terms`,

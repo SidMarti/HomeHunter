@@ -36,7 +36,6 @@ const cols = [
     { name: 'Search Homes', href: '/homes/' },
     { name: 'New Construction', href: '/new-construction/' },
     ...towns.map((t) => ({ name: `${t.name}, NC`, href: `/${t.slug}/` })),
-    { name: 'All neighborhoods', href: '/neighborhoods/' },
   ] },
 ];
 const clean = (v) => (set(v) ? v : '');

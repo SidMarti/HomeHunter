@@ -16,7 +16,7 @@ const fmt = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('en-
 const pop = town.population;
 const growth = pop ? Math.round((pop.estimate2025 / pop.census2020 - 1) * 1000) / 10 : null;
 ---
-<Base title={`${town.name}, NC Homes and Neighborhoods`} description={`Neighborhood guides, new construction and market reports for ${town.name}, NC.`}>
+<Base title={`${town.name}, NC Homes and Market Reports`} description={`Neighborhood guides, new construction and market reports for ${town.name}, NC.`}>
   <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: `${town.name}, NC` }]} />
   <section class="page-hero section-pad-sm">
     <div class="container">
@@ -51,14 +51,7 @@ const growth = pop ? Math.round((pop.estimate2025 / pop.census2020 - 1) * 1000) 
 
   <section class="page-section alt-bg">
     <div class="page-container">
-      <div class="section-header"><p class="eyebrow section-eyebrow">Neighborhoods</p><h2 class="section-title">Neighborhood guides</h2></div>
-      <div class="card-grid-3">
-        {town.neighborhoods.map((n) => (
-          <div class="location-card"><strong>{n.name}</strong><a class="text-link" href={`/${town.slug}/neighborhoods/${n.slug}/`}>Read the guide &rarr;</a></div>
-        ))}
-      </div>
       <p class="section-footer-link"><a class="section-text-link" href={`/${town.slug}/homes-for-sale/`}>Homes for sale in {town.name} &rarr;</a></p>
-      <p class="section-footer-link"><a class="section-text-link" href={`/${town.slug}/neighborhoods/`}>All {town.name} neighborhoods &rarr;</a></p>
       <p class="section-footer-link"><a class="section-text-link" href={`/${town.slug}/new-construction/`}>New construction in {town.name} &rarr;</a></p>
     </div>
   </section>

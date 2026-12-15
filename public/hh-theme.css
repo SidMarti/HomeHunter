@@ -586,3 +586,5 @@ body{top:0!important}
 .hv-hero-inner{max-width:1060px}
 .hv-hero h1{font-size:clamp(1.9rem,4.4vw,3.2rem);max-width:1040px;margin-inline:auto;text-wrap:balance}
 .hv-hero p.hv-sub,.hv-hero .hv-search{max-width:760px;margin-inline:auto}
+/* Hero subtext: one line on desktop and tablet (phones may wrap) */
+@media(min-width:601px){.hv-hero p.hv-sub{white-space:nowrap}}

@@ -14,6 +14,11 @@ import guides from '../../data/guides.json';
   </section>
   <section class="page-section">
     <div class="page-container">
+      <div class="hh-steps" style="margin-bottom:1.2rem">
+        <a class="hh-step" href="/buy/" style="text-decoration:none;color:inherit"><h3>How to buy a house in North Carolina</h3><p>Ten steps with a money lesson for each.</p></a>
+        <a class="hh-step" href="/sell/" style="text-decoration:none;color:inherit"><h3>How to sell a house in North Carolina</h3><p>Eight steps, from your net to your taxes.</p></a>
+        <a class="hh-step" href="/glossary/" style="text-decoration:none;color:inherit"><h3>Plain-English glossary</h3><p>What every word on the paperwork means.</p></a>
+      </div>
       <div class="hh-steps">
         {guides.map((g) => (
           <a class="hh-step" href={`/learn/${g.slug}/`} style="text-decoration:none;color:inherit">

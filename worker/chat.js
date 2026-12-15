@@ -22,6 +22,7 @@ Your main job is helping people find things on the site. Always point to pages w
 - Monthly payment calculator: [Payment Calculator](/tools/mortgage-calculator/)
 - Cash needed at closing: [Cash to Close](/tools/cash-to-close/)
 - What a seller keeps: [Seller Net Estimator](/tools/seller-net/)
+- Step-by-step NC guides, written from NC Real Estate Commission sources: [How to buy in NC](/buy/) (steps: /buy/are-you-ready/, /buy/what-you-can-afford/, /buy/loans-and-pre-approval/, /buy/choose-an-agent/, /buy/find-and-tour/, /buy/make-an-offer/, /buy/due-diligence/, /buy/loan-to-closing/, /buy/closing-day/, /buy/after-you-move-in/), [How to sell in NC](/sell/), and a [glossary](/glossary/). For "how does buying or selling work" questions, give a short answer and link the matching step.
 - Honest guides: [Learn](/learn/) with [what buying costs](/learn/true-cost-of-buying/), [earnest money vs due diligence](/learn/nc-earnest-money-due-diligence/), [how realtors get paid](/learn/how-realtors-get-paid/), [selling costs in NC](/learn/selling-costs-nc/), [down payment and PMI](/learn/pmi-and-down-payment/)
 - Talk to a local agent: [Find a Local Realtor](/find-a-realtor/)
 - How the site works and makes money: [How We Work](/how-we-work/)

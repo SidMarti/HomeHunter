@@ -317,3 +317,13 @@ a.section-text-link{color:#2347c9!important}
 .hh-agent-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:1rem}
 .hh-agent-stats .stat-card{padding:12px}
 .hh-agent-stats .stat-value{font-size:1.6rem}
+
+/* Sign in / Account: a quiet utility link with an icon and a divider, so it doesn't read as another tab. */
+@media(min-width:901px){
+  .hh-vsign{display:inline-flex;align-items:center;gap:7px;font-size:.9rem;font-weight:500;color:var(--ink-600,#5b6678);white-space:nowrap;padding:6px 0 6px 20px;margin-left:10px;border-left:1px solid rgba(126,138,153,.35);text-decoration:none}
+  .hh-vsign:hover{color:var(--blue)}
+  .hh-vutils{gap:16px}
+}
+@media(max-width:1180px) and (min-width:901px){.hh-vsign{padding-left:10px;margin-left:0;font-size:.85rem;gap:0}.hh-vsign svg{display:none}}
+/* Narrow desktop / tablet: tighten so the button never runs off the screen. */
+@media(max-width:1050px) and (min-width:901px){.hh-vbar-inner{gap:14px}.hh-vlinks{gap:11px}.hh-vlink{font-size:.84rem}.hh-vright{gap:12px}.hh-vutils{gap:10px}.hh-vcta{padding:8px 10px;font-size:.76rem}.hh-vsign{padding-left:8px;font-size:.8rem}}

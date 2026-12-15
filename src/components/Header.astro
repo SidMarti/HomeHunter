@@ -65,7 +65,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       </nav>
       <div class="hh-vutils">
         <a class="hh-vicon" href="/saved/" data-auth-only hidden aria-label="Saved homes" aria-current={path.startsWith('/saved/') ? 'page' : undefined}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg><span class="hh-saved-count" data-saved-count hidden></span></a>
-        <a class="hh-vlink" href="/account/signin/" data-auth-link>Sign in</a>
+        <a class="hh-vsign" href="/account/signin/" data-auth-link><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4.200 3.600-7 8-7s8 2.800 8 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sign in</span></a>
         <a class="hh-vcta" href="/find-a-realtor/">Find a Local Realtor</a>
       </div>
       </div>
@@ -120,7 +120,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       document.querySelectorAll('[data-auth-only]').forEach(function (el) { el.hidden = false; });
       document.querySelectorAll('[data-auth-link]').forEach(function (a) {
         a.setAttribute('href', '/account/');
-        if (a.classList.contains('hh-signin') || a.classList.contains('hh-vlink')) a.textContent = 'Account';
+        if (a.classList.contains('hh-signin')) a.textContent = 'Account';
+        else if (a.classList.contains('hh-vsign')) { var sp = a.querySelector('span'); if (sp) sp.textContent = 'Account'; }
       });
     }
   }).catch(function () {});

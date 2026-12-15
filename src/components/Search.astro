@@ -405,12 +405,12 @@ const yearSteps = [1960, 1980, 2000, 2010, 2020];
     if (first && pts.length >= 3 && map.latLngToContainerPoint(e.latlng).distanceTo(map.latLngToContainerPoint(first)) < 16) {
       poly = pts.slice(); stopDrawing();
       if (drawLayer) map.removeLayer(drawLayer);
-      drawLayer = L.polygon(poly, { color: '#2f5be0', weight: 2, fillOpacity: 0.08 }).addTo(map);
+      drawLayer = L.polygon(poly, { color: '#1f4fb5', weight: 2, fillOpacity: 0.08 }).addTo(map);
       drawClear.hidden = false; (getEl('area') as HTMLInputElement).checked = false; render(false); return;
     }
     pts.push([e.latlng.lat, e.latlng.lng]);
     if (sketch) map.removeLayer(sketch);
-    sketch = L.polyline(pts, { color: '#2f5be0', weight: 2, dashArray: '4 4' }).addTo(map);
+    sketch = L.polyline(pts, { color: '#1f4fb5', weight: 2, dashArray: '4 4' }).addTo(map);
   }
   drawBtn.addEventListener('click', () => {
     if (drawing) { stopDrawing(); return; }

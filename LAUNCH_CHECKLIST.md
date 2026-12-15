@@ -98,3 +98,7 @@ The importer is built and tested against a mock RESO feed only. It has never tou
 - [ ] Confirm Doorify's IDX display rules: broker attribution format, refresh frequency, sold-data display, photo limits, and whether the feed may be copied into this site's files. The importer shows the listing office on cards and detail pages and drops withdrawn, expired and address-hidden listings.
 - [ ] Refresh: IDX data must stay current. Add a scheduled job (GitHub Action or Cloudflare cron plus deploy hook) that runs the importer and rebuilds the site.
 - [ ] Remove the sample-photo notes once real photos flow; listings without photos still fall back to sample photos.
+
+## Flexmls IDX link (stopgap)
+- [ ] `idxLiteUrl` in `site.json` links to the MLS-hosted search. Confirm with your BIC and Doorify that linking to it from your site is allowed and that the page carries your brokerage branding.
+- [ ] Remove the link (or keep it) once the real feed is connected.

@@ -1,5 +1,6 @@
 ---
 import towns from '../data/towns.json';
+import site from '../data/site.json';
 import { notice, defaultHeading, hasCoords, hasBeds } from '../data/listings.js';
 interface Props { defaultTown?: string; heading?: string }
 const { defaultTown = '', heading = defaultHeading } = Astro.props;
@@ -41,6 +42,7 @@ const fmt = (n: number) => '$' + n.toLocaleString('en-US');
       <div class="hh-list-head">
         <div class="hh-list-title"><h1>{heading}</h1><p id="count" aria-live="polite"></p></div>
         {notice && <p class="hh-pending">{notice}</p>}
+        {site.idxLiteUrl && <p class="hh-idxlink"><strong>Looking for homes for sale right now?</strong> <a href={site.idxLiteUrl} target="_blank" rel="noopener">Search all active MLS listings</a> (opens our MLS search page).</p>}
       </div>
       <div id="results" class="hh-results"></div>
       <p class="hh-more" id="more-wrap" hidden><button type="button" class="btn btn-secondary" id="more"></button></p>

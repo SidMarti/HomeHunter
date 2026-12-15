@@ -1,0 +1,17 @@
+# Keeps MLS listings fresh. Pings a Cloudflare deploy hook; Cloudflare's build then runs
+# `npm run build:mls` (pulls fresh listings from Spark, then builds). If the pull fails, the build
+# fails and the last good site stays live.
+# Setup: Cloudflare > Workers & Pages > homehunter > Settings > Builds > Deploy hooks; add the URL
+# as a GitHub secret named CF_DEPLOY_HOOK. Turn this on only after the MLS feed is approved.
+name: Refresh listings
+on:
+  schedule:
+    - cron: '17 */1 * * *'   # hourly; ask Doorify how often the data must refresh
+  workflow_dispatch: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    if: ${{ vars.MLS_REFRESH_ENABLED == 'true' }}
+    steps:
+      - name: Trigger Cloudflare build
+        run: curl -fsS -X POST "${{ secrets.CF_DEPLOY_HOOK }}"

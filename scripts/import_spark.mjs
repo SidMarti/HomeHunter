@@ -39,5 +39,7 @@ async function fetchAll() {
 const input = arg('--input');
 const rows = input ? JSON.parse(readFileSync(input, 'utf8')).value ?? JSON.parse(readFileSync(input, 'utf8')) : await fetchAll();
 const listings = mapAll(rows);
+// Never replace good data with nothing: a build that fails here keeps the last good site live.
+if (!input && listings.length === 0) { console.error('Spark returned no usable listings. Not overwriting ' + OUT); process.exit(1); }
 writeFileSync(OUT, JSON.stringify(listings, null, 1) + '\n');
 console.log(`Read ${rows.length} records, wrote ${listings.length} listings to ${OUT} (${rows.length - listings.length} skipped).`);

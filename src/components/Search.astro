@@ -79,7 +79,8 @@ const fmt = (n: number) => '$' + n.toLocaleString('en-US');
   // ---- map ----
   const tiles = (import.meta.env.PUBLIC_MAP_TILES as string) || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
   const map = L.map('map', { scrollWheelZoom: true }).setView([35.79, -78.72], 10);
-  L.tileLayer(tiles, { maxZoom: 18, attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+  const attribution = (import.meta.env.PUBLIC_MAP_ATTRIBUTION as string) || '&copy; OpenStreetMap contributors';
+  L.tileLayer(tiles, { maxZoom: 18, attribution }).addTo(map);
   const layer = L.layerGroup().addTo(map);
   const pins = new Map();
 

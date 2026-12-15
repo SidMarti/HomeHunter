@@ -109,3 +109,8 @@ The importer is built and tested against a mock RESO feed only. It has never tou
 - [x] Privacy page now covers accounts, saved homes, view counts, the AI helper (Anthropic, conversations not stored), Cloudflare, Resend, and sharing with independent agents when you check the consent box.
 - [ ] Attorney review of the Privacy page, especially the sharing paragraph, which must match how leads are really sold or passed on, and any NC or federal requirements for a site that texts and calls.
 - [ ] Update the Privacy page if you add analytics, ads, a CRM, or change AI vendors.
+
+## Listing refresh and map tiles
+- [ ] After Spark is approved: in Cloudflare Builds, set the build command to `npm run build:mls` and add `SPARK_ACCESS_TOKEN` as a build secret. If the pull fails the build fails, so the last good site stays live. (Until then keep the normal `npm run build`.)
+- [ ] Create a Cloudflare deploy hook, save it as the GitHub secret `CF_DEPLOY_HOOK`, and set the GitHub variable `MLS_REFRESH_ENABLED` to `true`. The workflow `.github/workflows/refresh-listings.yml` then rebuilds hourly. Ask Doorify how often data must refresh.
+- [ ] Map tiles: pick a provider with a production plan (MapTiler, Stadia Maps, Mapbox or similar), then set `PUBLIC_MAP_TILES` (tile URL) and `PUBLIC_MAP_ATTRIBUTION` (the provider's required credit) as build variables. Until then the free OpenStreetMap tiles are fine for testing but not for launch traffic.

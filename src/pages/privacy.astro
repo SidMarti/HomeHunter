@@ -22,7 +22,7 @@ import site from '../data/site.json';
       <h2>Cookies</h2>
       <p>We use a sign-in cookie for accounts and saved homes. We do not use advertising cookies.</p>
       <h2>Your choices</h2>
-      <p>Contact us at {site.email} to access, correct or delete your information, or to delete your account.</p>
+      <p>Contact us at {String(site.email).startsWith("FILL IN") ? "the email address shown on our contact page" : site.email} to access, correct or delete your information, or to delete your account.</p>
     </div>
   </section>
 </Base>

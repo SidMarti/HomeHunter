@@ -12,8 +12,8 @@ const steps = [
 ---
 <Base title="How to Sell in NC" description="A simple path to selling a home in North Carolina: learn what it costs, see what you will keep, follow the 8 steps, then talk to the right agent.">
   <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'How to sell in NC' }]} />
-  <section class="page-hero section-pad-sm">
-    <div class="container">
+  <section class="page-hero yp-hero">
+    <div class="yp-wrap yp-hero-inner">
       <p class="eyebrow">Selling in North Carolina</p>
       <h1>How to sell in NC</h1>
       <p class="lead-dark">Four steps, in order. No sign-up needed. The 8 steps guide is the heart of it.</p>
@@ -21,7 +21,7 @@ const steps = [
     </div>
   </section>
   <section class="page-section">
-    <div class="page-container" style="max-width:820px">
+    <div class="yp-wrap">
       <ol class="yp-list">
         {steps.map((s) => (
           <li class={`yp-step${s.main ? ' is-main' : ''}`}>
@@ -42,5 +42,5 @@ const steps = [
       <Disclaimer kind="advice" />
     </div>
   </section>
-  <AgentNext />
+  <div class="yp-wrap yp-agent"><AgentNext /></div>
 </Base>

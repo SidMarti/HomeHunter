@@ -827,3 +827,42 @@ form.contact-form-card:not(.lead-form)>label,form.hv-authform>label{display:flex
 .vc-hero h1{margin:4px 0 8px;font-size:clamp(1.8rem,3.6vw,2.5rem)}
 .vc-hero .lead-dark{margin:0;max-width:560px}
 @media(max-width:700px){.vc-hero-inner{width:calc(100% - 32px);padding:1.3rem 0 1.4rem}}
+
+/* How to buy / How to sell: aligned, timeline-style steps */
+.yp-wrap{width:min(820px,calc(100% - 40px));margin:0 auto}
+.yp-hero{padding:0!important}
+.yp-hero-inner{padding:clamp(1.6rem,3.5vw,2.6rem) 0}
+.yp-hero h1{margin:4px 0 8px;font-size:clamp(1.8rem,3.6vw,2.5rem)}
+.yp-hero .lead-dark{margin:0 0 18px;max-width:600px}
+.yp-hero p:last-child{margin-bottom:0}
+.page-section:has(.yp-list){padding-block:2.2rem 1.4rem}
+.yp-list{position:relative;gap:14px;margin-bottom:28px}
+.yp-list::before{content:"";position:absolute;left:46px;top:40px;bottom:40px;width:2px;background:linear-gradient(180deg,var(--blue-soft),#c8d6f2);z-index:0}
+.yp-step{position:relative;z-index:1;align-items:center;gap:20px;padding:20px 24px;border-radius:16px;transition:box-shadow .15s,transform .15s}
+.yp-step:hover{box-shadow:0 8px 22px rgba(20,27,52,.1);transform:translateY(-1px)}
+.yp-step.is-main{background:linear-gradient(180deg,#f3f7fd,#e6edfa);border-color:rgba(31,79,181,.4)}
+.yp-num{box-shadow:0 0 0 5px #fff}
+.yp-step.is-main .yp-num{box-shadow:0 0 0 5px #e9effb}
+.yp-body h2{font-size:1.2rem;margin:0 0 4px}
+.yp-body p{margin:0 0 10px;font-size:.98rem}
+.yp-body>*:last-child{margin-bottom:0}
+.yp-final{background:linear-gradient(180deg,#eef3fb,#e6edfa);border:1px solid rgba(31,79,181,.18);border-radius:18px;padding:30px 22px;margin-bottom:20px}
+.yp-final p:last-child{margin-bottom:0}
+.yp-agent{margin-top:8px;margin-bottom:40px}
+.yp-agent .hh-agentnext{margin:0;max-width:none;border-radius:16px}
+.page-section:has(.yp-list) .disclaimer,.page-section:has(.yp-list) [class*=disclaimer]{margin-top:0}
+@media(max-width:700px){
+  .yp-wrap{width:calc(100% - 32px)}
+  .yp-list::before{left:38px}
+  .yp-step{padding:16px;gap:14px;align-items:flex-start}
+  .yp-num{width:38px;height:38px;font-size:1rem}
+  .yp-final{padding:24px 16px}
+}
+@media(max-width:560px){.yp-step{flex-direction:row}}
+.yp-step{align-items:flex-start}
+.yp-num{margin-top:2px}
+.yp-hero .lead-dark{max-width:680px}
+.page-section:has(.yp-list){padding-bottom:.4rem}
+.yp-agent{margin-top:0}
+.yp-agent .hh-agentnext p:last-child{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.yp-agent .text-link{white-space:nowrap}

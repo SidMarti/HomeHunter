@@ -1,4 +1,4 @@
-import { art } from './homeArt.js';
+import { art, samplePhoto, USE_SAMPLE_PHOTOS } from './homeArt.js';
 import { money, num, fullAddress, townName, listingUrl } from './format.js';
 
 const HEART =
@@ -11,9 +11,9 @@ export function cardHTML(l) {
   const statusClass = l.status === 'Sold' ? ' is-sold' : l.status === 'Pending' ? ' is-pending' : l.status === 'New' || l.status === 'Coming soon' ? ' is-new' : '';
   return `<article class="hh-card" data-id="${l.id}">
   <a class="hh-card-photo" href="${listingUrl(l)}" aria-label="${fullAddress(l)}">
-    ${art(l.id, 0, 'Illustration of ' + l.address)}
+    ${USE_SAMPLE_PHOTOS ? samplePhoto(l.id, 'sm') : art(l.id, 0, 'Illustration of ' + l.address)}
     <span class="hh-badge${statusClass}">${l.status}</span>
-    ${l.demo ? '<span class="hh-badge demo">Sample</span>' : l.record ? '<span class="hh-badge demo">Illustration</span>' : ''}
+    ${l.demo ? '<span class="hh-badge demo">Sample</span>' : l.record ? `<span class="hh-badge demo">${USE_SAMPLE_PHOTOS ? 'Sample photo' : 'Illustration'}</span>` : ''}
   </a>
   <button class="hh-heart" type="button" data-save="${l.id}" aria-pressed="false" aria-label="Save ${l.address}">${HEART}</button>
   <a class="hh-card-body" href="${listingUrl(l)}">

@@ -690,3 +690,21 @@ form.contact-form-card:not(.lead-form)>label,form.hv-authform>label{display:flex
   .hh-tab{flex:1 1 0;min-width:0;justify-content:center;padding:0 4px;font-size:.72rem;letter-spacing:.02em;text-align:center}
   .hh-tab .hh-caret{display:none}
 }
+
+/* Mobile: modern, clean header and touch-friendly buttons */
+@media(max-width:900px){
+  :root{--hh-header-h:100px}
+  .hh-topbar-inner{height:52px}
+  .hh-topbar .hh-brand{font-size:1.35rem}
+  .hh-topbar-actions{gap:12px}
+  .hh-signin{font-size:.9rem;font-weight:700;color:var(--ink-900);padding:8px 2px}
+  .hh-cta{display:inline-flex;align-items:center;min-height:38px;padding:0 16px;font-size:.88rem;font-weight:700;box-shadow:none}
+  .hh-cta .hh-cta-long{display:none}
+  .hh-tabs{background:#fff;border-bottom:1px solid var(--ink-200)}
+  .hh-tabs-inner{height:48px;gap:2px;overflow:visible}
+  .hh-tab{flex:1 1 0;min-width:0;height:36px;padding:0 2px;border:0;border-radius:999px;background:transparent;color:var(--ink-700);font-size:.8rem;font-weight:700;letter-spacing:0;text-transform:none;justify-content:center;text-align:center}
+  .hh-tab:hover{background:var(--blue-soft)}
+  .hh-tab[aria-current=page]{background:var(--blue-soft);border:0;color:var(--blue)}
+  .hv-btn,.yp-btn,.btn,.lead-form button[type=submit]{min-height:46px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+  .hf-col a{display:inline-flex;align-items:center;min-height:36px}
+}

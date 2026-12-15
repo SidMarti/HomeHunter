@@ -6,16 +6,16 @@ interface Props { path: any; other: { label: string; href: string } }
 const { path, other } = Astro.props;
 ---
 <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: path.eyebrow }]} />
-<section class="page-hero section-pad-sm">
-  <div class="container">
+<section class="page-hero yp-hero">
+  <div class="yp-wrap yp-hero-inner">
     <p class="eyebrow">{path.eyebrow}</p>
     <h1>{path.title}</h1>
     <p class="lead-dark">{path.lead}</p>
     <p class="hv-reviewed">Written from official North Carolina sources. Last reviewed {REVIEWED}.</p>
   </div>
 </section>
-<section class="page-section">
-  <div class="page-container">
+<section class="page-section ph-sec">
+  <div class="yp-wrap">
     <div class="hv-nc">
       <h2>What is different in North Carolina</h2>
       <div class="hv-nc-grid">
@@ -37,8 +37,8 @@ const { path, other } = Astro.props;
     <p class="hh-pending">This is education, not legal, tax or financial advice. Rules and programs change. Confirm details with your attorney, lender or the NC Real Estate Commission.</p>
   </div>
 </section>
-<section class="page-section alt-bg">
-  <div class="page-container">
+<section class="page-section alt-bg lg-ask">
+  <div class="yp-wrap">
     <LeadForm agentForm intent={`${path.noun}-guide`} heading="Have a question? Ask a local agent" button="Ask a question" />
   </div>
 </section>

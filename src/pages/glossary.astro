@@ -4,12 +4,24 @@ import Disclaimer from '../components/Disclaimer.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { glossary, REVIEWED } from '../data/pathways.js';
 import { glossarySet } from '../lib/seo.js';
+const sorted = [...glossary].sort((x, y) => x[0].localeCompare(y[0]));
+const groups: Record<string, any[]> = {};
+for (const g of sorted) { const k = /[A-Za-z]/.test(g[0][0]) ? g[0][0].toUpperCase() : '#'; (groups[k] ||= []).push(g); }
+const letters = Object.keys(groups).sort();
 ---
 <Base title="Real Estate Glossary" description="Plain-English definitions of the words you will see when buying or selling a home in North Carolina." schema={glossarySet(Astro.site, glossary)}>
   <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Glossary' }]} />
-  <section class="page-hero section-pad-sm"><div class="container"><p class="eyebrow">Learn</p><h1>Plain-English glossary</h1><p class="lead-dark">The words you will see when buying or selling in North Carolina. Last reviewed {REVIEWED}.</p></div></section>
-  <section class="page-section"><div class="hv-article hv-article-narrow"><dl class="hv-gloss">
-    {glossary.map(([t, d]) => <div id={t.toLowerCase().replace(/[^a-z0-9]+/g, '-')}><dt>{t}</dt><dd>{d}</dd></div>)}
-  </dl></div></section>
-  <div class="page-container"><Disclaimer kind="advice" /></div>
+  <section class="page-hero yp-hero"><div class="yp-wrap yp-hero-inner"><p class="eyebrow">Learn</p><h1>Plain-English glossary</h1><p class="lead-dark">The words you will see when buying or selling in North Carolina. Last reviewed {REVIEWED}.</p></div></section>
+  <section class="page-section gl-sec"><div class="yp-wrap">
+    <nav class="gl-az" aria-label="Jump to letter">{letters.map((l) => <a href={`#letter-${l}`}>{l}</a>)}</nav>
+    {letters.map((l) => (
+      <div class="gl-group" id={`letter-${l}`}>
+        <h2 class="gl-letter">{l}</h2>
+        <dl class="gl-list">
+          {groups[l].map(([t, d]) => <div class="gl-term" id={t.toLowerCase().replace(/[^a-z0-9]+/g, '-')}><dt>{t}</dt><dd>{d}</dd></div>)}
+        </dl>
+      </div>
+    ))}
+  </div></section>
+  <div class="yp-wrap" style="margin-bottom:2rem"><Disclaimer kind="advice" /></div>
 </Base>

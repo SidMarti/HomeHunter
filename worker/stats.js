@@ -15,12 +15,32 @@ const shape = (row) => ({
   saves: row.saves,
 });
 
+// Best effort: a missing table must never break the page view or the save.
+async function logEvent(env, id, kind, at) {
+  try {
+    await env.DB.prepare('INSERT INTO listing_events (listing_id, kind, at) VALUES (?, ?, ?)').bind(id, kind, at).run();
+    await env.DB.prepare('DELETE FROM listing_events WHERE at < ?').bind(new Date(Date.now() - 3 * 86400000).toISOString()).run();
+  } catch { /* table not created yet */ }
+}
+
 export async function handleStats({ request, env }) {
   if (!env.DB) return json({ error: 'not_configured' }, 503);
   const url = new URL(request.url);
   const KNOWN = new Set((await loadListings(env, url.origin)).map((l) => l.id));
   const now = new Date().toISOString();
   try {
+    if (request.method === 'GET' && url.pathname === '/api/listing-stats/trending') {
+      // Most viewed and saved in the past 24 hours. Empty until there is real activity.
+      const since = new Date(Date.now() - 86400000).toISOString();
+      try {
+        const { results } = await env.DB.prepare(
+          'SELECT listing_id, COUNT(*) AS n FROM listing_events WHERE at >= ? GROUP BY listing_id ORDER BY n DESC, listing_id LIMIT 12').bind(since).all();
+        return json({ ids: results.filter((r) => KNOWN.has(r.listing_id)).map((r) => r.listing_id) });
+      } catch (err) {
+        if (/no such table/i.test(String(err))) return json({ ids: [] });
+        throw err;
+      }
+    }
     if (request.method === 'GET' && url.pathname === '/api/listing-stats/all') {
       const { results } = await env.DB.prepare('SELECT listing_id, first_seen, views, saves FROM listing_stats').all();
       const out = Object.fromEntries([...KNOWN].map((id) => [id, { days: 0, views: 0, saves: 0 }]));
@@ -44,11 +64,13 @@ export async function handleStats({ request, env }) {
     if (url.pathname.endsWith('/view')) {
       if (!BOT.test(request.headers.get('user-agent') || '')) {
         await env.DB.prepare('UPDATE listing_stats SET views = views + 1 WHERE listing_id = ?').bind(id).run();
+        await logEvent(env, id, 'view', now);
       }
     } else if (url.pathname.endsWith('/save')) {
       const sql = d.on ? 'UPDATE listing_stats SET saves = saves + 1 WHERE listing_id = ?'
                        : 'UPDATE listing_stats SET saves = MAX(saves - 1, 0) WHERE listing_id = ?';
       await env.DB.prepare(sql).bind(id).run();
+      if (d.on) await logEvent(env, id, 'save', now);
     } else return json({ error: 'not_found' }, 404);
     return json({ ok: true });
   } catch (err) {

@@ -10,7 +10,7 @@ const tabs = [
   { label: 'Buy in NC', short: 'Buy', href: '/your-path/', match: ['/your-path/', '/buy/'], menu: 'buy' },
   { label: 'Sell in NC', short: 'Sell', href: '/sell/', menu: 'sell' },
   { label: 'Home Value', short: 'Value', href: '/tools/home-value/', menu: 'value' },
-  { label: 'Financial Literacy', short: 'Financial', href: '/financing/', menu: 'financing' },
+  { label: 'Financial Literacy', short: 'Financing', href: '/financing/', menu: 'financing' },
 ];
 // Dropdowns (desktop only). Every page in them is also in the footer and reachable without a mouse.
 const menus: Record<string, { title: string; links: [string, string, string, string?][] }> = {
@@ -78,7 +78,7 @@ const isActive = (href: string, match?: string[]) => (href === '/' ? path === '/
       <div class="hh-topbar-actions">
         {/* Language icon hidden for now. Restore: <LanguagePicker class="hh-lang-head" /> */}
         <a class="hh-signin" href="/account/signin/" data-auth-link>Sign in</a>
-        <a class="hh-cta" href="/find-a-realtor/">Find a Local Realtor</a>
+        <a class="hh-cta" href="/find-a-realtor/">Find a <span class="hh-cta-long">Local </span>Realtor</a>
       </div>
     </div>
   </div>

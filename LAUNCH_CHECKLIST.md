@@ -67,9 +67,7 @@ Anything marked **ASK** is something Claude should raise with Sid again before l
 - [ ] Turn off `showSampleListings`.
 - [ ] Show MLS days on market separately from "days on House Hunter".
 - [x] Town pages show real population (NC OSBM: April 2020 base and July 2025 estimate) and recent Wake County sale numbers, with sources. No invented content.
-- [ ] Write the "Local take" for each town and neighborhood in `src/data/towns.json` (`localTake`; blank line between paragraphs). Neighborhood pages with no local take are `noindex` and left out of the sitemap, so thin pages never reach Google. Writing one makes the page public automatically. Describe homes, location and amenities, not the people who live there (fair housing). Facts such as schools, HOA dues and builders must be checked against official sources or the MLS before they go in.
-- [ ] Check the seeded neighborhood names (Preston, Lochmere, Amberly, Carpenter, Downtown Apex, Seagroves Farm, Weybridge, North Hills, Five Points, Oakwood, Brier Creek) are the ones you want, and that each is in the town listed.
-- [ ] Neighborhood-level prices need the MLS subdivision field (the importer already keeps it). Add neighborhood stats once the feed is on.
+- [ ] Neighborhood pages are PARKED (unpublished) in `src/parked/` to avoid steering risk from a hand-picked list. To bring back: rebuild as a complete alphabetical subdivision list per town from the MLS feed, one identical template, facts only, no written descriptions, reviewed by the BIC and an NC real estate attorney. See `src/parked/README.md`.
 - [x] Market report pages show real medians (price, price per sq ft, sale vs. assessed value) from the Wake County sold records, labeled as a recent sample. Days on market, inventory and months of supply wait for the MLS feed; check Doorify's rules on publishing statistics first.
 - [ ] Production map tiles (set `PUBLIC_MAP_TILES`); OpenStreetMap's free tiles are not for production traffic.
 - [ ] Real school-zone data for the school lookup.

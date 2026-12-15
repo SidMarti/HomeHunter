@@ -80,7 +80,7 @@ const facts: [string, string][] = l.record
               <p class="hh-detail-price">{money(l.price)}{l.record && <small class="hh-sold-tag"> Sold {sold}</small>}</p>
               <p class="hh-detail-facts">{l.beds != null && <><b>{l.beds}</b> bd <i></i> <b>{l.baths}</b> ba <i></i></>}<b>{num(l.sqft)}</b> sqft <i></i> Built <b>{l.yearBuilt}</b></p>
               <h1 class="hh-detail-addr">{fullAddress(l)}</h1>
-              {hood && <p class="hh-detail-hood"><a href={`/${l.town}/neighborhoods/${l.neighborhood}/`}>{hood}</a> · <a href={`/${l.town}/homes-for-sale/`}>More homes in {town}</a></p>}
+              {hood && <p class="hh-detail-hood">{hood} · <a href={`/${l.town}/homes-for-sale/`}>More homes in {town}</a></p>}
             </div>
             <button class="hh-save-btn" type="button" data-save={l.id} aria-pressed="false">Save home</button>
           </div>

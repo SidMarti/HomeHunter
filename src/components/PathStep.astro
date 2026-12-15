@@ -2,12 +2,14 @@
 import Breadcrumbs from './Breadcrumbs.astro';
 import LeadForm from './LeadForm.astro';
 import { REVIEWED, sources } from '../data/pathways.js';
+import { stepArticle } from '../lib/seo.js';
 interface Props { path: any; step: any; index: number }
 const { path, step, index } = Astro.props;
 const total = path.steps.length;
 const prev = path.steps[index - 1];
 const next = path.steps[index + 1];
 ---
+<script type="application/ld+json" set:html={JSON.stringify(stepArticle(Astro.site, path, step))} />
 <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: path.eyebrow, href: path.base }, { name: step.title }]} />
 <section class="page-hero section-pad-sm">
   <div class="container">

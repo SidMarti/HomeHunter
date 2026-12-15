@@ -2,7 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import PathHub from '../../components/PathHub.astro';
 import { buy as path } from '../../data/pathways.js';
+import { pathHowTo } from '../../lib/seo.js';
 ---
-<Base title={path.title} description={path.lead}>
+<Base title={path.title} description={path.lead} schema={pathHowTo(Astro.site, path)}>
   <PathHub path={path} other={{ label: 'Selling instead? Read the Sell in NC guide', href: '/sell/' }} />
 </Base>

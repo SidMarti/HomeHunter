@@ -2,8 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { glossary, REVIEWED } from '../data/pathways.js';
+import { glossarySet } from '../lib/seo.js';
 ---
-<Base title="Real Estate Glossary" description="Plain-English definitions of the words you will see when buying or selling a home in North Carolina.">
+<Base title="Real Estate Glossary" description="Plain-English definitions of the words you will see when buying or selling a home in North Carolina." schema={glossarySet(Astro.site, glossary)}>
   <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Glossary' }]} />
   <section class="page-hero section-pad-sm"><div class="container"><p class="eyebrow">Learn</p><h1>Plain-English glossary</h1><p class="lead-dark">The words you will see when buying or selling in North Carolina. Last reviewed {REVIEWED}.</p></div></section>
   <section class="page-section"><div class="hv-article hv-article-narrow"><dl class="hv-gloss">

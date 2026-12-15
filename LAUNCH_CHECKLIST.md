@@ -27,12 +27,13 @@ Anything marked **ASK** is something Claude should raise with Sid again before l
 - [ ] Switch it to real listings when the MLS feed replaces the sample homes (`search_homes` in `worker/chat.js`).
 
 ## Findable by AI assistants (so ChatGPT, Claude, Perplexity and Google AI can read and cite the site)
-- [ ] **ASK:** Build this before launch (suggested as the next step after the AI helper).
-- [ ] Structured data (schema.org) on pages: organization and agent, real estate listings, FAQ and guide articles.
-- [ ] `llms.txt` file that tells AI assistants what the site is and where the best pages are.
-- [ ] `robots.txt` rules that allow the AI search crawlers you want (and block any you do not), switched on at launch with the rest of the indexing changes.
-- [ ] Clean sitemap and page descriptions, with canonical URLs on the final domain.
-- [ ] Guides and market pages written as clear, citable answers, with sources and update dates.
+- [x] Structured data (schema.org): site and organization on every page, guide steps as articles citing their official sources, the guides as how-tos, the glossary as defined terms, breadcrumbs, and real MLS listings (once the feed is on).
+- [x] `llms.txt` generated from the guides, tools and towns (`src/pages/llms.txt.ts`).
+- [x] `robots.txt` generated from `indexable` in `site.json` (`src/pages/robots.txt.ts`). Launch = set `indexable` to true. It allows search and AI-answer crawlers and lists the model-training crawlers separately so you can opt out.
+- [x] Canonical URLs and sitemap exist. They will point at the final domain once `SITE_URL` is set.
+- [ ] Decide whether to allow AI model-training crawlers (GPTBot, ClaudeBot, Google-Extended, CCBot, Applebot-Extended). Currently allowed. Change in `src/pages/robots.txt.ts`.
+- [ ] Add `/homes/` listing pages to the sitemap when the MLS feed is on (see the filter in `astro.config.mjs`).
+- [ ] Check the pages in Google's Rich Results Test after launch.
 - [ ] Later: a public AI-readable data feed or MCP endpoint (listings, market stats, cost estimates).
 
 ## Legal and compliance (needs broker and an NC real estate attorney)
@@ -70,7 +71,7 @@ Anything marked **ASK** is something Claude should raise with Sid again before l
 - [ ] Optional: `CRM_WEBHOOK_URL` if leads should also go to a CRM.
 
 ## Launch day
-- [ ] Set `indexable: true` in `src/data/site.json` and replace `public/robots.txt` with an allow rule plus the sitemap line.
+- [ ] Set `indexable: true` in `src/data/site.json` (robots.txt updates itself).
 - [ ] Re-run `npm run prelaunch` and make sure nothing is open.
 - [ ] Test on a phone: search, save, sign up, find-a-realtor, financing, for-agents.
 - [ ] Submit the sitemap in Google Search Console.

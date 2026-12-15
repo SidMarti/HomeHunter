@@ -5,6 +5,7 @@ import LeadForm from '../../components/LeadForm.astro';
 import site from '../../data/site.json';
 import listings, { isRecords, isMls } from '../../data/listings.js';
 import { art, samplePhoto, USE_SAMPLE_PHOTOS } from '../../lib/homeArt.js';
+import { listingSchema } from '../../lib/seo.js';
 import { cardHTML } from '../../lib/card.js';
 import { money, num, fullAddress, townName, hoodName } from '../../lib/format.js';
 
@@ -39,7 +40,7 @@ const facts: [string, string][] = l.record
       ['Status', l.status],
     ];
 ---
-<Base title={`${l.address}, ${town} NC`} description={l.record ? `${l.address}, ${town}, NC: sold ${sold} for ${money(l.price)}. ${num(l.sqft)} sq ft ${l.type.toLowerCase()} built in ${l.yearBuilt}.` : `${l.beds} bed, ${l.baths} bath ${l.type.toLowerCase()} in ${town}, NC.`}>
+<Base schema={l.mls ? listingSchema(Astro.site, l) : null} title={`${l.address}, ${town} NC`} description={l.record ? `${l.address}, ${town}, NC: sold ${sold} for ${money(l.price)}. ${num(l.sqft)} sq ft ${l.type.toLowerCase()} built in ${l.yearBuilt}.` : `${l.beds} bed, ${l.baths} bath ${l.type.toLowerCase()} in ${town}, NC.`}>
   <Breadcrumbs items={[
     { name: 'Home', href: '/' },
     { name: 'Search homes', href: '/homes/' },

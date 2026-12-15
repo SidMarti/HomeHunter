@@ -684,3 +684,9 @@ form.contact-form-card:not(.lead-form)>label,form.hv-authform>label{display:flex
 .fr-more{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 28px;margin:22px 0 0;font-size:.92rem;color:var(--ink-600);text-align:center}
 .fr-more a{color:var(--blue);font-weight:600}
 .fr-more a:hover{text-decoration:underline}
+/* Mobile pill tabs: five tabs share the row evenly */
+@media(max-width:900px){
+  .hh-tabs-inner{gap:6px;overflow:visible}
+  .hh-tab{flex:1 1 0;min-width:0;justify-content:center;padding:0 4px;font-size:.72rem;letter-spacing:.02em;text-align:center}
+  .hh-tab .hh-caret{display:none}
+}

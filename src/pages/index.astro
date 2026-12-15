@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import LeadForm from '../components/LeadForm.astro';
 import site from '../data/site.json';
 import towns from '../data/towns.json';
-import listings, { notice, featuredHeading, isRecords } from '../data/listings.js';
+import listings from '../data/listings.js';
 import { cardHTML } from '../lib/card.js';
 
 const schema = {
@@ -41,7 +41,7 @@ const schema = {
 
   <section class="hv-section">
     <div class="hv-wrap">
-      <h2 id="hv-trend-h">{isRecords ? 'See what homes really sold for' : featuredHeading}</h2>
+      <h2 id="hv-trend-h">Homes for sale in your area</h2>
       <p class="hv-subhead hv-subhead-center" id="hv-trend-s">In your local area</p>
       <hr class="hv-rule" />
       <div class="hv-carousel">

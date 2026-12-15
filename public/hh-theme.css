@@ -866,3 +866,35 @@ form.contact-form-card:not(.lead-form)>label,form.hv-authform>label{display:flex
 .yp-agent{margin-top:0}
 .yp-agent .hh-agentnext p:last-child{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
 .yp-agent .text-link{white-space:nowrap}
+
+/* Guide and step pages: aligned banner, card sections */
+.ps-hero{padding:0!important}
+.ps-hero-inner{width:min(1060px,calc(100% - 40px));margin:0 auto;padding:clamp(1.6rem,3.5vw,2.6rem) 0}
+.ps-hero h1,.yp-hero h1{margin:4px 0 8px;font-size:clamp(1.8rem,3.6vw,2.5rem)}
+.ps-hero .lead-dark{margin:0;max-width:680px}
+.hv-progress{max-width:320px;margin-top:18px}
+.page-section:has(.hv-article){padding-block:2rem 2.4rem}
+.hv-article{gap:32px}
+.ps-sec{background:#fff;border:1px solid var(--ink-200);border-radius:16px;padding:22px 24px;margin:0 0 14px;box-shadow:0 1px 6px rgba(20,27,52,.05)}
+.ps-sec h2,.hv-article article .ps-sec h2{margin:0 0 10px;font-size:1.25rem;text-align:left}
+.ps-sec>*:last-child{margin-bottom:0}
+.ps-sec .check-list{margin:0;padding-left:0;list-style:none;display:grid;gap:8px}
+.ps-sec .check-list li{position:relative;padding-left:26px;color:var(--ink-700);line-height:1.5}
+.ps-sec .check-list li::before{content:"";position:absolute;left:0;top:.3em;width:16px;height:16px;border-radius:50%;background:var(--green-soft,#e3f2ea) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%232e7d5b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.ps-sec ul:not(.check-list):not(.hv-checks){margin:0;padding-left:1.2rem;color:var(--ink-700);line-height:1.6}
+.ps-tool{margin:16px 0 0}
+.hv-boxes{margin:0 0 14px;gap:14px}
+.hv-box{border-radius:16px;padding:18px 20px}
+.hv-box-money{margin-bottom:14px}
+.hv-article .hh-agentnext{margin:0 0 14px;border-radius:16px}
+.hv-sources{background:var(--ink-50);border:0;border-radius:14px;padding:16px 18px;margin-top:14px}
+.hv-pager{margin-top:18px}
+.hv-aside .lead-form--agent{grid-template-columns:1fr}
+.hv-aside form.contact-form-card{padding:20px}
+.lg-body{padding-block:2rem 1rem!important}
+.lg-body .form-note{margin:0 0 4px}
+.lg-body .hh-agentnext{margin:0 0 14px;border-radius:16px}
+.lg-ask{background:linear-gradient(180deg,#eef3fb 0%,#e6edfa 100%);border-top:1px solid rgba(31,79,181,.15);padding-block:2.2rem!important}
+.lg-disc{padding-bottom:1.5rem}
+@media(max-width:900px){.hv-aside{position:static}.hv-aside .lead-form--agent{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.ps-hero-inner{width:calc(100% - 32px);padding:1.3rem 0 1.4rem}.ps-sec{padding:18px 16px;border-radius:14px}.hv-boxes{grid-template-columns:1fr}.hv-article{padding:0 16px}.hv-aside .lead-form--agent{grid-template-columns:1fr 1fr}.lg-ask{padding-block:1.6rem!important}}

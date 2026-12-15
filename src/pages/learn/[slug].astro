@@ -10,26 +10,26 @@ const { g } = Astro.props;
 ---
 <Base title={g.title} description={g.summary}>
   <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Learn', href: '/learn/' }, { name: g.title }]} />
-  <section class="page-hero section-pad-sm">
-    <div class="container"><p class="eyebrow">Learn</p><h1>{g.title}</h1><p class="lead-dark">{g.summary}</p></div>
+  <section class="page-hero yp-hero">
+    <div class="yp-wrap yp-hero-inner"><p class="eyebrow">Learn</p><h1>{g.title}</h1><p class="lead-dark">{g.summary}</p></div>
   </section>
-  <section class="page-section">
-    <div class="page-container" style="max-width:760px">
+  <section class="page-section lg-body">
+    <div class="yp-wrap">
       {g.sections.map((s) => (
-        <div style="margin-bottom:1.75rem">
-          {s.h && <h2 style="margin-bottom:.5rem">{s.h}</h2>}
+        <section class="ps-sec">
+          {s.h && <h2>{s.h}</h2>}
           {s.p && <p>{s.p}</p>}
-          {s.list && <ul style="padding-left:1.25rem">{s.list.map((i) => <li style="margin:.3rem 0">{i}</li>)}</ul>}
-        </div>
+          {s.list && <ul class="check-list">{s.list.map((i) => <li>{i}</li>)}</ul>}
+        </section>
       ))}
       <AgentNext />
       <p class="form-note">General information, not legal, tax or financial advice. Rules and costs vary and change; confirm with a licensed professional.</p>
     </div>
   </section>
-  <section class="page-section dark-bg">
-    <div class="page-container">
+  <section class="page-section lg-ask">
+    <div class="yp-wrap">
       <LeadForm agentForm intent="learn-question" heading="Have a question about this?" button="Ask a local agent" />
     </div>
   </section>
-  <div class="page-container"><Disclaimer kind="advice" /></div>
+  <div class="yp-wrap lg-disc"><Disclaimer kind="advice" /></div>
 </Base>

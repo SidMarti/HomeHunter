@@ -46,3 +46,10 @@ export const leadEmail = (lead) => {
     html: wrap(`<h3>New lead</h3><table style="border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#666">${esc(k)}</td><td style="padding:4px 0"><b>${esc(v)}</b></td></tr>`).join('')}</table>`),
   };
 };
+
+// Tells an agent a lead was assigned. Deliberately carries no personal details: the agent signs in to see them.
+export const agentLeadEmail = (name, link) => ({
+  subject: 'You have a new lead on House Hunter',
+  text: `Hi ${name},\n\nA new lead was assigned to you. Sign in to see it:\n${link}\n\nPlease follow up promptly.`,
+  html: wrap(`<p>Hi ${esc(name)},</p><p>A new lead was assigned to you.</p>${button(link, 'Open your dashboard')}`),
+});

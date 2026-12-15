@@ -12,6 +12,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
         <div class="hh-account-row"><span>Name</span><strong id="a-name"></strong></div>
         <div class="hh-account-row"><span>Email</span><strong id="a-email"></strong></div>
         <div class="hh-account-row"><span>Email status</span><span id="a-ver"></span></div>
+        <div class="hh-account-row" id="a-agentrow" hidden><span>Agent tools</span><a href="/agent/"><strong>Open the agent dashboard</strong></a></div>
         <div class="hh-account-row"><span>Saved homes</span><a href="/saved/"><strong>View your saved homes</strong></a></div>
         <p style="margin-top:1rem"><button class="btn btn-primary" id="signout" type="button">Sign out</button></p>
       </div>
@@ -32,6 +33,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
             fetch('/api/auth/resend-verification', { method: 'POST' }).then(function (r) { ver.textContent = r.ok ? 'Confirmation email sent. Check your inbox.' : 'Email is not available right now. Please try again later.'; });
           });
         }
+        fetch('/api/agent/me').then(function (r) { return r.ok ? r.json() : null; }).then(function (m) { if (m && (m.role === 'admin' || (m.agent && m.agent.status === 'approved'))) document.getElementById('a-agentrow').hidden = false; }).catch(function () {});
         document.getElementById('acct').hidden = false;
       }).catch(function () { document.getElementById('acct-out').hidden = false; });
       document.getElementById('signout').addEventListener('click', function () {

@@ -1,6 +1,7 @@
 import { sendEmail, leadEmail } from './email.js';
 import site from '../src/data/site.json';
 import { consentFor, CONSENT_VERSION } from '../src/lib/consent.js';
+import { routeProfileLead } from './agent.js';
 import { allow, clientIp, sameOrigin, tooMany, bodyTooBig } from './limits.js';
 // Lead capture handler for POST /api/lead (called from worker/index.js)
 // Bindings/vars (wrangler.toml / dashboard): DB (D1), TURNSTILE_SECRET (secret), CRM_WEBHOOK_URL (optional)
@@ -86,6 +87,11 @@ export async function handleLead(ctx) {
     await env.DB.prepare(
       `INSERT INTO consents (lead_id, created_at, consent_text, source_url, ip, user_agent) VALUES (?, ?, ?, ?, ?, ?)`
     ).bind(leadId, now, consentText, lead.sourceUrl, ip, ua).run();
+    if (lead.intent === 'agent-profile') {
+      let dobj = {};
+      try { dobj = lead.details ? JSON.parse(lead.details) : {}; } catch { /* ignore */ }
+      await routeProfileLead(env, leadId, dobj, consentKey, (p) => ctx.waitUntil && ctx.waitUntil(p), new URL(request.url).origin);
+    }
   }
 
   if (env.CRM_WEBHOOK_URL) {

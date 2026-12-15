@@ -314,3 +314,6 @@ a.section-text-link{color:#2347c9!important}
 @media(max-width:800px){.hh-agent-page{grid-template-columns:1fr}}
 .hh-agent-head h3 a{color:inherit;text-decoration:none}
 .hh-agent-head h3 a:hover{text-decoration:underline}
+.hh-agent-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:1rem}
+.hh-agent-stats .stat-card{padding:12px}
+.hh-agent-stats .stat-value{font-size:1.6rem}

@@ -10,7 +10,7 @@ export function GET({ site: origin }: { site: URL }) {
   // so you can change that choice in one place.
   const allow = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User', 'Claude-SearchBot', 'Claude-User', 'Applebot'];
   const training = ['GPTBot', 'ClaudeBot', 'Google-Extended', 'CCBot', 'Applebot-Extended'];
-  const keepOut = ['/api/', '/account/', '/saved/'];
+  const keepOut = ['/api/', '/account/', '/saved/', '/agent/'];
   const rules = (agents: string[]) => agents.map((a) => `User-agent: ${a}`).join('\n') + '\n' + keepOut.map((p) => `Disallow: ${p}`).join('\n') + '\nAllow: /\n';
   const body = [
     '# Public pages are open to search engines and AI assistants that cite sources.',

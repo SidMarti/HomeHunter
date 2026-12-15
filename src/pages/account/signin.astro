@@ -33,7 +33,9 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
           var res = await fetch('/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: fd.get('email'), password: fd.get('password') }) });
           var d = await res.json();
           if (!res.ok) { msg.className = 'msg err'; msg.textContent = MSG[d.error] || 'Something went wrong. Please try again.'; return; }
-          location.href = '/account/';
+          // Only same-site paths are allowed as the next page (no open redirect).
+          var next = new URLSearchParams(location.search).get('next');
+          location.href = next && /^\/[A-Za-z0-9_\-\/]*$/.test(next) ? next : '/account/';
         } catch (err) { msg.className = 'msg err'; msg.textContent = 'Something went wrong. Please try again.'; }
       });
     })();

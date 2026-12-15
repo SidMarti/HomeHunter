@@ -11,6 +11,7 @@
     "build:mls": "node scripts/import_spark.mjs && astro build",
     "import:mls": "node scripts/import_spark.mjs",
     "test:security": "node scripts/security-test.mjs",
+    "test:agents": "node scripts/agent-test.mjs",
     "test:mls": "node scripts/test-reso-map.mjs",
     "deploy": "astro build && wrangler deploy"
   },

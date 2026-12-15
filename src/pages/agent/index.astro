@@ -1,0 +1,175 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+<Base title="Agent Dashboard" description="Leads and tools for approved House Hunter agents.">
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+  <meta slot="head" name="referrer" content="no-referrer" />
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Agent dashboard' }]} />
+  <section class="page-hero section-pad-sm"><div class="container"><p class="eyebrow">For licensed agents</p><h1>Agent dashboard</h1></div></section>
+  <section class="page-section">
+    <div class="page-container" id="ag-root">
+      <p id="ag-loading">Loading&hellip;</p>
+    </div>
+  </section>
+  <script is:inline>
+    (function () {
+      var root = document.getElementById('ag-root');
+      var STATUS = [['new', 'New'], ['contacted', 'Contacted'], ['appointment', 'Appointment set'], ['under_contract', 'Under contract'], ['closed', 'Closed'], ['lost', 'Lost']];
+      var ERR = { already_applied: 'You already applied.', invalid: 'Please check the fields and try again.', too_many_requests: 'Too many tries. Please wait a few minutes.', no_sharing_consent: 'This person did not agree to share their information with independent agents, so it cannot be assigned.', agent_not_approved: 'That agent is not approved.', not_migrated: 'The database needs the agent update first.', forbidden: 'Not allowed.', unknown_profile: 'Unknown profile.' };
+      // Everything from the server is added as text, never as HTML.
+      function el(tag, attrs, kids) {
+        var n = document.createElement(tag);
+        Object.keys(attrs || {}).forEach(function (k) { if (k === 'text') n.textContent = attrs[k]; else if (k === 'class') n.className = attrs[k]; else n.setAttribute(k, attrs[k]); });
+        (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+        return n;
+      }
+      function api(path, body) {
+        var opt = body === undefined ? {} : { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) };
+        return fetch(path, opt).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, status: r.status, d: d }; }); });
+      }
+      function show(nodes) { root.textContent = ''; nodes.forEach(function (n) { root.appendChild(n); }); }
+      function flash(box, text, ok) { box.className = 'msg' + (ok ? '' : ' err'); box.textContent = text; }
+      function fmt(iso) { try { return new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } }
+      function detailsLine(s) { try { var o = JSON.parse(s || '{}'); return Object.keys(o).map(function (k) { return k + ': ' + o[k]; }).join(' · '); } catch (e) { return ''; } }
+
+      function leadCard(l, admin, agents) {
+        var card = el('article', { class: 'hh-agent', style: 'gap:8px' });
+        var head = el('div', { style: 'display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap' }, [
+          el('h3', { text: l.name, style: 'margin:0' }), el('span', { text: fmt(l.created_at), style: 'opacity:.7;font-size:.85rem' })]);
+        card.appendChild(head);
+        var contact = el('p', { style: 'margin:0' });
+        var tel = el('a', { href: 'tel:' + String(l.phone).replace(/[^0-9+]/g, ''), text: l.phone });
+        var mail = el('a', { href: 'mailto:' + l.email, text: l.email });
+        contact.appendChild(tel); contact.appendChild(document.createTextNode(' · ')); contact.appendChild(mail);
+        card.appendChild(contact);
+        var meta = [l.intent, l.town, l.neighborhood, l.address].filter(Boolean).join(' · ');
+        if (meta) card.appendChild(el('p', { text: meta, style: 'margin:0;font-size:.9rem' }));
+        var dl = detailsLine(l.details); if (dl) card.appendChild(el('p', { text: dl, style: 'margin:0;font-size:.9rem;opacity:.85' }));
+        if (admin) {
+          var who = l.agent_name ? 'Assigned to ' + l.agent_name : (l.requested_agent ? 'Asked for ' + l.requested_agent + ' (not assigned)' : 'Not assigned');
+          card.appendChild(el('p', { text: who + (l.can_share ? '' : ' · Not shareable with other agents'), style: 'margin:0;font-size:.85rem;font-weight:700' }));
+          var sel = el('select', { 'aria-label': 'Assign to agent' }, [el('option', { value: '', text: 'Assign to agent...' })]);
+          agents.forEach(function (a) { var o = el('option', { value: String(a.user_id), text: a.name + ' (' + a.brokerage + ')' }); if (l.agent_user_id === a.user_id) o.selected = true; sel.appendChild(o); });
+          if (!l.can_share) sel.disabled = true;
+          var amsg = el('span', { class: 'msg', style: 'font-size:.85rem' });
+          sel.addEventListener('change', function () {
+            api('/api/agent/admin/assign', { leadId: l.id, userId: sel.value ? Number(sel.value) : null }).then(function (r) { flash(amsg, r.ok ? 'Saved.' : (ERR[r.d.error] || 'Could not save.'), r.ok); });
+          });
+          card.appendChild(el('div', { style: 'display:flex;gap:8px;align-items:center;flex-wrap:wrap' }, [sel, amsg]));
+        }
+        var st = el('select', { 'aria-label': 'Status' });
+        STATUS.forEach(function (s) { var o = el('option', { value: s[0], text: s[1] }); if (l.lead_status === s[0]) o.selected = true; st.appendChild(o); });
+        var note = el('textarea', { rows: '2', maxlength: '1000', placeholder: 'Private notes', 'aria-label': 'Notes', style: 'width:100%' });
+        note.value = l.agent_note || '';
+        var save = el('button', { type: 'button', class: 'btn btn-secondary', text: 'Save' });
+        var smsg = el('span', { class: 'msg', style: 'font-size:.85rem' });
+        save.addEventListener('click', function () {
+          api('/api/agent/lead', { id: l.id, status: st.value, note: note.value }).then(function (r) { flash(smsg, r.ok ? 'Saved.' : (ERR[r.d.error] || 'Could not save.'), r.ok); });
+        });
+        card.appendChild(el('div', { style: 'display:flex;gap:8px;align-items:center;flex-wrap:wrap' }, [st, save, smsg]));
+        card.appendChild(note);
+        return card;
+      }
+
+      function leadsView(data, admin) {
+        var counts = {}; data.leads.forEach(function (l) { counts[l.lead_status] = (counts[l.lead_status] || 0) + 1; });
+        var tiles = el('div', { class: 'hh-agent-stats' }, STATUS.map(function (s) {
+          return el('div', { class: 'stat-card' }, [el('div', { class: 'stat-value', text: String(counts[s[0]] || 0) }), el('div', { class: 'stat-label', text: s[1] })]);
+        }));
+        var wrap = el('div', {}, [tiles]);
+        var filter = el('div', { class: 'hh-agent-filter', role: 'group', 'aria-label': 'Filter leads' });
+        var grid = el('div', { class: 'hh-agents' });
+        var cur = '';
+        function draw() {
+          grid.textContent = '';
+          var list = data.leads.filter(function (l) { return !cur || (cur === 'unassigned' ? !l.agent_user_id : l.lead_status === cur); });
+          if (!list.length) grid.appendChild(el('p', { text: admin ? 'No leads here.' : 'No leads yet. When one is assigned to you, you will get an email and it will show up here.' }));
+          list.forEach(function (l) { grid.appendChild(leadCard(l, admin, data.agents)); });
+          Array.prototype.forEach.call(filter.children, function (b) { b.classList.toggle('is-on', b.dataset.v === cur); });
+        }
+        var opts = [['', 'All']].concat(admin ? [['unassigned', 'Unassigned']] : []).concat(STATUS);
+        opts.forEach(function (o) { var b = el('button', { type: 'button', class: 'btn btn-secondary', 'data-v': o[0], text: o[1] }); b.addEventListener('click', function () { cur = o[0]; draw(); }); filter.appendChild(b); });
+        wrap.appendChild(filter); wrap.appendChild(grid); draw();
+        return wrap;
+      }
+
+      function appsView(box) {
+        api('/api/agent/admin/applications').then(function (r) {
+          box.textContent = '';
+          if (!r.ok) { box.appendChild(el('p', { text: ERR[r.d.error] || 'Could not load.' })); return; }
+          var slugs = r.d.slugs || [];
+          if (!r.d.applications.length) box.appendChild(el('p', { text: 'No applications yet.' }));
+          r.d.applications.forEach(function (a) {
+            var row = el('div', { class: 'hh-agent', style: 'gap:6px' }, [
+              el('h3', { text: a.name + ' · ' + a.status, style: 'margin:0' }),
+              el('p', { text: a.email + (a.phone ? ' · ' + a.phone : ''), style: 'margin:0;font-size:.9rem' }),
+              el('p', { text: a.brokerage + ' · NC license #' + a.license + '. Check it with the NC Real Estate Commission before approving.', style: 'margin:0;font-size:.9rem' })]);
+            var sel = el('select', { 'aria-label': 'Public profile' }, [el('option', { value: '', text: 'No public profile' })]);
+            slugs.forEach(function (s) { var o = el('option', { value: s, text: s }); if (a.agent_slug === s) o.selected = true; sel.appendChild(o); });
+            var msg = el('span', { class: 'msg', style: 'font-size:.85rem' });
+            var btns = el('div', { style: 'display:flex;gap:8px;flex-wrap:wrap;align-items:center' }, [sel]);
+            [['approve', 'Approve'], ['reject', 'Reject'], ['suspend', 'Suspend']].forEach(function (x) {
+              var b = el('button', { type: 'button', class: 'btn ' + (x[0] === 'approve' ? 'btn-primary' : 'btn-secondary'), text: x[1] });
+              b.addEventListener('click', function () { api('/api/agent/admin/review', { userId: a.user_id, action: x[0], slug: sel.value }).then(function (rr) { flash(msg, rr.ok ? 'Done. Reload to refresh.' : (ERR[rr.d.error] || 'Could not save.'), rr.ok); }); });
+              btns.appendChild(b);
+            });
+            btns.appendChild(msg); row.appendChild(btns); box.appendChild(row);
+          });
+        });
+      }
+
+      function applyView(name) {
+        var f = el('form', { class: 'contact-form contact-form-card', novalidate: '' }, [
+          el('h3', { text: 'Apply for agent access' }),
+          el('p', { text: 'Signed in as ' + name + '. Only active NC licensees are approved. Approval is manual and not a promise of leads.' }),
+          el('label', { text: 'Brokerage' }, [el('input', { name: 'brokerage', type: 'text', maxlength: '120', required: '' })]),
+          el('label', { text: 'NC real estate license number' }, [el('input', { name: 'license', type: 'text', maxlength: '12', required: '' })]),
+          el('label', { text: 'Phone (optional)' }, [el('input', { name: 'phone', type: 'tel', maxlength: '40' })]),
+          el('button', { type: 'submit', class: 'btn btn-primary', text: 'Send application' }),
+          el('p', { class: 'msg' })]);
+        f.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var fd = new FormData(f), msg = f.querySelector('.msg');
+          api('/api/agent/apply', { brokerage: fd.get('brokerage'), license: fd.get('license'), phone: fd.get('phone') }).then(function (r) {
+            if (r.ok) load(); else flash(msg, ERR[r.d.error] || 'Something went wrong.', false);
+          });
+        });
+        return f;
+      }
+
+      function load() {
+        api('/api/auth/me').then(function (me) {
+          if (!me.d.user) {
+            show([el('p', { text: 'Sign in to open the agent dashboard.' }), el('p', {}, [
+              el('a', { class: 'btn btn-primary', href: '/account/signin/?next=/agent/', text: 'Sign in' }), document.createTextNode(' '),
+              el('a', { class: 'btn btn-secondary', href: '/account/signup/', text: 'Create an account' })]),
+              el('p', { text: 'New agent? Create an account first, then come back here to apply.', style: 'opacity:.8' })]);
+            return;
+          }
+          api('/api/agent/me').then(function (a) {
+            if (!a.ok) { show([el('p', { text: ERR[a.d.error] || 'The dashboard is not available right now.' })]); return; }
+            var role = a.d.role, ag = a.d.agent;
+            if (role === 'admin') {
+              var tabs = el('div', {}, []);
+              var apps = el('div', { class: 'hh-agents' });
+              api('/api/agent/leads').then(function (r) {
+                var section1 = el('div', {}, [el('h2', { text: 'All leads', class: 'section-title', style: 'text-align:left' }), r.ok ? leadsView(r.d, true) : el('p', { text: ERR[r.d.error] || 'Could not load.' })]);
+                var section2 = el('div', { style: 'margin-top:2.5rem' }, [el('h2', { text: 'Agent applications', class: 'section-title', style: 'text-align:left' }), apps]);
+                show([section1, section2]); appsView(apps);
+              });
+              return;
+            }
+            if (!ag) { show([applyView(a.d.name)]); return; }
+            if (ag.status === 'pending') { show([el('div', { class: 'hv-box' }, [el('h3', { text: 'Application received' }), el('p', { text: 'We will check your license and email you. This usually takes a business day or two.' })])]); return; }
+            if (ag.status !== 'approved') { show([el('p', { text: 'Your agent access is not active. Contact us if you think this is a mistake.' })]); return; }
+            api('/api/agent/leads').then(function (r) {
+              show([el('p', { text: 'Leads assigned to you. Call or email each person promptly, and follow the rules that apply to your license and to calls and texts.' }), r.ok ? leadsView(r.d, false) : el('p', { text: ERR[r.d.error] || 'Could not load.' })]);
+            });
+          });
+        });
+      }
+      load();
+    })();
+  </script>
+</Base>

@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import towns from '../../data/towns.json';
@@ -68,4 +69,5 @@ const growth = pop ? Math.round((pop.estimate2025 / pop.census2020 - 1) * 1000) 
       <LeadForm intent="town-inquiry" town={town.slug} heading={`Ask about ${town.name}`} />
     </div>
   </section>
+  <div class="page-container"><Disclaimer kind="data" /></div>
 </Base>

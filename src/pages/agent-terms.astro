@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import site from '../data/site.json';
+---
+<Base title="Agent Terms" description="What agents agree to when they are listed on House Hunter or receive leads.">
+  <meta slot="head" name="robots" content="noindex" />
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'For agents', href: '/for-agents/' }, { name: 'Agent terms' }]} />
+  <section class="page-hero section-pad-sm"><div class="container"><p class="eyebrow">For licensed agents</p><h1>Agent terms</h1></div></section>
+  <section class="page-section">
+    <div class="page-container hh-prose" style="max-width:760px">
+      <p class="hh-pending">Draft wording. {site.brokerage}'s broker-in-charge and an NC real estate attorney must review and approve it before any agent is accepted.</p>
+      <p>By applying, you agree to all of the following.</p>
+      <ol>
+        <li><b>License.</b> You hold an active North Carolina real estate license and will tell us right away if it becomes inactive, is suspended or is disciplined. You work under a broker-in-charge who knows you are using this site.</li>
+        <li><b>Laws.</b> You follow the NC License Law and Commission rules, the federal and NC Fair Housing Acts, RESPA, and the laws on calls and texts, including the TCPA and Do Not Call rules. You check Do Not Call status before calling or texting, and you honor opt-outs (STOP) at once.</li>
+        <li><b>Advertising.</b> Anything you publish on this site, including your profile and bio, shows your brokerage name, follows NCREC advertising rules, and does not describe, prefer or discourage people because of race, color, religion, sex, disability, familial status, national origin or any other protected class. Describe your services and your languages, not the people you want to serve.</li>
+        <li><b>Equal service.</b> You serve every client fairly and do not steer anyone toward or away from any area, home or lender.</li>
+        <li><b>Working with Real Estate Agents.</b> You give each person the NC Working with Real Estate Agents disclosure at your first substantial conversation, and you do not claim to represent anyone without a written agreement.</li>
+        <li><b>Leads and data.</b> You use a lead's information only to respond to that person's request. You do not sell, share or resell it, and you keep it secure. You tell us within 24 hours if you think lead data was lost or accessed by someone who should not have it. You delete a person's data when they ask and the law lets you.</li>
+        <li><b>Follow up.</b> You respond promptly and update each lead's status honestly in the dashboard.</li>
+        <li><b>Payments.</b> You do not offer or accept any referral fee, finder's fee, gift or other payment for a lead that North Carolina law does not allow. Any advertising fee or other arrangement is set out in a separate written agreement approved by both brokers-in-charge.</li>
+        <li><b>Accuracy.</b> What you say about yourself, including languages, is true. We list languages as you report them and do not test them.</li>
+        <li><b>Removal.</b> We may remove your profile and access at any time, for example for a complaint, a rule violation or an inactive license.</li>
+      </ol>
+    </div>
+  </section>
+</Base>

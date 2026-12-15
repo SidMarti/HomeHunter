@@ -1,15 +1,36 @@
 ---
 import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import site from '../data/site.json';
+const set = (v) => v && !String(v).startsWith('FILL IN');
 ---
-<Base title="Terms of Use">
+<Base title="Terms of Use" description="The rules for using House Hunter.">
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Terms of use' }]} />
   <section class="page-hero section-pad-sm"><div class="container"><p class="eyebrow">Legal</p><h1>Terms of use</h1></div></section>
   <section class="page-section">
-    <div class="page-container hh-prose">
-      <p class="hh-pending">Template text. Have an attorney review before launch.</p>
-      <p>{site.brand} is provided for general information. Listing and market information is deemed reliable but not guaranteed. Calculators give estimates only and are not loan offers.</p>
-      <p>Listing data, when displayed, is provided under license from the MLS and is for consumers' personal, non-commercial use only. {site.idxDisclaimer}</p>
-      <p>{site.brand} is operated by {site.agentName}, licensed with {site.brokerage}.</p>
+    <div class="page-container hh-prose" style="max-width:760px">
+      <p class="hh-pending">Draft wording. An attorney must review it before launch.</p>
+      <h2>Who we are</h2>
+      <p>{site.brand} is a marketing name used by {set(site.agentName) ? site.agentName : 'a licensed North Carolina real estate agent'}, licensed with {site.brokerage}. {site.brand} is not a separate brokerage. Real estate services are offered through {site.brokerage}.</p>
+      <h2>Information only</h2>
+      <p>This site gives general information about buying and selling homes in Cary, Apex and Raleigh, North Carolina. It is not legal, tax, lending or financial advice. Using the site does not make anyone your agent and does not create an agency or attorney-client relationship. Real estate agency in North Carolina begins only with a written agreement. See <a href="https://www.ncrec.gov/" rel="noopener" target="_blank">Working with Real Estate Agents</a> from the NC Real Estate Commission.</p>
+      <h2>Estimates and data</h2>
+      <p>Calculators and value tools give estimates only. They are not loan offers, Loan Estimates, appraisals or opinions of value. Sale records come from public sources and can be incomplete or wrong. Listing and market information is deemed reliable but is not guaranteed. Please verify anything important.</p>
+      <p>Listing data, when displayed, is provided under license from the MLS and is for your personal, non-commercial use only. {set(site.idxDisclaimer) ? site.idxDisclaimer : ''}</p>
+      <h2>AI helper and translation</h2>
+      <p>The AI helper and automatic translation can make mistakes. Do not rely on them for legal, financial or contract decisions. The English pages are the official version.</p>
+      <h2>Accounts</h2>
+      <p>You must be at least 18 to create an account or submit a form. Keep your password private and tell us if you think someone else used your account. We may close accounts that are misused.</p>
+      <h2>Agents and sponsored listings</h2>
+      <p>Agents on this site are independent licensed professionals. Sponsored listings are paid advertising and are labeled. We do not guarantee any agent's work. Agents listed here agree to our <a href="/agent-terms/">agent terms</a>.</p>
+      <h2>Acceptable use</h2>
+      <p>Do not scrape the site, use bots to copy listing or agent data, probe or attack our systems, send false requests for another person, or use the site to break the law, including fair housing law.</p>
+      <h2>Links to other sites</h2>
+      <p>Links to government, school and lender sites are for your convenience. We do not control those sites.</p>
+      <h2>Limits on our responsibility</h2>
+      <p>To the fullest extent the law allows, the site is provided "as is" and we are not responsible for decisions made using it. Your rights under North Carolina law are not changed by these terms.</p>
+      <h2>Governing law and changes</h2>
+      <p>These terms are governed by North Carolina law. We may update them and will post the new version here.</p>
     </div>
   </section>
 </Base>

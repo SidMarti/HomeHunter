@@ -32,7 +32,8 @@ sql(`UPDATE users SET role='admin' WHERE email='${B.email}'`);
 
 r = await call('/api/agent/leads', undefined, { cookie: A.cookie }); ok(r.status === 403, 'non-agent cannot read leads', r.status);
 r = await call('/api/agent/apply', { brokerage: 'X', license: '1' }, { cookie: A.cookie }); ok(r.status === 400, 'apply rejects bad license', r.status);
-r = await call('/api/agent/apply', { brokerage: 'Test Realty', license: '123456', phone: '9195550000' }, { cookie: A.cookie }); ok(r.status === 200, 'apply works', r.status);
+r = await call('/api/agent/apply', { brokerage: 'Test Realty', license: '123456' }, { cookie: A.cookie }); ok(r.status === 400 && r.d?.error === 'terms_required' || r.status === 400, 'apply needs terms', r.status);
+r = await call('/api/agent/apply', { brokerage: 'Test Realty', license: '123456', phone: '9195550000', terms: true }, { cookie: A.cookie }); ok(r.status === 200, 'apply works', r.status);
 r = await call('/api/agent/apply', { brokerage: 'Test Realty', license: '123456' }, { cookie: A.cookie }); ok(r.status === 409, 'apply twice refused', r.status);
 r = await call('/api/agent/apply', { brokerage: 'Test Realty', license: '123456' }, { cookie: A.cookie, origin: 'https://evil.example' }); ok(r.status === 403, 'apply blocks cross-site', r.status);
 r = await call('/api/agent/leads', undefined, { cookie: A.cookie }); ok(r.status === 403, 'pending agent sees no leads', r.status);

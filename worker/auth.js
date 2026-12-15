@@ -2,7 +2,7 @@
 // Passwords are hashed with PBKDF2-SHA256 (100k iterations is the Workers maximum) and a per-user salt.
 import { sendEmail, emailConfigured, resetEmail, verifyEmail } from './email.js';
 import { allow, clientIp, tooMany, bodyTooBig, sameOrigin as sharedSameOrigin } from './limits.js';
-const COOKIE = 'hh_session';
+const COOKIE = '__Host-hh_session';
 const SESSION_DAYS = 30;
 const enc = new TextEncoder();
 

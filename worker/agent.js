@@ -45,8 +45,17 @@ export async function handleAgent({ request, env, path, waitUntil = () => {} }) 
       if (!d) return json({ error: 'bad_request' }, 400);
       const brokerage = clean(d.brokerage, 120), license = clean(d.license, 12), phone = clean(d.phone, 40);
       if (!brokerage || !/^[A-Za-z0-9-]{4,12}$/.test(license)) return json({ error: 'invalid' }, 400);
-      await env.DB.prepare('INSERT INTO agent_accounts (user_id, status, brokerage, license, phone, created_at) VALUES (?, ?, ?, ?, ?, ?)')
-        .bind(user.id, 'pending', brokerage, license, phone, new Date().toISOString()).run();
+      if (d.terms !== true) return json({ error: 'terms_required' }, 400);
+      const now = new Date().toISOString();
+      try {
+        await env.DB.prepare('INSERT INTO agent_accounts (user_id, status, brokerage, license, phone, created_at, terms_accepted_at) VALUES (?, ?, ?, ?, ?, ?, ?)')
+          .bind(user.id, 'pending', brokerage, license, phone, now, now).run();
+      } catch (e) {
+        // Column missing: run migrations/0008_agent_terms.sql. Keep working meanwhile.
+        if (!/terms_accepted_at/.test(String(e && e.message))) throw e;
+        await env.DB.prepare('INSERT INTO agent_accounts (user_id, status, brokerage, license, phone, created_at) VALUES (?, ?, ?, ?, ?, ?)')
+          .bind(user.id, 'pending', brokerage, license, phone, now).run();
+      }
       if (env.LEAD_NOTIFY_EMAIL) waitUntil(sendEmail(env, { to: env.LEAD_NOTIFY_EMAIL, subject: 'New agent application', text: `${user.name} (${brokerage}, license ${license}) applied. Review it in the agent dashboard.` }));
       return json({ ok: true });
     }

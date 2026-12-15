@@ -30,7 +30,7 @@ r = await post('/api/auth/signup', { name: 'T', email, password: pw, terms: true
 
 // --- session
 r = await fetch(BASE + '/api/auth/me', { headers: { cookie } }); ok((await r.json()).user?.email === email, 'session works');
-r = await fetch(BASE + '/api/auth/me', { headers: { cookie: 'hh_session=' + '0'.repeat(64) } }); ok((await r.json()).user === null, 'forged session token rejected');
+r = await fetch(BASE + '/api/auth/me', { headers: { cookie: '__Host-hh_session=' + '0'.repeat(64) } }); ok((await r.json()).user === null, 'forged session token rejected');
 r = await fetch(BASE + '/api/account/saved'); ok(r.status === 401, 'saved homes need sign-in', r.status);
 r = await post('/api/account/saved', { ids: ['a'] }, { method: 'PUT', cookie, origin: 'https://evil.example' }); ok(r.status === 403, 'saved homes blocks cross-site write', r.status);
 r = await post('/api/account/saved', { ids: ["x'); DROP TABLE users;--", 'ok-1'] }, { method: 'PUT', cookie }); ok(r.status === 200, 'saved homes accepts odd text safely', r.status);

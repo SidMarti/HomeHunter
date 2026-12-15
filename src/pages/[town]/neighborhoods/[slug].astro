@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import Disclaimer from '../../../components/Disclaimer.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import LeadForm from '../../../components/LeadForm.astro';
 import towns from '../../../data/towns.json';
@@ -61,4 +62,5 @@ const schema = {
       <LeadForm intent="neighborhood-inquiry" town={town.slug} neighborhood={hood.slug} heading={`Ask about ${hood.name}`} />
     </div>
   </section>
+  <div class="page-container"><Disclaimer kind="schools" /></div>
 </Base>

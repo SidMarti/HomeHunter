@@ -16,7 +16,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
     (function () {
       var root = document.getElementById('ag-root');
       var STATUS = [['new', 'New'], ['contacted', 'Contacted'], ['appointment', 'Appointment set'], ['under_contract', 'Under contract'], ['closed', 'Closed'], ['lost', 'Lost']];
-      var ERR = { already_applied: 'You already applied.', invalid: 'Please check the fields and try again.', too_many_requests: 'Too many tries. Please wait a few minutes.', no_sharing_consent: 'This person did not agree to share their information with independent agents, so it cannot be assigned.', agent_not_approved: 'That agent is not approved.', not_migrated: 'The database needs the agent update first.', forbidden: 'Not allowed.', unknown_profile: 'Unknown profile.' };
+      var ERR = { already_applied: 'You already applied.', invalid: 'Please check the fields and try again.', terms_required: 'Please agree to the agent terms.', too_many_requests: 'Too many tries. Please wait a few minutes.', no_sharing_consent: 'This person did not agree to share their information with independent agents, so it cannot be assigned.', agent_not_approved: 'That agent is not approved.', not_migrated: 'The database needs the agent update first.', forbidden: 'Not allowed.', unknown_profile: 'Unknown profile.' };
       // Everything from the server is added as text, never as HTML.
       function el(tag, attrs, kids) {
         var n = document.createElement(tag);
@@ -128,12 +128,13 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
           el('label', { text: 'Brokerage' }, [el('input', { name: 'brokerage', type: 'text', maxlength: '120', required: '' })]),
           el('label', { text: 'NC real estate license number' }, [el('input', { name: 'license', type: 'text', maxlength: '12', required: '' })]),
           el('label', { text: 'Phone (optional)' }, [el('input', { name: 'phone', type: 'tel', maxlength: '40' })]),
+          el('label', { class: 'consent-row', style: 'display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.92rem' }, [el('input', { name: 'terms', type: 'checkbox', style: 'width:20px;height:20px;min-width:20px;margin-top:2px' }), el('span', {}, [document.createTextNode('I hold an active NC real estate license, work under a broker-in-charge, and agree to the '), el('a', { href: '/agent-terms/', target: '_blank', rel: 'noopener', text: 'agent terms' }), document.createTextNode('.')])]),
           el('button', { type: 'submit', class: 'btn btn-primary', text: 'Send application' }),
           el('p', { class: 'msg' })]);
         f.addEventListener('submit', function (e) {
           e.preventDefault();
           var fd = new FormData(f), msg = f.querySelector('.msg');
-          api('/api/agent/apply', { brokerage: fd.get('brokerage'), license: fd.get('license'), phone: fd.get('phone') }).then(function (r) {
+          api('/api/agent/apply', { brokerage: fd.get('brokerage'), license: fd.get('license'), phone: fd.get('phone'), terms: fd.get('terms') === 'on' }).then(function (r) {
             if (r.ok) load(); else flash(msg, ERR[r.d.error] || 'Something went wrong.', false);
           });
         });

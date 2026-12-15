@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import guides from '../../data/guides.json';
 ---
@@ -29,4 +30,5 @@ import guides from '../../data/guides.json';
       </div>
     </div>
   </section>
+  <div class="page-container"><Disclaimer kind="advice" /></div>
 </Base>

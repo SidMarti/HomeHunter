@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Disclaimer from '../components/Disclaimer.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import LeadForm from '../components/LeadForm.astro';
 import site from '../data/site.json';
@@ -69,4 +70,5 @@ const loans = [
       <p style="text-align:center;margin-top:1rem;color:rgba(255,255,255,.8)">We encourage you to compare more than one lender. Asking here does not obligate you to use anyone.</p>
     </div>
   </section>
+  <div class="page-container"><Disclaimer kind="advice" /></div>
 </Base>

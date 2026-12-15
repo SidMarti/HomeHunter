@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import site from '../../data/site.json';
@@ -173,4 +174,5 @@ const facts: [string, string][] = l.record
       window.addEventListener('hh:saved-changed', function () { setTimeout(load, 400); });
     })();
   </script>
+  <div class="page-container"><Disclaimer kind="data" /></div>
 </Base>

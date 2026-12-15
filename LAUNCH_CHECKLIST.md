@@ -146,3 +146,9 @@ Known and accepted for now (worth a professional look before launch):
 - [ ] The session cookie could use the stricter `__Host-` name prefix. Small change; do it before launch so nobody has to sign in twice later.
 - [ ] No check against known-breached passwords at sign-up.
 - [ ] Sign-up reveals whether an email already has an account (needed for a clear message). The sign-up limit makes bulk checking slow.
+
+## More tools (rent vs buy, recent sales)
+- [x] `/tools/rent-vs-buy/`: month-by-month own vs rent cost, break-even year. Estimates only; all inputs editable. Have the BIC glance at the disclaimer wording.
+- [x] `/tools/sold-comps/`: closest sold homes by size, ZIP and age, from `/listings.json`. Today it uses the Wake County sample (no beds/baths/condition), and says so. Revisit once the MLS feed is on (add beds, baths, and attribution on any MLS rows).
+- [ ] Sold-comps output is a rough range, not an opinion of value. Confirm wording with the BIC before launch.
+- Closing-cost estimator skipped on purpose: `/tools/cash-to-close/` already covers it.

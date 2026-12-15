@@ -13,6 +13,11 @@ const schema = {
   parentOrganization: { '@type': 'Organization', name: site.brokerage },
   areaServed: towns.map((t) => ({ '@type': 'City', name: `${t.name}, NC` })),
 };
+const leadExtras = [
+  { name: 'goal', label: 'I want to', options: ['Buy a home', 'Sell a home', 'Buy and sell'] },
+  { name: 'area', label: 'Area', options: ['Cary', 'Apex', 'Raleigh', 'Elsewhere in the Triangle'] },
+  { name: 'language', label: 'Preferred language', options: ['English', 'Spanish', 'Chinese (Mandarin)', 'Hindi', 'Telugu', 'Korean', 'Vietnamese', 'Arabic', 'Other'] },
+];
 ---
 <Base title={site.brand} description="Neighborhood guides, new-construction coverage and local market reports for Cary, Apex and Raleigh, NC." schema={schema}>
   <section class="hv-hero">
@@ -76,13 +81,19 @@ const schema = {
     </div>
   </section>
 
-  <section class="page-section dark-bg">
-    <div class="page-container">
-      <div class="section-header">
+  <section class="page-section dark-bg hv-lead">
+    <div class="hv-wrap hv-lead-grid">
+      <div class="hv-lead-copy">
         <p class="eyebrow section-eyebrow">Talk to a Local Agent</p>
         <h2 class="section-title" style="color:#fff">Tell us what you are looking for</h2>
+        <p class="hv-lead-lede">Share a few details and a licensed agent for your area will reach out. Talking to an agent costs you nothing, and you never have to sign with anyone.</p>
+        <ul class="hv-lead-points">
+          <li><b>Your language.</b> Choose the language you want to speak and we will look for an agent who speaks it.</li>
+          <li><b>Your area.</b> Cary, Apex, Raleigh or elsewhere in the Triangle.</li>
+          <li><b>Your pace.</b> Just exploring is fine. Nobody is going to pressure you.</li>
+        </ul>
       </div>
-      <LeadForm intent="general" heading="Get in touch" button="Send My Request" />
+      <LeadForm intent="general" extras={leadExtras} consentKey="sharing" heading="Get in touch" button="Send My Request" />
     </div>
   </section>
 </Base>

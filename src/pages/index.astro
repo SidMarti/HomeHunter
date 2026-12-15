@@ -13,11 +13,6 @@ const schema = {
   parentOrganization: { '@type': 'Organization', name: site.brokerage },
   areaServed: towns.map((t) => ({ '@type': 'City', name: `${t.name}, NC` })),
 };
-const leadExtras = [
-  { name: 'goal', label: 'I want to', options: ['Buy a home', 'Sell a home', 'Buy and sell'] },
-  { name: 'area', label: 'Area', options: ['Cary', 'Apex', 'Raleigh', 'Elsewhere in the Triangle'] },
-  { name: 'language', label: 'Preferred language', options: ['English', 'Spanish', 'Chinese (Mandarin)', 'Hindi', 'Telugu', 'Korean', 'Vietnamese', 'Arabic', 'Other'] },
-];
 ---
 <Base title={site.brand} description="Neighborhood guides, new-construction coverage and local market reports for Cary, Apex and Raleigh, NC." schema={schema}>
   <section class="hv-hero">
@@ -93,7 +88,7 @@ const leadExtras = [
           <li><b>Your pace.</b> Just exploring is fine. Nobody is going to pressure you.</li>
         </ul>
       </div>
-      <LeadForm intent="general" extras={leadExtras} consentKey="sharing" heading="Get in touch" button="Send My Request" />
+      <LeadForm agentForm intent="general" heading="Get in touch" button="Send My Request" />
     </div>
   </section>
 </Base>

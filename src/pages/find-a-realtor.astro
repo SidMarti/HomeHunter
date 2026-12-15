@@ -6,9 +6,6 @@ import site from '../data/site.json';
 
 const tel = site.phone.replace(/\D/g, '');
 const extras = [
-  { name: 'goal', label: 'I want to', options: ['Buy a home', 'Sell a home', 'Buy and sell'] },
-  { name: 'area', label: 'Area', options: ['Cary', 'Apex', 'Raleigh', 'Elsewhere in the Triangle'] },
-  { name: 'language', label: 'Language you prefer to speak with your agent', options: ['English', 'Spanish', 'Chinese (Mandarin)', 'Hindi', 'Telugu', 'Korean', 'Vietnamese', 'Arabic', 'Other'] },
   { name: 'timeline', label: 'Timeline', options: ['As soon as possible', 'Within 3 months', '3 to 6 months', '6+ months', 'Just exploring'] },
 ];
 ---
@@ -42,7 +39,7 @@ const extras = [
         <p class="eyebrow section-eyebrow">Get Matched</p>
         <h2 class="section-title" style="color:#fff">Request a local realtor</h2>
       </div>
-      <LeadForm intent="realtor-match" extras={extras} consentKey="sharing" heading="Tell us about your move" button="Find My Realtor" />
+      <LeadForm agentForm intent="realtor-match" extras={extras} consentKey="sharing" heading="Tell us about your move" button="Find My Realtor" />
       {tel.length >= 10 && <p style="text-align:center;margin-top:1.5rem;color:rgba(255,255,255,.8)">Prefer to talk? Call <a href={`tel:+1${tel}`} style="color:#fff;text-decoration:underline">{site.phone}</a>.</p>}
     </div>
   </section>

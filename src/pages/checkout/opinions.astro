@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import site from '../../data/site.json';
+---
+<Base title="Checkout: 3 Opinions of Value" description="Request three local agents' opinions of value for your home.">
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'What is your home worth?', href: '/tools/sold-comps/' }, { name: 'Checkout' }]} />
+  <section class="page-hero section-pad-sm">
+    <div class="container"><p class="eyebrow">Checkout</p><h1>Get 3 opinions of value</h1><p class="lead-dark">Tell us about your home. Three local agents will each send you their opinion of value.</p></div>
+  </section>
+  <section class="page-section">
+    <div class="page-container co">
+      <p class="hh-pending">Placeholder page. Payment is not connected and no one is charged. The broker-in-charge at {site.brokerage} and an NC real estate attorney must approve who is paid, how agents are chosen, the refund terms and the wording before this goes live. Submitting sends a free request for now.</p>
+      <div class="co-grid">
+        <div class="co-main">
+          <div class="co-step"><span class="co-num">1</span><h2>Your details</h2></div>
+          <LeadForm intent="home-value-paid" askAddress heading="Where should we send your opinions?" button="Submit request (no charge yet)" />
+
+          <div class="co-step"><span class="co-num">2</span><h2>Payment</h2></div>
+          <div class="co-pay" role="note">
+            <b>Payment goes here</b>
+            <p>A secure, hosted payment page from a payment provider will open at this step. House Hunter will never ask you to type card numbers on our own pages. Provider, receipts and refund terms are still to be decided.</p>
+            <button type="button" class="hv-btn" disabled>Pay $100 (not live)</button>
+          </div>
+
+          <div class="co-step"><span class="co-num">3</span><h2>Terms</h2></div>
+          <div class="co-terms" role="note">
+            <p>Placeholder for the terms of this service: what you receive, when, how agents are chosen, and the refund policy. These are written with the broker-in-charge and an NC real estate attorney.</p>
+          </div>
+        </div>
+
+        <aside class="co-summary" aria-label="Order summary">
+          <h2>Order summary</h2>
+          <div class="co-line"><span>3 opinions of value from local agents</span><b>$100</b></div>
+          <div class="co-line co-total"><span>Total</span><b>$100</b></div>
+          <p class="co-draft">Placeholder price. Nothing is charged today.</p>
+          <ul class="check-list">
+            <li>Three licensed agents who work in your town</li>
+            <li>A written opinion from each</li>
+            <li>No obligation to hire anyone</li>
+          </ul>
+          <p class="co-fine">An opinion of value is not an appraisal. Read the NC Real Estate Commission's <a href="https://www.ncrec.gov/" rel="noopener" target="_blank">Working with Real Estate Agents</a> brochure before you talk to any agent.</p>
+        </aside>
+      </div>
+      <Disclaimer kind="advice" />
+    </div>
+  </section>
+</Base>

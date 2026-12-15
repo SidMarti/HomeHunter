@@ -7,9 +7,14 @@ const isRecords = site.dataset === 'records';
 ---
 <Base title="What Is Your Home Worth?" description="See what similar homes really sold for in Cary, Apex and Raleigh, then get three local agents' opinions of value.">
   <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'What is your home worth?' }]} />
-  <section class="page-hero section-pad-sm">
-    <div class="container"><p class="eyebrow">Home value</p><h1>What is your home worth?</h1>
-      <p class="lead-dark">Start with what similar homes really sold for. Then get three local agents to give you their opinion of value.</p></div>
+  <section class="page-hero vc-hero">
+    <div class="vc-hero-inner">
+      <div>
+        <p class="eyebrow">Home value</p>
+        <h1>What is your home worth?</h1>
+        <p class="lead-dark">Start with what similar homes really sold for. Then get three local agents to give you their opinion of value.</p>
+      </div>
+    </div>
   </section>
   <section class="page-section">
     <div class="page-container vc">
@@ -73,9 +78,9 @@ const isRecords = site.dataset === 'records';
           <li>Each result links to its record. Check the sale date, because prices move.</li>
         </ul>
       </div>
+      <Disclaimer kind="estimate" />
     </div>
   </section>
-  <div class="page-container"><Disclaimer kind="estimate" /></div>
   <script>
     import { loadListings } from '../../lib/loadListings.js';
     const $ = (id) => document.getElementById(id);

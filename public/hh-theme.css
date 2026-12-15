@@ -805,3 +805,25 @@ form.contact-form-card:not(.lead-form)>label,form.hv-authform>label{display:flex
 .co-fine{font-size:.8rem;color:var(--ink-600);margin:12px 0 0}
 @media(max-width:900px){.co-grid{grid-template-columns:1fr}.co-summary{position:static;order:-1}}
 .lead-form--agent label:has([name=address]){grid-column:1/-1}
+
+/* Home value page polish: spacing, alignment, sticky form */
+.page-section:has(.vc){padding-block:2.4rem 2.6rem}
+.vc-grid{gap:28px 32px}
+.vc-form{position:sticky;top:128px;gap:14px}
+.vc-form h2{margin:0 0 6px}
+.vc-range{padding:28px 24px}
+.vc-stats{margin-top:14px;gap:14px}
+.vc-list{margin-top:10px}
+.vc-gap{margin-top:18px}
+.vc-offer{margin-top:36px}
+.vc-careful{margin-top:24px;margin-bottom:0}
+.vc .disclaimer,.vc>[class*=disclaimer],.vc .hh-disclaimer{margin:24px 0 0;max-width:none}
+@media(max-width:900px){.vc-form{position:static}.page-section:has(.vc){padding-block:1.6rem 2rem}}
+@media(max-width:700px){.vc-range{padding:22px 16px}.vc-stats{gap:10px}.vc-offer{padding:18px 16px}.vc-steps li{padding:12px 14px 12px 56px}.vc-buy{gap:14px}.vc-price{font-size:2rem}.vc-careful{margin-top:20px}}
+
+/* Home value hero: aligned with the page content */
+.vc-hero{padding:0!important}
+.vc-hero-inner{width:min(1120px,calc(100% - 40px));margin:0 auto;padding:clamp(1.6rem,3.5vw,2.6rem) 0}
+.vc-hero h1{margin:4px 0 8px;font-size:clamp(1.8rem,3.6vw,2.5rem)}
+.vc-hero .lead-dark{margin:0;max-width:560px}
+@media(max-width:700px){.vc-hero-inner{width:calc(100% - 32px);padding:1.3rem 0 1.4rem}}

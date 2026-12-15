@@ -646,3 +646,14 @@ body{top:0!important}
 .hv-startkicker,.hero-eyebrow,.eyebrow{color:var(--warm)}
 .hv-lead .eyebrow,.hv-hero .eyebrow,.page-hero .eyebrow{color:#f0c978!important}
 .hv-hero p.hv-sub{color:rgba(255,255,255,.92)}
+/* Footer: thinner */
+.hf{padding:30px 0 14px;font-size:.9rem}
+.hf-top{padding-bottom:20px;gap:40px}
+.hf-logo{font-size:1.3rem;margin-bottom:6px}
+.hf-tag{margin-bottom:8px;font-size:.88rem}
+.hf-col summary{margin-bottom:8px}
+.hf-col ul{gap:5px}
+.hf-legal{max-width:none;padding:14px 0 4px;gap:5px}
+.hf-legal p{font-size:.72rem;line-height:1.5}
+.hf-bottom{margin-top:6px;padding-top:12px;font-size:.8rem}
+@media(max-width:768px){.hf{padding:22px 0 14px}.hf-col summary{padding:12px 0}}

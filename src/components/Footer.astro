@@ -15,9 +15,7 @@ const cols = [
     { name: 'Learn: Guides', href: '/learn/' },
     { name: 'Glossary', href: '/glossary/' },
   ] },
-  { title: 'Search and tools', links: [
-    { name: 'Search Homes', href: '/homes/' },
-    { name: 'New Construction', href: '/new-construction/' },
+  { title: 'Tools', links: [
     { name: 'Payment Calculator', href: '/tools/mortgage-calculator/' },
     { name: 'Cash to Close', href: '/tools/cash-to-close/' },
     { name: 'Seller Net Estimator', href: '/tools/seller-net/' },
@@ -32,7 +30,9 @@ const cols = [
     { name: 'For Agents', href: '/for-agents/' },
     { name: 'How We Work', href: '/how-we-work/' },
   ] },
-  { title: 'Areas', links: [
+  { title: 'Homes and areas', links: [
+    { name: 'Search Homes', href: '/homes/' },
+    { name: 'New Construction', href: '/new-construction/' },
     ...towns.map((t) => ({ name: `${t.name}, NC`, href: `/${t.slug}/` })),
     { name: 'All neighborhoods', href: '/neighborhoods/' },
   ] },

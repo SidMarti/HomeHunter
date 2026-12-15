@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Disclaimer from '../components/Disclaimer.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { glossary, REVIEWED } from '../data/pathways.js';
 import { glossarySet } from '../lib/seo.js';
@@ -10,4 +11,5 @@ import { glossarySet } from '../lib/seo.js';
   <section class="page-section"><div class="hv-article hv-article-narrow"><dl class="hv-gloss">
     {glossary.map(([t, d]) => <div id={t.toLowerCase().replace(/[^a-z0-9]+/g, '-')}><dt>{t}</dt><dd>{d}</dd></div>)}
   </dl></div></section>
+  <div class="page-container"><Disclaimer kind="advice" /></div>
 </Base>

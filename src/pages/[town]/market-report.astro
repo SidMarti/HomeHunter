@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import towns from '../../data/towns.json';
@@ -46,4 +47,5 @@ const medOverAssessed = median(sales.filter((r) => r.assessedAtSale).map((r) => 
       <LeadForm intent="market-report" town={town.slug} heading={`Monthly ${town.name} report`} button="Subscribe" />
     </div>
   </section>
+  <div class="page-container"><Disclaimer kind="data" /></div>
 </Base>

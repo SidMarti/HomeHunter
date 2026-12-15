@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import LeadForm from '../../components/LeadForm.astro';
 ---
@@ -18,4 +19,5 @@ import LeadForm from '../../components/LeadForm.astro';
       <LeadForm intent="school-lookup" heading="Get notified when it launches" button="Notify Me" />
     </div>
   </section>
+  <div class="page-container"><Disclaimer kind="schools" /></div>
 </Base>

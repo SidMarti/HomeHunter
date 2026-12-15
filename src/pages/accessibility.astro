@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import site from '../data/site.json';
+const tel = site.phone.replace(/\D/g, '');
+---
+<Base title="Accessibility Statement" description="How we work to make House Hunter usable by everyone, and how to get help.">
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Accessibility' }]} />
+  <section class="page-hero section-pad-sm"><div class="container"><p class="eyebrow">Legal</p><h1>Accessibility statement</h1></div></section>
+  <section class="page-section">
+    <div class="page-container hh-prose" style="max-width:760px">
+      <p class="hh-pending">Draft wording. Have an attorney review it before launch.</p>
+      <p>We want everyone to be able to use {site.brand}, including people who use screen readers, keyboards, voice control, zoom or other assistive tools. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1 Level AA.</p>
+      <h2>What we do</h2>
+      <ul class="check-list">
+        <li>We test pages with automated accessibility checks and keyboard navigation, on desktop and phone sizes.</li>
+        <li>We keep text readable, labels on every form field, and clear focus outlines.</li>
+        <li>We check new pages and changes before they go live.</li>
+      </ul>
+      <h2>Known limits</h2>
+      <p>Some maps are hard to use without a mouse, so every home also appears in a list. Automatic translations are not checked by a person. Photos are marked as sample photos where they are not of the actual home.</p>
+      <h2>Need help or found a problem?</h2>
+      <p>Tell us what you were trying to do and we will help you do it another way, and we will work to fix the problem. {tel.length >= 10 ? <>Call <a href={`tel:+1${tel}`}>{site.phone}</a>.</> : null} You can also use any form on the site and write "accessibility" in your message.</p>
+    </div>
+  </section>
+</Base>

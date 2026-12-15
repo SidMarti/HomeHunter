@@ -183,3 +183,15 @@ Known and accepted for now (worth a professional look before launch):
 - Phase 2 (later): properly translated and reviewed Spanish pages for the main pages and guides (better quality and better for Google search than machine translation). Then Chinese and Hindi/Telugu if there is demand.
 - The AI helper now answers in the language the person writes in.
 - Add a "Languages you speak" field to the agent application, so admin can verify against the profile.
+
+## Legal and compliance (must finish before launch)
+- [ ] BIC at Choice Residential signs off on the "House Hunter" marketing name and on firm-name prominence. NCREC's "no click" rule may require the firm name near the top of each page, not only the footer. (Header change needs screenshots first.)
+- [ ] NC real estate attorney reviews: lead-sale company, sponsored placement fees, agent terms, consent wording (TCPA/Do Not Call), terms of use, privacy page, fair housing page, accessibility page, guides.
+- [ ] Decide consent record retention (4+ years suggested).
+- [ ] Write a breach-response plan (G.S. 75-65: notify affected people and the NC Attorney General).
+- [ ] Confirm Wake County data terms and Doorify/MLS display rules.
+- [ ] Set an agent profile review policy (no protected-class language).
+- [ ] Fill every `FILL IN` value in `src/data/site.json` and the security contact in `public/.well-known/security.txt`.
+- [ ] Run migration `0008_agent_terms.sql`.
+- [ ] Optional: Equal Housing Opportunity logo.
+- [ ] Run `npm run build && npm run test:compliance` before every launch.

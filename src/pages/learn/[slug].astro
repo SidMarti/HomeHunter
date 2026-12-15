@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import guides from '../../data/guides.json';
@@ -28,4 +29,5 @@ const { g } = Astro.props;
       <LeadForm intent="learn-question" heading="Have a question about this?" button="Ask a local agent" />
     </div>
   </section>
+  <div class="page-container"><Disclaimer kind="advice" /></div>
 </Base>

@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import LeadForm from '../../components/LeadForm.astro';
 ---
@@ -13,4 +14,5 @@ import LeadForm from '../../components/LeadForm.astro';
       <LeadForm intent="home-value" askAddress heading="Request a home value" button="Request My Value" />
     </div>
   </section>
+  <div class="page-container"><Disclaimer kind="estimate" /></div>
 </Base>

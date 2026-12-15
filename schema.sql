@@ -78,6 +78,7 @@ CREATE TABLE IF NOT EXISTS agent_accounts (
   phone TEXT,
   agent_slug TEXT,
   created_at TEXT NOT NULL,
-  reviewed_at TEXT
+  reviewed_at TEXT,
+  terms_accepted_at TEXT
 );
 -- (existing databases: run migrations/0007_agents.sql to add the lead assignment columns)

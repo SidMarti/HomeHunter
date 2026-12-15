@@ -1,4 +1,5 @@
 ---
+import Disclaimer from './Disclaimer.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import LeadForm from './LeadForm.astro';
 import { REVIEWED, sources } from '../data/pathways.js';
@@ -37,6 +38,7 @@ const next = path.steps[index + 1];
       <h2>Your checklist</h2>
       <ul class="hv-checks">{step.checklist.map((t: string) => <li><label><input type="checkbox" /> <span>{t}</span></label></li>)}</ul>
       <p><a class="btn btn-primary" href={step.tool.href}>{step.tool.label}</a></p>
+      <Disclaimer kind="advice" />
       {step.sources.length > 0 && (
         <div class="hv-sources">
           <h3>Sources</h3>

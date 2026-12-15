@@ -1,13 +1,28 @@
 ---
 import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import site from '../data/site.json';
 ---
-<Base title="Fair Housing Statement">
+<Base title="Fair Housing Statement" description="Our commitment to equal housing opportunity, how we avoid steering, and how to report housing discrimination.">
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Fair housing' }]} />
   <section class="page-hero section-pad-sm"><div class="container"><p class="eyebrow">Legal</p><h1>Fair housing statement</h1></div></section>
   <section class="page-section">
-    <div class="page-container hh-prose">
-      <p class="hh-pending">Template text. Have your broker review before launch.</p>
-      <p>{site.brokerage} and {site.brand} support equal housing opportunity. We do not discriminate on the basis of race, color, religion, sex, handicap, familial status, national origin, or any other characteristic protected by federal, state or local law.</p>
+    <div class="page-container hh-prose" style="max-width:760px">
+      <p class="hh-pending">Draft wording. Have your broker-in-charge or an attorney review it before launch.</p>
+      <h2>Equal housing opportunity</h2>
+      <p>{site.brokerage} and {site.brand} support equal housing opportunity. We do not discriminate against anyone in the sale, rental or financing of housing because of race, color, religion, sex (including sexual orientation and gender identity), disability (handicap), familial status or national origin, or any other characteristic protected by federal, North Carolina or local law.</p>
+      <h2>How we apply it on this site</h2>
+      <ul class="check-list">
+        <li>Search filters cover price, town, home type and home features only. We never filter or sort by who lives in an area.</li>
+        <li>We do not describe neighborhoods or schools by who lives there, and we do not steer people toward or away from an area. Where school or area information appears, it points to official sources.</li>
+        <li>Our AI helper is told not to describe neighborhoods by the people who live there, not to recommend areas based on a person's background or family, and to send those questions to official sources.</li>
+        <li>You may ask for an agent who speaks your language. That is your choice. We do not guess a person's language or background, and every agent we list agrees to serve all clients equally.</li>
+        <li>Homes and ads on this site follow fair housing advertising rules. We do not use targeting or audience tools that sort people by protected characteristics.</li>
+      </ul>
+      <h2>If you think you were treated unfairly</h2>
+      <p>You can file a complaint with the U.S. Department of Housing and Urban Development at <a href="https://www.hud.gov/fairhousing" rel="noopener" target="_blank">hud.gov/fairhousing</a> or by calling 1-800-669-9777. You can also contact the North Carolina Human Relations Commission. Complaints generally must be filed within one year of the incident under the federal Fair Housing Act.</p>
+      <p>If something on this site looks wrong to you, please tell us so we can fix it. Our contact details are in the footer.</p>
+      <p><a href="/accessibility/">Accessibility statement</a></p>
     </div>
   </section>
 </Base>

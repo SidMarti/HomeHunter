@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Disclaimer from '../../components/Disclaimer.astro';
 ---
 <Base title="Seller Net Proceeds Estimator" description="Estimate what you keep when you sell a North Carolina home.">
   <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Seller net estimator' }]} />
@@ -27,6 +28,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
       </div>
     </div>
   </section>
+  <div class="page-container"><Disclaimer kind="estimate" /></div>
   <script is:inline>
     (function () {
       var $ = function (id) { return document.getElementById(id); };

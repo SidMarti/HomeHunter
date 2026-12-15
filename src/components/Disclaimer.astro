@@ -1,0 +1,17 @@
+---
+// One place for the standard "this is not advice" wording, so every page says it the same way.
+//   kind="advice"   guides and explainers
+//   kind="estimate" calculators and value tools
+//   kind="data"     sold-home and market numbers
+//   kind="schools"  school and neighborhood information
+import site from '../data/site.json';
+interface Props { kind?: 'advice' | 'estimate' | 'data' | 'schools' }
+const { kind = 'advice' } = Astro.props;
+const text: Record<string, string> = {
+  advice: `General information only. It is not legal, tax, lending or financial advice, and it does not create an agent-client relationship with ${site.brokerage} or anyone else. Laws, rates and fees change. Check with a licensed professional about your situation.`,
+  estimate: `Estimates only, based on the numbers you enter and simple assumptions. Not a loan offer, a Loan Estimate, an appraisal or an opinion of value. ${site.brand} is not a lender. Your real costs will differ.`,
+  data: `Numbers come from public records and can be incomplete, late or wrong. They show past sales, not what a home is worth today. Always confirm details with the source before you rely on them.`,
+  schools: `School and area information changes and is not a promise about any home. Confirm school assignments with the school district and visit the area yourself. We do not rate or rank neighborhoods or schools.`,
+};
+---
+<p class="hh-disclaimer"><strong>Please note.</strong> {text[kind]}</p>

@@ -708,3 +708,40 @@ form.contact-form-card:not(.lead-form)>label,form.hv-authform>label{display:flex
   .hv-btn,.yp-btn,.btn,.lead-form button[type=submit]{min-height:46px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
   .hf-col a{display:inline-flex;align-items:center;min-height:36px}
 }
+
+/* ===== Mobile pass: compact, modern phone layout ===== */
+@media(max-width:700px){
+  /* tighter vertical rhythm */
+  .page-section{padding:2.1rem 0}
+  .page-hero-inner{padding-block:1.6rem 1.8rem!important}
+  .page-hero h1{font-size:1.75rem}
+  .page-hero .lead-dark,.page-hero p{font-size:1rem;line-height:1.5}
+  .hv-section{padding:32px 0 4px}
+  .page-section h2,.hv-section h2{font-size:1.45rem;line-height:1.2}
+  .hv-lead{padding:32px 0}
+  .hv-hero{padding-block:34px 30px!important}
+  .page-hero{padding-bottom:0!important}
+  .hv-lead-grid{gap:20px}
+  /* chat button: small, sits above the bottom bar */
+  .hh-chat{right:12px;bottom:calc(68px + env(safe-area-inset-bottom))}
+  .hh-chat-open{padding:0;width:46px;height:46px;justify-content:center;box-shadow:0 4px 14px rgba(20,27,52,.28)}
+  .hh-chat-open svg{width:21px;height:21px}
+  /* search: one compact scrolling row of filters */
+  .hh-search .hh-filters{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:10px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .hh-search .hh-filters::-webkit-scrollbar{display:none}
+  .hh-search .hh-filters>*{flex:0 0 auto}
+  .hh-search .hh-filters input[type=search]{grid-column:auto;flex:0 0 76vw;width:76vw;min-width:0;height:44px}
+  .hh-search .hh-filters select{height:44px;min-width:0}
+  .hh-search .hh-morebtn{height:44px;white-space:nowrap}
+  /* forms: pair short fields */
+  .lead-form--agent{gap:12px 10px}
+  form.contact-form-card{padding:18px}
+  /* cards tighter */
+  .hv-cards .hv-card,.location-card{padding:18px}
+  .hf{padding:20px 0 12px}
+}
+@media(max-width:700px){
+  .lead-form--agent{grid-template-columns:1fr 1fr}
+  .lead-form--agent>label:nth-of-type(1),.lead-form--agent>label:nth-of-type(2),.lead-form--agent>label:nth-of-type(3),
+  .lead-form--agent>.consent,.lead-form--agent>button,.lead-form--agent>.msg,.lead-form--agent>.form-note{grid-column:1/-1}
+}

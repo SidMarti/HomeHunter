@@ -6,6 +6,10 @@ Anything marked **ASK** is something Claude should raise with Sid again before l
 ## BLOCKER before go-live: real data in "Homes for sale in your area"
 - [ ] The home page section "Homes for sale in your area" currently shows Wake County SOLD records (dev only, site is noindex). Before launch, connect the Spark/Doorify MLS feed so it shows real active listings with broker attribution and the IDX disclaimer. Do not launch with sold homes under a "for sale" heading. Check the "Trending" wording against real view and save data at the same time.
 
+## Paid "3 opinions of value for $100" (NOT built, needs BIC and attorney first)
+- [ ] The "What is your home worth?" page at `/tools/sold-comps/` shows the median price from recent sales plus a DRAFT "3 opinions of value for $100" section. The price is a placeholder and no payment is taken; the button sends a free request. Remove the draft banner only after approval. Do not take payment or advertise the price publicly until approved.
+- [ ] Questions for the BIC and an NC real estate attorney: who is paid and by whom (agents at other brokerages, Choice Residential, or the lead-sale company); whether a non-licensed company can collect a fee for matching a consumer with licensees (NC bars paying unlicensed people for referrals; see `COMPLIANCE.md` items 6 and 13); NC rules on a broker charging for a CMA or broker price opinion and the required wording; whether the agents may charge at all or must do it free to win the listing; refunds, no-shows and what the consumer receives; sales tax; how the agents are chosen and rotated (no steering); consent and the NCREC brochure at the point of matching.
+
 ## Email (don't forget this one)
 - [ ] **ASK: choose and buy the email domain.** Placeholder: `emailDomain` in `src/data/site.json` (currently unset).
 - [ ] Create the Resend account and verify the domain (add its DNS records in Cloudflare).

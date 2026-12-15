@@ -5,38 +5,73 @@ import Disclaimer from '../../components/Disclaimer.astro';
 import site from '../../data/site.json';
 const isRecords = site.dataset === 'records';
 ---
-<Base title="Recent Sales Near You (Sold Comps)" description="Find recently sold homes similar to yours in Cary, Apex and Raleigh and see the price range they point to.">
-  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Recent sales near you' }]} />
+<Base title="What Is Your Home Worth?" description="See what similar homes really sold for in Cary, Apex and Raleigh, then get three local agents' opinions of value.">
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'What is your home worth?' }]} />
   <section class="page-hero section-pad-sm">
-    <div class="container"><p class="eyebrow">Tools</p><h1>Recent sales near you</h1>
-      <p class="lead-dark">Sellers and buyers price a home by looking at similar homes that sold. Pick a town and describe the home. We show the closest sales and the range they point to.</p></div>
+    <div class="container"><p class="eyebrow">Home value</p><h1>What is your home worth?</h1>
+      <p class="lead-dark">Start with what similar homes really sold for. Then get three local agents to give you their opinion of value.</p></div>
   </section>
   <section class="page-section">
-    <div class="page-container hh-calc">
-      <form class="contact-form contact-form-card" id="comps" onsubmit="return false">
-        <label for="c-town">Town
-          <select id="c-town"><option value="cary-nc">Cary</option><option value="apex-nc">Apex</option><option value="raleigh-nc">Raleigh</option><option value="">Any of the three</option></select></label>
-        <label for="c-sqft">Living area (sq ft)<input type="number" id="c-sqft" value="2200" min="300" step="50" /></label>
-        <label for="c-year">Year built (optional)<input type="number" id="c-year" placeholder="e.g. 1998" min="1800" max="2100" /></label>
-        <label for="c-zip">ZIP code (optional)<input type="text" id="c-zip" placeholder="e.g. 27511" inputmode="numeric" maxlength="5" /></label>
-        <p class="hh-hint" style="font-size:.9rem;opacity:.8">Homes within about 25% of your size come first, then we rank by ZIP code and age.</p>
-      </form>
-      <div>
-        <div class="hh-calc-results">
-          <div class="stat-card" style="grid-column:1/-1"><div class="stat-value" id="c-range">&mdash;</div><div class="stat-label" id="c-sub">Loading recent sales&hellip;</div></div>
-          <div class="stat-card"><div class="stat-value" id="c-med">&mdash;</div><div class="stat-label">Median price of closest sales</div></div>
-          <div class="stat-card"><div class="stat-value" id="c-ppsf">&mdash;</div><div class="stat-label">Median price per sq ft</div></div>
+    <div class="page-container vc">
+      <div class="vc-grid">
+        <form class="contact-form contact-form-card vc-form" id="comps" onsubmit="return false">
+          <h2>Describe your home</h2>
+          <label for="c-town">Town
+            <select id="c-town"><option value="cary-nc">Cary</option><option value="apex-nc">Apex</option><option value="raleigh-nc">Raleigh</option><option value="">Any of the three</option></select></label>
+          <label for="c-sqft">Living area (sq ft)<input type="number" id="c-sqft" value="2200" min="300" step="50" /></label>
+          <div class="vc-pair">
+            <label for="c-year">Year built <span class="vc-opt">optional</span><input type="number" id="c-year" placeholder="e.g. 1998" min="1800" max="2100" /></label>
+            <label for="c-zip">ZIP code <span class="vc-opt">optional</span><input type="text" id="c-zip" placeholder="e.g. 27511" inputmode="numeric" maxlength="5" /></label>
+          </div>
+          <p class="vc-note">Homes within about 25% of your size come first, then we rank by ZIP code and age.</p>
+        </form>
+        <div class="vc-results">
+          <div class="vc-range"><div class="vc-kicker">Range from recent sales</div><div class="stat-value" id="c-range">&mdash;</div><div class="stat-label" id="c-sub">Loading recent sales&hellip;</div></div>
+          <div class="vc-stats">
+            <div class="vc-stat"><div class="stat-value" id="c-med">&mdash;</div><div class="stat-label">Median price of closest sales</div></div>
+            <div class="vc-stat"><div class="stat-value" id="c-ppsf">&mdash;</div><div class="stat-label">Median price per sq ft</div></div>
+          </div>
+          <div id="c-list" class="hh-comps vc-list" aria-live="polite"></div>
+          <p class="vc-more" id="c-more" hidden></p>
+          <div class="vc-gap">
+            <div>
+              <b>What these numbers cannot see</b>
+              <p>Condition, updates, bedrooms, bathrooms, lot and the street itself. Those decide where your home lands in the range.</p>
+            </div>
+            <a class="hv-btn is-solid" href="#vc-offer-h">See how an agent prices it</a>
+          </div>
         </div>
-        <div id="c-list" class="hh-comps" aria-live="polite" style="margin-top:1rem"></div>
-        <div class="hv-box hv-box-watch" style="margin-top:1rem"><h3>Be careful with this number</h3>
-          <ul>
-            <li>This is a rough range from a small set of sales, not an appraisal or a price opinion.</li>
-            {isRecords && <li>Today these come from a sample of Wake County public sales records. They do not show bedrooms, bathrooms, condition, updates or lot. Those change value a lot.</li>}
-            <li>Each result links to its record. Check the sale date, because prices move.</li>
-            <li>For a real opinion of value, ask a local agent to walk through the home.</li>
-          </ul>
+      </div>
+
+      <section class="vc-offer" aria-labelledby="vc-offer-h">
+        <p class="hh-pending">Draft. The price and checkout are not live. The broker-in-charge at {site.brokerage} and an NC real estate attorney must approve who is paid, how agents are chosen and the wording before this goes live. The button below sends a free request for now.</p>
+        <div class="vc-offer-grid">
+          <div>
+            <p class="vc-kicker">Go beyond the numbers</p>
+            <h2 id="vc-offer-h">Get 3 opinions of value from local agents</h2>
+            <p class="vc-offer-lead">Public sales show a range. An agent who walks through your home can tell you where in that range it sits, and why.</p>
+            <ul class="check-list">
+              <li>Three licensed agents who work in your town</li>
+              <li>A written opinion of value from each, to compare side by side</li>
+              <li>No obligation to hire anyone</li>
+            </ul>
+            <div class="vc-buy"><span class="vc-price">$100</span><a class="hv-btn is-solid" href="/tools/home-value/">Get my 3 opinions</a></div>
+            <p class="vc-fine">An opinion of value is not an appraisal. Read the NC Real Estate Commission's <a href="https://www.ncrec.gov/" rel="noopener" target="_blank">Working with Real Estate Agents</a> brochure before you talk to any agent.</p>
+          </div>
+          <ol class="vc-steps">
+            <li><b>Tell us about your home</b><span>A few details and how to reach you.</span></li>
+            <li><b>We introduce three local agents</b><span>Licensed agents who work in your area.</span></li>
+            <li><b>Compare their opinions</b><span>Ask each how they got to their number.</span></li>
+          </ol>
         </div>
-        <p style="margin-top:1rem"><a class="btn btn-primary" href="/tools/home-value/">Ask an agent for a value opinion</a> <a class="btn btn-secondary" href="/tools/seller-net/">See what you would keep</a></p>
+      </section>
+
+      <div class="hv-box hv-box-watch vc-careful"><h3>Be careful with this number</h3>
+        <ul>
+          <li>This is a rough range from a small set of sales, not an appraisal or a price opinion.</li>
+          {isRecords && <li>Today these come from a sample of Wake County public sales records. They do not show bedrooms, bathrooms, condition, updates or lot. Those change value a lot.</li>}
+          <li>Each result links to its record. Check the sale date, because prices move.</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -73,7 +108,8 @@ const isRecords = site.dataset === 'records';
         $('c-sub').textContent = 'Range from the ' + scored.length + ' closest sales (median price and price per sq ft, widened by 3%)';
         $('c-med').textContent = money(med); $('c-ppsf').textContent = money(ppsf);
       }
-      list.innerHTML = scored.map(({ l }) => {
+      const more = $('c-more'); more.hidden = scored.length < 3; more.textContent = 'Range and medians use the ' + scored.length + ' closest sales. The 3 closest are shown.';
+      list.innerHTML = scored.slice(0, 3).map(({ l }) => {
         const d = l.soldDate ? new Date(l.soldDate + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
         return '<a class="hh-comp" href="/homes/' + encodeURIComponent(l.id) + '/" style="display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid rgba(0,0,0,.1);text-decoration:none;color:inherit">'
           + '<span><b>' + esc(l.address) + '</b><br><small>' + esc(l.zip) + ' &middot; ' + Number(l.sqft).toLocaleString('en-US') + ' sq ft' + (l.yearBuilt ? ' &middot; built ' + esc(l.yearBuilt) : '') + '</small></span>'

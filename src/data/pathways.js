@@ -16,6 +16,8 @@ export const sources = {
   disclosures: { title: 'NC Real Estate Commission: Sellers Required by Law to Provide Two Disclosure Statements to Buyers', url: 'https://bulletins.ncrec.gov/sellers-required-by-law-to-provide-two-disclosure-statements-to-buyers/' },
   excise: { title: 'NC General Statutes 105-228.30 (excise tax on conveyances)', url: 'https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-228.30.html' },
   cfpb: { title: 'Consumer Financial Protection Bureau: When do I get a Closing Disclosure?', url: 'https://www.consumerfinance.gov/ask-cfpb/what-is-apr-en-179/' },
+  wakeTax: { title: 'Wake County: 2026 Property Tax Bills', url: 'https://www.wake.gov/departments-government/tax-administration/tax-bill-help/2026-property-tax-bills' },
+  wakeReval: { title: 'Wake County: Revenue-Neutral Tax Rate and the 2027 Revaluation', url: 'https://www.wake.gov/departments-government/tax-administration/real-estate/revaluation/revenue-neutral-tax-rate' },
   irs: { title: 'IRS Topic No. 701: Sale of your home', url: 'https://www.irs.gov/taxtopics/tc701' },
   nchfa: { title: 'NC Housing Finance Agency: NC Home Advantage Mortgage news release (June 2025)', url: 'https://www.ncsha.org/hfa-news/more-north-carolinians-now-eligible-for-affordable-mortgages-and-15k-down-payment-assistance/' },
 };
@@ -171,6 +173,7 @@ export const buy = {
       intro: 'Owning is more than a mortgage payment. A few habits in year one save headaches later.',
       sections: [
         { h: 'Taxes and insurance', p: ['Your county sets property taxes. If your lender collects taxes and insurance with your payment, your total payment can change when those bills change. Ask your lender how the account works.'] },
+        { h: 'Wake County property tax, and the 2027 revaluation', p: ['In Wake County, the county sets one tax rate and your town (Cary, Apex or Raleigh) can add its own. For 2026, Wake County lists a rate of 53.71 cents, up 2 cents from the year before. North Carolina rates are normally quoted per $100 of assessed value, so ask the county or your lender to confirm how that rate applies to the home you are buying. The 2026 bill is due January 5, 2027. If your lender escrows your taxes, you will not get a mailed bill.', 'Wake County is doing a revaluation (a re-appraisal of every property) in 2027. Your 2027 tax bills come out in July 2027, and your bill will depend on how your home\'s value changed compared with the county average. The county plans to publish revenue-neutral rates in spring 2027 and set final rates in June 2027. A home that rises more than average can get a higher bill even if the rate drops.'], list: ['Before you offer, ask your agent or lender to estimate taxes using the county\'s own tax tools, and remember the current assessed value may be out of date.', 'Ask your lender how your escrow account will adjust after the 2027 bills.', 'The seller\'s tax bill is not yours. Property taxes are usually prorated between buyer and seller at closing. Ask your closing attorney to show you how.'] },
         { h: 'Keep your records', p: ['Keep your closing papers, receipts for improvements and your inspection report. They help with future repairs and, someday, with taxes when you sell.'] },
         { h: 'Build a repair fund', p: ['Set aside money every month for repairs. A roof or a heating system will not wait for a convenient month.'] },
       ],
@@ -179,7 +182,7 @@ export const buy = {
       checklist: ['File your closing documents', 'Open a repair fund', 'Learn how your tax and insurance account works'],
       money: { title: 'Money lesson: pay yourself a repair fund', body: ['Saving a little every month is cheaper than a surprise bill on a credit card.'] },
       tool: { label: 'Read the Sell in NC guide', href: '/sell/' },
-      sources: ['irs'],
+      sources: ['wakeTax', 'wakeReval', 'irs'],
     },
   ],
 };

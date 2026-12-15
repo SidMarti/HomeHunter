@@ -49,7 +49,7 @@ Anything marked **ASK** is something Claude should raise with Sid again before l
 
 ## Listings and content
 - [ ] **ASK:** Start the MLS / IDX feed approval with Choice Residential (can take weeks).
-- [ ] Geocode the Wake County records (lat/lng) so the map works, or wait for the MLS feed.
+- [ ] Geocode the Wake County records so the map works (or wait for the MLS feed): run `python3 scripts/geocode_records.py` on your own computer (needs internet; untested against the live Census service), check a few pins, then commit the result.
 - [ ] Replace the Wake County sold records with the MLS feed (dataset `mls`).
 - [ ] (Done for now) Real sold records from Wake County are showing, labeled as sold and not for sale.
 - [ ] Replace sample listings with the feed. Update `worker/stats.js` to accept real listing IDs.
@@ -89,7 +89,8 @@ Anything marked **ASK** is something Claude should raise with Sid again before l
 - [ ] The NC Real Estate Commission proposed new agency rules (58A .0205, .0206, .0207; effective date October 1, 2026 in the draft). I could not confirm they were adopted. Check the current rules and update the "Choosing an agent" pages.
 - [ ] Confirm current NC Home Advantage limits at NCHomeAdvantage.com (the guide cites the June 2025 announcement: $152,000 income, $495,000 price, $15,000 down payment help, 640 credit score).
 - [ ] The "Offer to Purchase and Contract" is described only in general terms. Confirm wording against the current standard form.
-- [ ] Add more local detail later: Wake County property tax pages, local lenders and attorneys.
+- [x] Added Wake County property tax and the 2027 revaluation to "After you move in" (rate and dates from wake.gov, Dec 2026). Re-check after the January 2027 bill due date and the spring 2027 rate decisions. Town (Cary, Apex, Raleigh) tax rates were not found on the county page; add them from each town's budget page.
+- [ ] Lenders and attorneys: decided not to list names until your BIC approves how recommendations are made (RESPA and referral rules). Until then the guides explain how to compare them.
 
 ## MLS feed (Spark API / Doorify MLS)
 The importer is built and tested against a mock RESO feed only. It has never touched the real feed.

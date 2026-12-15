@@ -13,8 +13,8 @@ const next = path.steps[index + 1];
 ---
 <script type="application/ld+json" set:html={ld(stepArticle(Astro.site, path, step))} />
 <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: path.eyebrow, href: path.base }, { name: step.title }]} />
-<section class="page-hero section-pad-sm">
-  <div class="container">
+<section class="page-hero ps-hero">
+  <div class="ps-hero-inner">
     <p class="eyebrow">{path.eyebrow} · Step {index + 1} of {total}</p>
     <h1>{step.title}</h1>
     <p class="lead-dark">{step.intro}</p>
@@ -25,20 +25,22 @@ const next = path.steps[index + 1];
   <div class="hv-article">
     <article>
       {step.sections.map((s: any) => (
-        <>
+        <section class="ps-sec">
           <h2>{s.h}</h2>
           {s.p.map((t: string) => <p>{t}</p>)}
           {s.list && <ul class="check-list">{s.list.map((t: string) => <li>{t}</li>)}</ul>}
-        </>
+        </section>
       ))}
       <div class="hv-boxes">
         <div class="hv-box hv-box-cost"><h3>What it costs</h3><ul>{step.cost.map((t: string) => <li>{t}</li>)}</ul></div>
         <div class="hv-box hv-box-watch"><h3>Watch out for</h3><ul>{step.watch.map((t: string) => <li>{t}</li>)}</ul></div>
       </div>
       <div class="hv-box hv-box-money"><h3>{step.money.title}</h3>{step.money.body.map((t: string) => <p>{t}</p>)}</div>
-      <h2>Your checklist</h2>
-      <ul class="hv-checks">{step.checklist.map((t: string) => <li><label><input type="checkbox" /> <span>{t}</span></label></li>)}</ul>
-      <p><a class="btn btn-primary" href={step.tool.href}>{step.tool.label}</a></p>
+      <section class="ps-sec">
+        <h2>Your checklist</h2>
+        <ul class="hv-checks">{step.checklist.map((t: string) => <li><label><input type="checkbox" /> <span>{t}</span></label></li>)}</ul>
+        <p class="ps-tool"><a class="btn btn-primary" href={step.tool.href}>{step.tool.label}</a></p>
+      </section>
       <AgentNext />
       <Disclaimer kind="advice" />
       {step.sources.length > 0 && (

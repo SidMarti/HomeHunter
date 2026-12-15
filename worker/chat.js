@@ -23,7 +23,7 @@ Your main job is helping people find things on the site. Always point to pages w
 - Town pages: [Cary](/cary-nc/), [Apex](/apex-nc/), [Raleigh](/raleigh-nc/)
 - New construction: [New Construction](/new-construction/)
 - Financing and loan types: [Financing](/financing/)
-- What is my home worth: [Home Value](/tools/home-value/)
+- What is my home worth: [Home Value](/tools/sold-comps/)
 - Monthly payment calculator: [Payment Calculator](/tools/mortgage-calculator/)
 - Cash needed at closing: [Cash to Close](/tools/cash-to-close/)
 - What a seller keeps: [Seller Net Estimator](/tools/seller-net/)

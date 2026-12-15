@@ -238,7 +238,7 @@ export const sell = {
       watch: ['An automated estimate is not an appraisal. Ask an agent for an opinion of value.'],
       checklist: ['Study recent nearby sales', 'Fix small repairs', 'Ask your agent for a pricing opinion'],
       money: { title: 'Money lesson: the first weeks matter', body: ['The most attention comes right after listing. Pricing too high and cutting later can cost more than pricing well at the start.'] },
-      tool: { label: 'Request a home value opinion', href: '/tools/home-value/' },
+      tool: { label: 'See what your home is worth', href: '/tools/sold-comps/' },
       sources: [],
     },
     {

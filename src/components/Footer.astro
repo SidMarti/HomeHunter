@@ -6,90 +6,76 @@ const year = new Date().getFullYear();
 const set = (v) => v && !String(v).startsWith('FILL IN');
 const tel = site.phone.replace(/\D/g, '');
 const hasPhone = tel.length >= 10;
-const explore = towns.flatMap((t) => [
-  { name: `${t.name}, NC`, href: `/${t.slug}/` },
-  { name: `${t.name} neighborhoods`, href: `/${t.slug}/neighborhoods/` },
-]);
-const tools = [
-  { name: 'Find a Local Realtor', href: '/find-a-realtor/' },
-  { name: 'For Agents', href: '/for-agents/' },
-  { name: 'Local Agents', href: '/agents/' },
-  { name: 'How We Choose Agents', href: '/how-we-choose-agents/' },
-  { name: 'Search Homes', href: '/homes/' },
-  { name: 'Financing', href: '/financing/' },
-  { name: 'Your Path', href: '/your-path/' },
-  { name: 'Buy in NC: 10 steps', href: '/buy/' },
-  { name: 'Sell in NC: 8 steps', href: '/sell/' },
-  { name: 'Learn: Guides', href: '/learn/' },
-  { name: 'Glossary', href: '/glossary/' },
-  { name: 'How We Work', href: '/how-we-work/' },
-  { name: 'Payment Calculator', href: '/tools/mortgage-calculator/' },
-  { name: 'Cash to Close', href: '/tools/cash-to-close/' },
-  { name: 'Seller Net Estimator', href: '/tools/seller-net/' },
-  { name: 'Recent Sales Near You', href: '/tools/sold-comps/' },
-  { name: 'Home Value Request', href: '/tools/home-value/' },
-  { name: 'New Construction', href: '/new-construction/' },
-  { name: 'School Lookup', href: '/tools/school-lookup/' },
+const cols = [
+  { title: 'Buy and sell', links: [
+    { name: 'Your Path', href: '/your-path/' },
+    { name: 'Buy in NC: 10 steps', href: '/buy/' },
+    { name: 'Sell in NC: 8 steps', href: '/sell/' },
+    { name: 'Financing', href: '/financing/' },
+    { name: 'Learn: Guides', href: '/learn/' },
+    { name: 'Glossary', href: '/glossary/' },
+  ] },
+  { title: 'Search and tools', links: [
+    { name: 'Search Homes', href: '/homes/' },
+    { name: 'New Construction', href: '/new-construction/' },
+    { name: 'Payment Calculator', href: '/tools/mortgage-calculator/' },
+    { name: 'Cash to Close', href: '/tools/cash-to-close/' },
+    { name: 'Seller Net Estimator', href: '/tools/seller-net/' },
+    { name: 'Recent Sales Near You', href: '/tools/sold-comps/' },
+    { name: 'Home Value Request', href: '/tools/home-value/' },
+    { name: 'School Lookup', href: '/tools/school-lookup/' },
+  ] },
+  { title: 'Agents', links: [
+    { name: 'Find a Local Realtor', href: '/find-a-realtor/' },
+    { name: 'Local Agents', href: '/agents/' },
+    { name: 'How We Choose Agents', href: '/how-we-choose-agents/' },
+    { name: 'For Agents', href: '/for-agents/' },
+    { name: 'How We Work', href: '/how-we-work/' },
+  ] },
+  { title: 'Areas', links: [
+    ...towns.map((t) => ({ name: `${t.name}, NC`, href: `/${t.slug}/` })),
+    { name: 'All neighborhoods', href: '/neighborhoods/' },
+  ] },
 ];
+const clean = (v) => (set(v) ? v : '');
+const credit = [clean(site.agentName), clean(site.agentLicense) && `NC license ${site.agentLicense}`, site.brokerage, clean(site.brokerageLicense) && `Brokerage license ${site.brokerageLicense}`].filter(Boolean);
 ---
-<footer class="site-footer">
-  <div class="container footer-grid">
-    <div>
-      <p class="footer-heading">{site.brand}</p>
-      <ul>
-        {set(site.agentName) && <li><span class="footer-text">Operated by {site.agentName}</span></li>}
-        <li><span class="footer-text">Licensed with {site.brokerage}</span></li>
-        {set(site.agentLicense) && <li><span class="footer-text">NC license {site.agentLicense}</span></li>}
-        {set(site.brokerageLicense) && <li><span class="footer-text">Firm license {site.brokerageLicense}</span></li>}
-      </ul>
+<footer class="hf">
+  <div class="hf-wrap">
+    <div class="hf-top">
+      <div class="hf-brand">
+        <p class="hf-logo">{site.brand}</p>
+        <p class="hf-tag">Honest tools for buying and selling a home in Cary, Apex and Raleigh.</p>
+        <p class="hf-meta">Licensed with {site.brokerage}</p>
+        {credit.length > 1 && <p class="hf-meta">{credit.join(' · ')}</p>}
+        {hasPhone && <p class="hf-meta"><a href={`tel:+1${tel}`}>{site.phone}</a></p>}
+        {set(site.email) && <p class="hf-meta">{site.email}</p>}
+      </div>
+      <nav class="hf-cols" aria-label="Footer">
+        {cols.map((c) => (
+          <details class="hf-col" open>
+            <summary>{c.title}</summary>
+            <ul>{c.links.map((l) => <li><a href={l.href}>{l.name}</a></li>)}</ul>
+          </details>
+        ))}
+      </nav>
     </div>
-    <div>
-      <p class="footer-heading">Areas</p>
-      <ul>{explore.map((l) => <li><a href={l.href}>{l.name}</a></li>)}</ul>
+    <div class="hf-legal">
+      <p><strong>Equal Housing Opportunity.</strong> We follow federal, state and local fair housing laws and do not discriminate based on race, color, religion, sex, disability, familial status, national origin or any other protected status. <a href="/fair-housing/">Fair housing information</a>.</p>
+      {site.idxDisclaimer && !String(site.idxDisclaimer).startsWith('FILL IN') && <p>{site.idxDisclaimer}</p>}
+      <p>{site.brand} is a marketing name used by a licensed North Carolina real estate agent affiliated with {site.brokerage}. We are not a lender, and we are not connected to any government agency, school district, the MLS or any town. Content is general information, not legal, tax, lending or financial advice, and estimates are not offers. Home and market details can change, so please verify them. Translations are automatic and can contain mistakes; the English page is the official version. <a href="https://www.ncrec.gov/" rel="noopener" target="_blank">Working with Real Estate Agents</a> (NC Real Estate Commission).</p>
     </div>
-    <div>
-      <p class="footer-heading">Tools</p>
-      <ul>{tools.map((l) => <li><a href={l.href}>{l.name}</a></li>)}</ul>
-    </div>
-    <div>
-      <p class="footer-heading">Contact</p>
-      <ul>
-        {hasPhone && <li><a href={`tel:+1${tel}`}>{site.phone}</a></li>}
-        {set(site.email) && <li><span class="footer-text">{site.email}</span></li>}
-      </ul>
-    </div>
-  </div>
-  <div class="container mobile-footer-accordions">
-    <details class="mobile-footer-group"><summary>{site.brand}</summary>
-      <ul>
-        {set(site.agentName) && <li><span class="footer-text">Operated by {site.agentName}</span></li>}
-        <li><span class="footer-text">Licensed with {site.brokerage}</span></li>
-        {set(site.agentLicense) && <li><span class="footer-text">NC license {site.agentLicense}</span></li>}
-        {set(site.brokerageLicense) && <li><span class="footer-text">Firm license {site.brokerageLicense}</span></li>}
-      </ul>
-    </details>
-    <details class="mobile-footer-group"><summary>Areas</summary>
-      <ul>{explore.map((l) => <li><a href={l.href}>{l.name}</a></li>)}</ul>
-    </details>
-    <details class="mobile-footer-group"><summary>Tools</summary>
-      <ul>{tools.map((l) => <li><a href={l.href}>{l.name}</a></li>)}</ul>
-    </details>
-    <details class="mobile-footer-group"><summary>Contact</summary>
-      <ul>
-        {hasPhone && <li><a href={`tel:+1${tel}`}>{site.phone}</a></li>}
-        {set(site.email) && <li><span class="footer-text">{site.email}</span></li>}
-      </ul>
-    </details>
-  </div>
-  <div class="container">
-    <p class="footer-text" style="margin-top:1.5rem"><strong>Equal Housing Opportunity.</strong> We follow federal, state and local fair housing laws and do not discriminate based on race, color, religion, sex, disability, familial status, national origin or any other protected status. <a href="/fair-housing/">Fair housing information</a>.</p>
-    <p class="footer-text">{[site.agentName, site.agentLicense, site.brokerage, site.brokerageLicense].filter((v) => v && !String(v).startsWith('FILL IN')).length > 1 ? [site.agentName && !String(site.agentName).startsWith('FILL IN') ? site.agentName : '', site.agentLicense && !String(site.agentLicense).startsWith('FILL IN') ? `NC license ${site.agentLicense}` : '', site.brokerage, site.brokerageLicense && !String(site.brokerageLicense).startsWith('FILL IN') ? `Brokerage license ${site.brokerageLicense}` : ''].filter(Boolean).join(' · ') : ''}</p>
-    {site.idxDisclaimer && !String(site.idxDisclaimer).startsWith('FILL IN') && <p class="footer-text">{site.idxDisclaimer}</p>}
-    <p class="footer-text footer-legal">{site.brand} is a marketing name used by a licensed North Carolina real estate agent affiliated with {site.brokerage}. We are not a lender, and we are not connected to any government agency, school district, the MLS or any town. Content is general information, not legal, tax, lending or financial advice, and estimates are not offers. Home and market details can change, so please verify them. Translations are automatic and can contain mistakes; the English page is the official version. <a href="https://www.ncrec.gov/" rel="noopener" target="_blank">Working with Real Estate Agents</a> (NC Real Estate Commission).</p>
-    <div class="footer-bottom">
-      <LanguagePicker class="hh-lang-foot" />
+    <div class="hf-bottom">
       <p>&copy; {year} {site.brand}. {site.brokerage}.</p>
-      <p><a href="/privacy/">Privacy</a> &nbsp;·&nbsp; <a href="/terms/">Terms</a> &nbsp;·&nbsp; <a href="/fair-housing/">Fair Housing</a> &nbsp;·&nbsp; <a href="/accessibility/">Accessibility</a> &nbsp;·&nbsp; <a href="/about/">About</a></p>
+      <p class="hf-links"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/fair-housing/">Fair Housing</a><a href="/accessibility/">Accessibility</a><a href="/about/">About</a></p>
+      <LanguagePicker class="hh-lang-foot" />
     </div>
   </div>
 </footer>
+<script is:inline>
+  (function () {
+    var mq = window.matchMedia('(max-width:768px)');
+    function sync() { document.querySelectorAll('.hf-col').forEach(function (d) { d.open = !mq.matches; }); }
+    sync(); mq.addEventListener('change', sync);
+  })();
+</script>

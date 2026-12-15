@@ -588,3 +588,36 @@ body{top:0!important}
 .hv-hero p.hv-sub,.hv-hero .hv-search{max-width:760px;margin-inline:auto}
 /* Hero subtext: one line on desktop and tablet (phones may wrap) */
 @media(min-width:601px){.hv-hero p.hv-sub{white-space:nowrap}}
+/* ---- Modern footer (hf) ---- */
+.hf{background:var(--ink-950);color:#b4bacd;border-top:3px solid var(--blue);padding:48px 0 22px;font-size:.95rem}
+.hf-wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.hf a{color:#b4bacd;text-decoration:none}
+.hf a:hover{color:#fff;text-decoration:underline}
+.hf-top{display:grid;grid-template-columns:minmax(230px,1.2fr) 3fr;gap:48px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.12)}
+.hf-logo{margin:0 0 8px;color:#fff;font-size:1.5rem;font-weight:800;letter-spacing:-.01em}
+.hf-tag{margin:0 0 14px;line-height:1.5;max-width:30ch}
+.hf-meta{margin:0 0 4px;font-size:.88rem;color:#8f96ad}
+.hf-meta a{color:#fff;font-weight:600}
+.hf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.hf-col summary{list-style:none;cursor:default;margin:0 0 12px;color:#fff;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+.hf-col summary::-webkit-details-marker{display:none}
+.hf-col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hf-legal{padding:22px 0 8px;display:grid;gap:8px;max-width:1000px}
+.hf-legal p{margin:0;font-size:.8rem;line-height:1.55;color:#8f96ad}
+.hf-legal strong{color:#c9cee0}
+.hf-legal a{text-decoration:underline;color:#b4bacd}
+.hf-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:16px;margin-top:10px;border-top:1px solid rgba(255,255,255,.12);font-size:.85rem;color:#8f96ad}
+.hf-bottom p{margin:0}
+.hf-links{display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:900px){.hf-top{grid-template-columns:1fr;gap:28px}.hf-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:768px){
+  .hf{padding:32px 0 20px}
+  .hf-cols{grid-template-columns:1fr;gap:0}
+  .hf-col{border-bottom:1px solid rgba(255,255,255,.12)}
+  .hf-col summary{cursor:pointer;margin:0;padding:14px 0;display:flex;justify-content:space-between;align-items:center}
+  .hf-col summary::after{content:"+";font-size:1.2rem;color:#8f96ad}
+  .hf-col[open] summary::after{content:"\2212"}
+  .hf-col ul{padding:0 0 14px}
+  .hf-col a{display:inline-block;padding:4px 0}
+  .hf-bottom{flex-direction:column;align-items:flex-start}
+}

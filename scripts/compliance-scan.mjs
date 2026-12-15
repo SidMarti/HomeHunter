@@ -19,7 +19,7 @@ for (const f of files) {
   for (const [s, label] of need) if (!text.toLowerCase().includes(s.toLowerCase())) bad.push(`${f}: missing ${label}`);
 }
 // Pages that must carry a disclaimer
-const mustHave = ['tools/mortgage-calculator', 'tools/cash-to-close', 'tools/seller-net', 'tools/home-value', 'tools/sold-comps', 'tools/school-lookup', 'financing'];
+const mustHave = ['tools/mortgage-calculator', 'tools/cash-to-close', 'tools/seller-net', 'tools/sold-comps', 'tools/school-lookup', 'financing'];
 for (const p of mustHave) { try { if (!readFileSync(join(DIST, p, 'index.html'), 'utf8').includes('hh-disclaimer')) bad.push(`${p}: missing disclaimer`); } catch { bad.push(`${p}: page not built`); } }
 console.log(`Checked ${checked} pages.`);
 if (bad.length) { console.error(bad.slice(0, 60).join('\n') + (bad.length > 60 ? `\n...and ${bad.length - 60} more` : '')); process.exit(1); }

@@ -3,6 +3,9 @@
 Running list. Tick items off as they are done. Run `npm run prelaunch` for the automatic part.
 Anything marked **ASK** is something Claude should raise with Sid again before launch.
 
+## BLOCKER before go-live: real data in "Homes for sale in your area"
+- [ ] The home page section "Homes for sale in your area" currently shows Wake County SOLD records (dev only, site is noindex). Before launch, connect the Spark/Doorify MLS feed so it shows real active listings with broker attribution and the IDX disclaimer. Do not launch with sold homes under a "for sale" heading. Check the "Trending" wording against real view and save data at the same time.
+
 ## Email (don't forget this one)
 - [ ] **ASK: choose and buy the email domain.** Placeholder: `emailDomain` in `src/data/site.json` (currently unset).
 - [ ] Create the Resend account and verify the domain (add its DNS records in Cloudflare).

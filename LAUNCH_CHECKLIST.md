@@ -103,3 +103,9 @@ The importer is built and tested against a mock RESO feed only. It has never tou
 ## Flexmls IDX link (stopgap)
 - [ ] `idxLiteUrl` in `site.json` links to the MLS-hosted search. Confirm with your BIC and Doorify that linking to it from your site is allowed and that the page carries your brokerage branding.
 - [ ] Remove the link (or keep it) once the real feed is connected.
+
+## Footer and Privacy (done in code, needs review)
+- [x] Footer hides any value that still says FILL IN, and shows name, NC license, firm license and MLS disclaimer once filled in.
+- [x] Privacy page now covers accounts, saved homes, view counts, the AI helper (Anthropic, conversations not stored), Cloudflare, Resend, and sharing with independent agents when you check the consent box.
+- [ ] Attorney review of the Privacy page, especially the sharing paragraph, which must match how leads are really sold or passed on, and any NC or federal requirements for a site that texts and calls.
+- [ ] Update the Privacy page if you add analytics, ads, a CRM, or change AI vendors.

@@ -12,11 +12,16 @@ import towns from '../../data/towns.json';
   <section class="page-section">
     <div class="page-container">
       {towns.map((t) => (
-        <div style="margin-bottom:2.5rem">
-          <h2 class="section-title" style="text-align:left"><a href={`/${t.slug}/neighborhoods/`}>{t.name}</a></h2>
-          <div class="card-grid-3">
+        <div class="hh-hood-town">
+          <div class="hh-hood-head"><h2><a href={`/${t.slug}/neighborhoods/`}>{t.name}</a></h2><a class="text-link" href={`/${t.slug}/homes-for-sale/`}>Recent sales in {t.name} &rarr;</a></div>
+          <div class="hh-hoods">
             {t.neighborhoods.map((n) => (
-              <div class="location-card"><strong>{n.name}</strong><a class="text-link" href={`/${t.slug}/neighborhoods/${n.slug}/`}>Read the guide &rarr;</a></div>
+              <a class="hh-hood" href={`/${t.slug}/neighborhoods/${n.slug}/`}>
+                <span class="hh-hood-pin" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.800-7 11-7 11z"/><circle cx="12" cy="10" r="2.500"/></svg></span>
+                <span class="hh-hood-name">{n.name}</span>
+                <span class="hh-hood-sub">Neighborhood guide</span>
+                <span class="hh-hood-go" aria-hidden="true">&rarr;</span>
+              </a>
             ))}
           </div>
         </div>

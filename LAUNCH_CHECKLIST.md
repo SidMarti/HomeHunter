@@ -80,3 +80,4 @@ Anything marked **ASK** is something Claude should raise with Sid again before l
 - [ ] Agent accounts and a lead dashboard.
 - [ ] Agent-facing lead marketplace (only after legal sign-off).
 - [ ] Bank/lender partnership (the bank owner): needs attorney review first.
+- [ ] Remove the temporary sample house photos before launch: set USE_SAMPLE_PHOTOS to false in src/lib/homeArt.js and delete public/img/sample-*.webp. Use real MLS photos only.

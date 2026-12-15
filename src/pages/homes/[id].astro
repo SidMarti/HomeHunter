@@ -4,7 +4,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import LeadForm from '../../components/LeadForm.astro';
 import site from '../../data/site.json';
 import listings, { isRecords } from '../../data/listings.js';
-import { art } from '../../lib/homeArt.js';
+import { art, samplePhoto, USE_SAMPLE_PHOTOS } from '../../lib/homeArt.js';
 import { cardHTML } from '../../lib/card.js';
 import { money, num, fullAddress, townName, hoodName } from '../../lib/format.js';
 
@@ -52,14 +52,14 @@ const facts: [string, string][] = l.record
       {l.record && <p class="hh-pending">Sold on {sold}. This home is not for sale. Details come from Wake County public records.</p>}
 
       <div class="hh-gallery">
-        <div class="hh-gallery-main" set:html={art(l.id, 0, `Illustration of ${l.address}`)} />
+        <div class="hh-gallery-main" set:html={USE_SAMPLE_PHOTOS ? samplePhoto(l.id, 'lg') : art(l.id, 0, `Illustration of ${l.address}`)} />
         {[1, 2, 3].map((v) => (
           <div class="hh-gallery-thumb">
             <div set:html={art(l.id, v, `${labels[v]} (illustration)`)} />
             <span>{labels[v]}</span>
           </div>
         ))}
-        <span class="hh-gallery-note">{l.record ? 'Illustrations. No photos are available for public records.' : 'Sample illustrations, not photos'}</span>
+        <span class="hh-gallery-note">{USE_SAMPLE_PHOTOS ? 'Sample photo for design preview. Not this home. Other views are illustrations.' : (l.record ? 'Illustrations. No photos are available for public records.' : 'Sample illustrations, not photos')}</span>
       </div>
 
       <div class="hh-detail-grid">

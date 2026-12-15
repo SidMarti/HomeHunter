@@ -58,3 +58,14 @@ export function art(seed, variant = 0, label = '') {
   const scene = v === 0 ? front(p, s) : v === 1 ? backyard(p) : v === 2 ? kitchen(p) : living(p);
   return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${label || 'Sample home illustration'}" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sky${s}${v}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.sky[0]}"/><stop offset="1" stop-color="${p.sky[1]}"/></linearGradient></defs>${bg}${scene}</svg>`;
 }
+
+// TEMPORARY design stand-ins: three royalty-free exterior photos (Unsplash) rotated across homes.
+// They are NOT photos of the listed homes and are always labelled "Sample photo". Remove at launch
+// (set USE_SAMPLE_PHOTOS to false) once real MLS photos are available.
+export const USE_SAMPLE_PHOTOS = true;
+export function samplePhoto(id, size = 'sm', alt = 'Sample photo, not this home') {
+  let h = 0;
+  for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) % 9973;
+  const n = (h % 3) + 1;
+  return `<img class="hh-samplephoto" src="/img/sample-${n}-${size}.webp" alt="${alt}" loading="lazy" decoding="async" />`;
+}

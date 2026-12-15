@@ -195,3 +195,8 @@ h2{letter-spacing:0!important}
   .hh-topbar .hh-signin{font-size:.86rem}
 }
 @media(max-width:350px){.hh-topbar .hh-signin{display:none}}
+
+/* Temporary sample photos */
+.hh-samplephoto{width:100%;height:100%;object-fit:cover;display:block}
+.hh-card-photo .hh-samplephoto{position:absolute;inset:0}
+.hh-gallery-main .hh-samplephoto{min-height:100%}

@@ -898,3 +898,35 @@ form.contact-form-card:not(.lead-form)>label,form.hv-authform>label{display:flex
 .lg-disc{padding-bottom:1.5rem}
 @media(max-width:900px){.hv-aside{position:static}.hv-aside .lead-form--agent{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.ps-hero-inner{width:calc(100% - 32px);padding:1.3rem 0 1.4rem}.ps-sec{padding:18px 16px;border-radius:14px}.hv-boxes{grid-template-columns:1fr}.hv-article{padding:0 16px}.hv-aside .lead-form--agent{grid-template-columns:1fr 1fr}.lg-ask{padding-block:1.6rem!important}}
+
+/* Buy tab makeover: hub, agents, glossary */
+.ph-sec{padding-block:1.8rem 2.2rem}
+.ph-sec .hv-nc{border-radius:16px;margin-bottom:18px}
+.ph-sec .hv-path{gap:10px}
+.ph-sec .hv-path a{border-radius:14px;padding:14px 18px}
+.ph-sec .hv-path-more{margin:18px 0 12px}
+.gl-sec{padding-block:1.6rem 1.4rem}
+.gl-az{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;position:sticky;top:0;z-index:5;background:var(--bg,#f7f9fc);padding:8px 0}
+.gl-az a{min-width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--ink-200);border-radius:8px;background:#fff;color:var(--blue);font-weight:700;text-decoration:none}
+.gl-az a:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.gl-group{scroll-margin-top:70px;margin-bottom:8px}
+.gl-letter{margin:14px 0 8px;font-size:1.3rem;text-align:left;color:var(--blue-dark)}
+.gl-list{margin:0;display:grid;gap:8px}
+.gl-term{background:#fff;border:1px solid var(--ink-200);border-radius:12px;padding:14px 18px;box-shadow:0 1px 6px rgba(20,27,52,.05);scroll-margin-top:70px}
+.gl-term dt{font-weight:800;color:var(--ink-950);font-size:1.05rem}
+.gl-term dd{margin:4px 0 0;color:var(--ink-700);line-height:1.55}
+.gl-term:target{border-color:var(--blue);box-shadow:0 0 0 3px rgba(31,79,181,.15)}
+.ag-sec{padding-block:1.6rem 2.2rem}
+.ag-wrap>.hv-box-watch{border-radius:12px;margin:0 0 16px}
+.ag-wrap .hh-agent-filter{background:#fff;border:1px solid var(--ink-200);border-radius:14px;padding:12px 14px;align-items:center}
+.ag-wrap .section-header{margin-top:1.6rem!important;text-align:left}
+.ag-wrap .section-title{text-align:left;font-size:1.3rem;margin:0 0 6px}
+.ag-wrap .hh-agents{margin-top:.8rem}
+.ag-wrap .hh-agent{border-radius:16px;padding:20px;gap:12px}
+.ag-how h3{margin:0 0 10px;font-size:1.25rem;text-align:left}
+.ag-how ul{margin:0;padding-left:1.1rem;line-height:1.6}
+@media(max-width:700px){.gl-az a{min-width:30px;height:32px}.ag-wrap .hh-agent-filter{padding:10px}.ph-sec .hv-nc{padding:18px 16px}}
+.ag-wrap .section-header{max-width:none;margin:1.6rem 0 0!important;padding:0}
+.ag-wrap .section-header p{margin:0;max-width:720px}
+.ph-sec .hv-path{margin-top:0}.ph-sec .hv-nc{margin-bottom:16px!important}
+.ph-sec .hv-nc+.hv-path{margin-top:-6px}

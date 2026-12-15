@@ -13,16 +13,16 @@ const safeUrl = (u: string) => (/^https?:\/\//i.test(u) ? u : '');
 ---
 <Base title="Local Real Estate Agents" description="Licensed real estate agents who work in Cary, Apex and Raleigh, NC. See who they are, where they work and how listings on this page are chosen.">
   <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Local agents' }]} />
-  <section class="page-hero section-pad-sm">
-    <div class="container">
+  <section class="page-hero ps-hero">
+    <div class="ps-hero-inner">
       <p class="eyebrow">Cary · Apex · Raleigh</p>
       <h1>Local real estate agents</h1>
       <p class="lead-dark">Licensed agents who work in our towns. We show each agent's brokerage and license number so you can look them up with the NC Real Estate Commission.</p>
     </div>
   </section>
 
-  <section class="page-section">
-    <div class="page-container">
+  <section class="page-section ag-sec">
+    <div class="ps-hero-inner ag-wrap">
       {hasSample && <p class="hv-box hv-box-watch" style="padding:12px 16px"><b>Preview.</b> These are example profiles, not real agents.</p>}
 
       <div class="hh-agent-filter" role="group" aria-label="Filter by town">
@@ -67,7 +67,7 @@ const safeUrl = (u: string) => (/^https?:\/\//i.test(u) ? u : '');
       <p class="hh-agent-langnote">Before you work with any agent, read the NC Real Estate Commission's <a href="https://www.ncrec.gov/" rel="noopener" target="_blank">Working with Real Estate Agents</a> brochure. Agents must explain who they represent.</p>
       <p id="agents-empty" hidden style="margin-top:1.5rem">No agents listed for that town and language yet. <a href="/find-a-realtor/">Tell us what you need</a> and we will help.</p>
 
-      <div class="hv-box" style="margin-top:2.5rem"><h3>How agents get on this page</h3>
+      <div class="hv-box ps-sec ag-how" style="margin-top:2rem"><h3>How agents get on this page</h3>
         <ul>
           <li>Every agent holds an active NC real estate license. We check it before listing. <a href="/how-we-choose-agents/">See our full checklist.</a></li>
           <li>Sponsored agents pay a flat advertising fee. No one pays per client or per closed sale.</li>

@@ -20,7 +20,8 @@ h1,h2,h3,h4{font-family:var(--font-sans);font-weight:700;letter-spacing:0}
   .hh-vlinks{display:flex;align-items:center;gap:36px}
   .hh-vlinks-left{justify-content:flex-end}
   .hh-vlinks-right{justify-content:flex-start}
-  .hh-vutils{position:absolute;right:24px;top:0;bottom:0;display:flex;align-items:center;gap:18px}
+  .hh-vright{display:flex;align-items:center;justify-content:space-between;gap:28px;min-width:0}
+  .hh-vutils{display:flex;align-items:center;gap:18px}
   .hh-vicon{position:relative;display:inline-flex;color:var(--ink-900);padding:6px}
   .hh-vicon:hover,.hh-vicon[aria-current=page]{color:var(--blue)}
   .hh-vlink{font-weight:500;font-size:1rem;color:var(--ink-900);white-space:nowrap;padding:6px 0;border-bottom:2px solid transparent}
@@ -29,7 +30,7 @@ h1,h2,h3,h4{font-family:var(--font-sans);font-weight:700;letter-spacing:0}
   .hh-vcta{background:var(--blue);color:#fff;font-weight:700;font-size:.92rem;padding:10px 16px;border-radius:8px;white-space:nowrap}
   .hh-vcta:hover{background:var(--blue-dark)}
 }
-@media(max-width:1180px) and (min-width:901px){.hh-vbar-inner{gap:26px}.hh-vlinks{gap:20px}.hh-vlink{font-size:.92rem}.hh-vutils{gap:10px;right:14px}.hh-vcta{padding:9px 12px;font-size:.82rem}.hh-vutils .hh-vicon{display:none}}
+@media(max-width:1180px) and (min-width:901px){.hh-vbar-inner{gap:26px}.hh-vlinks{gap:16px}.hh-vlink{font-size:.92rem}.hh-vutils{gap:12px}.hh-vright{gap:26px}.hh-vcta{padding:9px 12px;font-size:.82rem}.hh-vutils .hh-vicon{display:none}}
 
 /* Buttons */
 .btn-primary,.hh-hero-search .btn{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -284,7 +285,11 @@ a.section-text-link{color:#2347c9!important}
 .hh-lab-short{display:none}
 @media(max-width:900px){
   .hh-tabs-inner{overflow:visible;gap:8px}
-  .hh-tab{flex:1 1 0;justify-content:center;padding:0 6px;font-size:.74rem;letter-spacing:.03em;min-width:0}
+  .hh-tab{flex:1 1 0;justify-content:center;padding:0 4px;font-size:.7rem;letter-spacing:0;min-width:0}
   .hh-tab .hh-caret{display:none}
   .hh-lab-full{display:none}.hh-lab-short{display:inline}
 }
+
+[data-auth-only][hidden]{display:none!important}
+
+@media(max-width:360px){.hh-tab{font-size:.6rem;padding:0 2px}.hh-tabs-inner{gap:6px}}

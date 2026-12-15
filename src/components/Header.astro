@@ -7,18 +7,18 @@ const path = Astro.url.pathname;
 const tabs = [
   { label: 'Search Homes', short: 'Search', href: '/homes/', menu: 'search' },
   { label: 'Buy in NC', short: 'Buy', href: '/buy/', menu: 'buy' },
-  { label: 'Sell', href: '/sell/', menu: 'sell' },
+  { label: 'Home Value', short: 'Home Value', href: '/tools/home-value/', menu: 'sell' },
   { label: 'Financing', href: '/financing/', menu: 'financing' },
 ];
 // Dropdowns (desktop only). Every page in them is also in the footer and reachable without a mouse.
-const menus: Record<string, { title: string; links: [string, string, string][] }> = {
+const menus: Record<string, { title: string; links: [string, string, string, string?][] }> = {
   search: { title: 'Find a home', links: [
     ['All recent sales', '/homes/', 'Search every home in the data'],
     ['Cary', '/cary-nc/homes-for-sale/', 'Recent sales in Cary'],
     ['Apex', '/apex-nc/homes-for-sale/', 'Recent sales in Apex'],
     ['Raleigh', '/raleigh-nc/homes-for-sale/', 'Recent sales in Raleigh'],
     ['New construction', '/new-construction/', 'Builders and communities'],
-    ['Saved homes', '/saved/', 'Homes you saved'],
+    ['Saved homes', '/saved/', 'Homes you saved', 'auth'],
   ] },
   buy: { title: 'How to buy in North Carolina', links: [
     ['Start here: the 10 steps', '/buy/', 'From "am I ready?" to the keys'],
@@ -52,15 +52,17 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         ))}
       </nav>
       <a class="hh-brand" href="/" aria-label={`${site.brand} home`}>House<span>Hunter</span></a>
+      <div class="hh-vright">
       <nav class="hh-vlinks hh-vlinks-right" aria-label="More">
         {tabs.slice(2).map((t) => (
           <a class="hh-vlink" href={t.href} aria-current={isActive(t.href) ? 'page' : undefined} data-menu={t.menu} aria-haspopup={t.menu ? 'true' : undefined}>{t.label}</a>
         ))}
       </nav>
       <div class="hh-vutils">
-        <a class="hh-vicon" href="/saved/" aria-label="Saved homes" aria-current={path.startsWith('/saved/') ? 'page' : undefined}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg><span class="hh-saved-count" data-saved-count hidden></span></a>
+        <a class="hh-vicon" href="/saved/" data-auth-only hidden aria-label="Saved homes" aria-current={path.startsWith('/saved/') ? 'page' : undefined}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg><span class="hh-saved-count" data-saved-count hidden></span></a>
         <a class="hh-vlink" href="/account/signin/" data-auth-link>Sign in</a>
         <a class="hh-vcta" href="/find-a-realtor/">Find a Local Realtor</a>
+      </div>
       </div>
     </div>
   </div>
@@ -87,13 +89,13 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   {Object.entries(menus).map(([key, m]) => (
     <div class="hh-menu" data-menu-for={key} hidden>
       <p class="hh-menu-title">{m.title}</p>
-      {m.links.map(([label, href, hint]) => <a href={href}><b>{label}</b><span>{hint}</span></a>)}
+      {m.links.map(([label, href, hint, only]) => <a href={href} data-auth-only={only ? '' : undefined} hidden={only ? true : undefined}><b>{label}</b><span>{hint}</span></a>)}
     </div>
   ))}
 </header>
 <nav class="hh-bottombar" aria-label="Quick links">
   <a href="/homes/" data-bb="/homes/"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4-4"/></svg><span>Search</span></a>
-  <a href="/saved/" data-bb="/saved/"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg><span>Saved</span></a>
+  <a href="/saved/" data-bb="/saved/" data-auth-only hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg><span>Saved</span></a>
   <a href="/learn/" data-bb="/learn/"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zm16 0h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg><span>Learn</span></a>
   <a href="/find-a-realtor/" data-bb="/find-a-realtor/"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 8a8 8 0 0 1 16 0"/></svg><span>Agent</span></a>
   <a href="/account/signin/" data-bb="/account/" data-auth-link><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 12h14M5 6h14M5 18h14"/></svg><span>Account</span></a>
@@ -110,6 +112,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 <script is:inline>
   fetch('/api/auth/me').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
     if (d && d.user) {
+      document.querySelectorAll('[data-auth-only]').forEach(function (el) { el.hidden = false; });
       document.querySelectorAll('[data-auth-link]').forEach(function (a) {
         a.setAttribute('href', '/account/');
         if (a.classList.contains('hh-signin') || a.classList.contains('hh-vlink')) a.textContent = 'Account';

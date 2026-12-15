@@ -358,7 +358,7 @@ html{scroll-padding-top:calc(var(--hh-header-h) + 8px)}
 .hh-bottombar{display:none}
 @media(max-width:700px){
   body{padding-bottom:68px}
-  .hh-bottombar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:3200;background:#fff;border-top:1px solid rgba(126,138,153,.35);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(6,26,58,.12)}
+  .hh-bottombar{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;position:fixed;left:0;right:0;bottom:0;z-index:3200;background:#fff;border-top:1px solid rgba(126,138,153,.35);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(6,26,58,.12)}
   .hh-bottombar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;color:#5b6472;font-size:.7rem;font-weight:800;border-radius:10px}
   .hh-bottombar a[aria-current=page]{color:var(--navy)}
   .hh-bottombar a[aria-current=page] svg{color:var(--thc-gold)}

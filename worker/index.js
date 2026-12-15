@@ -3,6 +3,7 @@ import { handleLead } from './lead.js';
 import { handleAuth, handleSaved } from './auth.js';
 import { handleStats } from './stats.js';
 import { handleChat } from './chat.js';
+import { handleAgent } from './agent.js';
 
 // Static pages get their security headers from public/_headers. API answers get them here.
 const API_HEADERS = { 'x-content-type-options': 'nosniff', 'x-frame-options': 'DENY', 'referrer-policy': 'no-referrer', 'cross-origin-resource-policy': 'same-origin' };
@@ -25,6 +26,7 @@ async function route(request, env, ctx, url) {
     return handleLead({ request, env, waitUntil: (p) => ctx.waitUntil(p) });
   }
   if (url.pathname.startsWith('/api/auth/')) return handleAuth({ request, env, path: url.pathname, waitUntil: (p) => ctx.waitUntil(p) });
+  if (url.pathname.startsWith('/api/agent/')) return handleAgent({ request, env, path: url.pathname, waitUntil: (p) => ctx.waitUntil(p) });
   if (url.pathname === '/api/account/saved') return handleSaved({ request, env });
   if (url.pathname === '/api/chat') return handleChat({ request, env });
   if (url.pathname.startsWith('/api/listing-stats')) return handleStats({ request, env });

@@ -97,7 +97,7 @@ export async function handleAuth({ request, env, path, waitUntil = () => {} }) {
 
   if (path === '/api/auth/me' && method === 'GET') {
     const u = await getUser(request, env);
-    return json({ user: u ? { name: u.name, email: u.email, verified: Boolean(u.email_verified_at) } : null });
+    return json({ user: u ? { name: u.name, email: u.email, verified: Boolean(u.email_verified_at), role: u.role } : null });
   }
 
   if (method !== 'POST' && method !== 'PUT') return json({ error: 'method_not_allowed' }, 405);

@@ -5,10 +5,14 @@ const year = new Date().getFullYear();
 const set = (v) => v && !String(v).startsWith('FILL IN');
 const tel = site.phone.replace(/\D/g, '');
 const hasPhone = tel.length >= 10;
-const explore = towns.map((t) => ({ name: `${t.name}, NC`, href: `/${t.slug}/` }));
+const explore = towns.flatMap((t) => [
+  { name: `${t.name}, NC`, href: `/${t.slug}/` },
+  { name: `${t.name} neighborhoods`, href: `/${t.slug}/neighborhoods/` },
+]);
 const tools = [
   { name: 'Find a Local Realtor', href: '/find-a-realtor/' },
   { name: 'For Agents', href: '/for-agents/' },
+  { name: 'Local Agents', href: '/agents/' },
   { name: 'Search Homes', href: '/homes/' },
   { name: 'Financing', href: '/financing/' },
   { name: 'Buy in NC: 10 steps', href: '/buy/' },

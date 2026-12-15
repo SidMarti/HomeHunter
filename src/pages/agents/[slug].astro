@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import LeadForm from '../../components/LeadForm.astro';
+import agents from '../../data/agents.json';
+import towns from '../../data/towns.json';
+import { ld } from '../../lib/seo.js';
+
+export function getStaticPaths() {
+  return agents.map((a: any) => ({ params: { slug: a.slug }, props: { a } }));
+}
+const { a } = Astro.props as { a: any };
+const townName = (s: string) => towns.find((t: any) => t.slug === s)?.name ?? s;
+const names = a.towns.map(townName);
+const initials = a.name.split(/\s+/).map((w: string) => w[0]).slice(0, 2).join('').toUpperCase();
+const safeUrl = (u: string) => (/^https?:\/\//i.test(u) ? u : '');
+const base = Astro.site ? Astro.site.href.replace(/\/$/, '') : '';
+// Sample profiles never get structured data, so search engines don't read them as real people.
+const schema = a.sample ? null : {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateAgent',
+  name: a.name,
+  url: `${base}/agents/${a.slug}/`,
+  description: a.bio,
+  areaServed: names.map((n: string) => ({ '@type': 'City', name: `${n}, NC` })),
+  knowsLanguage: a.languages,
+  worksFor: { '@type': 'Organization', name: a.brokerage },
+  ...(safeUrl(a.website) ? { sameAs: [safeUrl(a.website)] } : {}),
+};
+const extras = [{ name: 'agent', label: 'Agent you are asking about', options: [a.name] }];
+---
+<Base title={`${a.name}, Real Estate Agent in ${names.join(', ')}`} description={`${a.name} with ${a.brokerage} (NC License #${a.license}) works with ${a.focus.join(', ').toLowerCase()} in ${names.join(', ')}, NC.`}>
+  {schema && <script slot="head" type="application/ld+json" set:html={ld(schema)} />}
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Local agents', href: '/agents/' }, { name: a.name }]} />
+  <section class="page-hero section-pad-sm">
+    <div class="container">
+      <p class="eyebrow">{a.sponsored || a.featured ? 'Sponsored agent' : 'Local agent'} · {names.join(' · ')}</p>
+      <h1>{a.name}</h1>
+      <p class="lead-dark">{a.brokerage} · NC License #{a.license}</p>
+    </div>
+  </section>
+  <section class="page-section">
+    <div class="page-container hh-agent-page">
+      <div>
+        {a.sample && <p class="hv-box hv-box-watch" style="padding:12px 16px"><b>Preview.</b> This is an example profile, not a real agent.</p>}
+        {a.featured && <p class="hv-box" style="padding:12px 16px">This agent pays for a sponsored listing. It is advertising. It does not mean we checked their work or that they are better than other agents.</p>}
+        <div class="hh-agent-head" style="margin:1rem 0">
+          <div class="hh-agent-avatar" style="width:84px;height:84px;font-size:1.4rem" aria-hidden="true">{a.photo ? <img src={a.photo} alt="" /> : initials}</div>
+          <div><h2 style="margin:0">About {a.name.split(' ')[0]}</h2></div>
+        </div>
+        <p>{a.bio}</p>
+        <ul class="hh-agent-meta" style="font-size:1rem">
+          <li><b>Works in:</b> {names.join(', ')}</li>
+          <li><b>Focus:</b> {a.focus.join(', ')}</li>
+          <li><b>Languages:</b> {a.languages.join(', ')}</li>
+          {a.years && <li><b>Years licensed:</b> {a.years}</li>}
+          <li><b>Brokerage:</b> {a.brokerage}</li>
+          <li><b>NC license:</b> #{a.license}. You can look it up with the <a href="https://www.ncrec.gov/" rel="noopener" target="_blank">NC Real Estate Commission</a>.</li>
+        </ul>
+        {safeUrl(a.website) && <p><a class="btn btn-secondary" href={safeUrl(a.website)} rel="noopener nofollow sponsored" target="_blank">Visit website</a></p>}
+        <div class="hv-box" style="margin-top:1.5rem"><h3>Before you pick any agent</h3>
+          <ul><li>Talk to more than one agent.</li><li>Ask how they are paid. See <a href="/buy/choose-an-agent/">how to choose an agent</a>.</li><li>You never have to sign with anyone.</li></ul></div>
+        <p style="margin-top:1rem"><a href="/agents/">&larr; All local agents</a></p>
+      </div>
+      <div>
+        <LeadForm intent="agent-profile" extras={extras} consentKey="sharing" heading={`Ask ${a.name.split(' ')[0]} to contact you`} button="Send my request" />
+      </div>
+    </div>
+  </section>
+  <script is:inline>
+    // Pre-select this agent in the form so visitors don't have to.
+    var sel = document.querySelector('select[name="agent"]');
+    if (sel && sel.options.length > 1) sel.selectedIndex = 1;
+  </script>
+</Base>

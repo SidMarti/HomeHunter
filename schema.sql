@@ -70,3 +70,14 @@ CREATE TABLE IF NOT EXISTS chat_usage (
   count INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (day, who)
 );
+CREATE TABLE IF NOT EXISTS agent_accounts (
+  user_id INTEGER PRIMARY KEY REFERENCES users(id),
+  status TEXT NOT NULL DEFAULT 'pending',
+  brokerage TEXT NOT NULL,
+  license TEXT NOT NULL,
+  phone TEXT,
+  agent_slug TEXT,
+  created_at TEXT NOT NULL,
+  reviewed_at TEXT
+);
+-- (existing databases: run migrations/0007_agents.sql to add the lead assignment columns)

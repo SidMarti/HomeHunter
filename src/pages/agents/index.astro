@@ -1,0 +1,105 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import agents from '../../data/agents.json';
+import towns from '../../data/towns.json';
+
+const townName = (s: string) => towns.find((t: any) => t.slug === s)?.name ?? s;
+const hasSample = agents.some((a: any) => a.sample);
+const featured = agents.filter((a: any) => a.featured);
+const rest = agents.filter((a: any) => !a.featured);
+const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+const safeUrl = (u: string) => (/^https?:\/\//i.test(u) ? u : '');
+---
+<Base title="Local Real Estate Agents" description="Licensed real estate agents who work in Cary, Apex and Raleigh, NC. See who they are, where they work and how listings on this page are chosen.">
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Local agents' }]} />
+  <section class="page-hero section-pad-sm">
+    <div class="container">
+      <p class="eyebrow">Cary · Apex · Raleigh</p>
+      <h1>Local real estate agents</h1>
+      <p class="lead-dark">Licensed agents who work in our towns. We show each agent's brokerage and license number so you can look them up with the NC Real Estate Commission.</p>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="page-container">
+      {hasSample && <p class="hv-box hv-box-watch" style="padding:12px 16px"><b>Preview.</b> These are example profiles, not real agents.</p>}
+
+      <div class="hh-agent-filter" role="group" aria-label="Filter by town">
+        <button type="button" class="btn btn-secondary is-on" data-town="">All towns</button>
+        {towns.map((t: any) => <button type="button" class="btn btn-secondary" data-town={t.slug}>{t.name}</button>)}
+      </div>
+
+      {featured.length > 0 && (
+        <div class="section-header" style="margin-top:2rem"><h2 class="section-title">Sponsored agents</h2>
+          <p>Sponsored agents pay for this placement. It is advertising. It does not mean we checked their work or that they are better than other agents.</p></div>
+      )}
+      <div class="hh-agents" id="featured-grid">
+        {featured.map((a: any) => (
+          <article class="hh-agent hh-agent-featured" data-towns={a.towns.join(' ')}>
+            <span class="hh-agent-tag">Sponsored</span>
+            <div class="hh-agent-head">
+              <div class="hh-agent-avatar" aria-hidden="true">{a.photo ? <img src={a.photo} alt="" loading="lazy" /> : initials(a.name)}</div>
+              <div><h3><a href={`/agents/${a.slug}/`}>{a.name}</a></h3><p class="hh-agent-brk">{a.brokerage} · NC License #{a.license}</p></div>
+            </div>
+            <p class="hh-agent-bio">{a.bio}</p>
+            <ul class="hh-agent-meta">
+              <li><b>Works in:</b> {a.towns.map(townName).join(', ')}</li>
+              <li><b>Focus:</b> {a.focus.join(', ')}</li>
+              <li><b>Languages:</b> {a.languages.join(', ')}</li>
+              {a.years && <li><b>Years licensed:</b> {a.years}</li>}
+            </ul>
+            <div class="hh-agent-actions">
+              <a class="btn btn-primary" href={`/agents/${a.slug}/`}>View profile</a>
+              {safeUrl(a.website) && <a class="btn btn-secondary" href={safeUrl(a.website)} rel="noopener nofollow sponsored" target="_blank">Website</a>}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {rest.length > 0 && (
+        <div class="section-header" style="margin-top:2.5rem"><h2 class="section-title">More local agents</h2></div>
+      )}
+      <div class="hh-agents" id="rest-grid">
+        {rest.map((a: any) => (
+          <article class="hh-agent" data-towns={a.towns.join(' ')}>
+            <div class="hh-agent-head">
+              <div class="hh-agent-avatar" aria-hidden="true">{a.photo ? <img src={a.photo} alt="" loading="lazy" /> : initials(a.name)}</div>
+              <div><h3><a href={`/agents/${a.slug}/`}>{a.name}</a></h3><p class="hh-agent-brk">{a.brokerage} · NC License #{a.license}</p></div>
+            </div>
+            <p class="hh-agent-bio">{a.bio}</p>
+            <ul class="hh-agent-meta">
+              <li><b>Works in:</b> {a.towns.map(townName).join(', ')}</li>
+              <li><b>Focus:</b> {a.focus.join(', ')}</li>
+              <li><b>Languages:</b> {a.languages.join(', ')}</li>
+            </ul>
+            <div class="hh-agent-actions"><a class="btn btn-primary" href={`/agents/${a.slug}/`}>View profile</a></div>
+          </article>
+        ))}
+      </div>
+      <p id="agents-empty" hidden style="margin-top:1.5rem">No agents listed for that town yet. <a href="/find-a-realtor/">Tell us what you need</a> and we will help.</p>
+
+      <div class="hv-box" style="margin-top:2.5rem"><h3>How agents get on this page</h3>
+        <ul>
+          <li>Every agent holds an active NC real estate license. We check it before listing.</li>
+          <li>Sponsored agents pay a flat advertising fee. No one pays per client or per closed sale.</li>
+          <li>We do not rank agents by reviews or sales. We do not post reviews we cannot verify.</li>
+          <li>Talking to an agent costs you nothing. You never have to sign with anyone. Read <a href="/buy/choose-an-agent/">how to choose an agent</a> first.</li>
+        </ul>
+      </div>
+      <p style="margin-top:1.5rem">Are you a licensed agent? <a href="/for-agents/">Ask to be listed.</a></p>
+    </div>
+  </section>
+
+  <script>
+    const btns = document.querySelectorAll<HTMLButtonElement>('.hh-agent-filter button');
+    const cards = document.querySelectorAll<HTMLElement>('.hh-agent');
+    function apply(town: string) {
+      let shown = 0;
+      cards.forEach((c) => { const ok = !town || (c.dataset.towns || '').split(' ').includes(town); c.hidden = !ok; if (ok) shown++; });
+      btns.forEach((b) => b.classList.toggle('is-on', (b.dataset.town || '') === town));
+      (document.getElementById('agents-empty') as HTMLElement).hidden = shown > 0;
+    }
+    btns.forEach((b) => b.addEventListener('click', () => apply(b.dataset.town || '')));
+  </script>
+</Base>

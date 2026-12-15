@@ -151,3 +151,22 @@ Known and accepted for now (worth a professional look before launch):
 - [x] `/tools/sold-comps/`: closest sold homes by size, ZIP and age, from `/listings.json`. Today it uses the Wake County sample (no beds/baths/condition), and says so. Revisit once the MLS feed is on (add beds, baths, and attribution on any MLS rows).
 - [ ] Sold-comps output is a rough range, not an opinion of value. Confirm wording with the BIC before launch.
 - Closing-cost estimator skipped on purpose: `/tools/cash-to-close/` already covers it.
+
+## Agents directory (`/agents/`, `/agents/<slug>/`)
+- Data lives in `src/data/agents.json`. The 3 entries are SAMPLES (`"sample": true`): replace them with real agents before launch. Samples are left out of the sitemap and get no structured data.
+- `"featured": true` shows the "Sponsored" label and the paid-advertising notice. Only the real fee structure should back that label.
+- BIC / NC attorney to approve before launch: the sponsored-placement fee model (flat advertising fee, never per lead or per closing), the "we check the license" claim (check each license on the NC Real Estate Commission site first), and the "ask for an introduction" form, which sends consent wording for sharing with independent agents.
+- The profile form saves the agent's name with the lead (`intent: agent-profile`). Nothing routes it to that agent automatically yet.
+- Agents must show their own brokerage name. Get each agent's written OK for their photo, bio and license number.
+
+## Agent login and lead dashboard (`/agent/`)
+- [ ] Run `migrations/0007_agents.sql` in the D1 console (adds `agent_accounts` and the lead assignment columns).
+- [ ] Create your own account on the site, then make yourself admin: `UPDATE users SET role = 'admin' WHERE email = 'you@example.com';`
+- How it works: an agent creates an account, applies at `/agent/` (brokerage + license), and you approve or reject it there after checking the license on the NC Real Estate Commission site. Approved agents see only leads assigned to them and can set a status and private notes.
+- Leads are assigned by you in the dashboard, or automatically when someone uses the "ask for an introduction" form on an approved agent's profile (the agent account must be linked to that profile when you approve it).
+- A lead can only go to an independent agent if the person checked the "sharing" consent. The server enforces this; "default" and "financing" consent leads stay with you.
+- Agents get an email that says a lead was assigned, with no personal details in it. Needs the Resend settings.
+- NO payment, billing or lead pricing is built. Do not charge for leads until the BIC and an NC attorney approve the structure (see the lead-sale notes above).
+- BIC and attorney review: the agent terms (what agents agree to when approved: prompt follow-up, TCPA and DNC compliance, no sharing of lead data, license kept active), and how long agents may keep a lead's data.
+- Tests: `npm run test:agents` against a fresh local database (see the top of `scripts/agent-test.mjs`). 44 checks pass.
+- Not built yet: agent profile editing by the agent, lead export, a way to remove an agent's access to old leads, and reminders for leads nobody has contacted.

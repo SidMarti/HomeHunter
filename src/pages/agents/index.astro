@@ -7,7 +7,6 @@ import towns from '../../data/towns.json';
 const townName = (s: string) => towns.find((t: any) => t.slug === s)?.name ?? s;
 const hasSample = agents.some((a: any) => a.sample);
 const featured = agents.filter((a: any) => a.featured);
-const rest = agents.filter((a: any) => !a.featured);
 const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
 const allLangs = [...new Set(agents.flatMap((a: any) => a.languages))].sort((x: string, y: string) => (x === 'English' ? -1 : y === 'English' ? 1 : x.localeCompare(y)));
 const safeUrl = (u: string) => (/^https?:\/\//i.test(u) ? u : '');
@@ -65,26 +64,6 @@ const safeUrl = (u: string) => (/^https?:\/\//i.test(u) ? u : '');
         ))}
       </div>
 
-      {rest.length > 0 && (
-        <div class="section-header" style="margin-top:2.5rem"><h2 class="section-title">More local agents</h2></div>
-      )}
-      <div class="hh-agents" id="rest-grid">
-        {rest.map((a: any) => (
-          <article class="hh-agent" data-towns={a.towns.join(' ')} data-langs={a.languages.join('|')}>
-            <div class="hh-agent-head">
-              <div class="hh-agent-avatar" aria-hidden="true">{a.photo ? <img src={a.photo} alt="" loading="lazy" /> : initials(a.name)}</div>
-              <div><h3 translate="no"><a href={`/agents/${a.slug}/`}>{a.name}</a></h3><p class="hh-agent-brk">{a.brokerage} · NC License #{a.license}</p></div>
-            </div>
-            <p class="hh-agent-bio">{a.bio}</p>
-            <ul class="hh-agent-meta">
-              <li><b>Works in:</b> {a.towns.map(townName).join(', ')}</li>
-              <li><b>Focus:</b> {a.focus.join(', ')}</li>
-              <li><b>Speaks:</b> <span translate="no">{a.languages.join(', ')}</span></li>
-            </ul>
-            <div class="hh-agent-actions"><a class="btn btn-primary" href={`/agents/${a.slug}/`}>View profile</a></div>
-          </article>
-        ))}
-      </div>
       <p class="hh-agent-langnote">Before you work with any agent, read the NC Real Estate Commission's <a href="https://www.ncrec.gov/" rel="noopener" target="_blank">Working with Real Estate Agents</a> brochure. Agents must explain who they represent.</p>
       <p id="agents-empty" hidden style="margin-top:1.5rem">No agents listed for that town and language yet. <a href="/find-a-realtor/">Tell us what you need</a> and we will help.</p>
 

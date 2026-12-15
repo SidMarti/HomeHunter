@@ -569,3 +569,11 @@ body{top:0!important}
 .yp-btn.yp-btn-light{background:#fff;color:var(--blue)!important;border-color:#fff}
 .yp-body,.yp-body h2,.yp-body p{text-align:left}
 .yp-final h2,.yp-final p{text-align:center}
+/* Start banner: bigger and more pronounced */
+.hv-startbanner-inner{padding-block:44px;gap:36px}
+.hv-startkicker{font-size:.95rem;margin:0 0 8px}
+.hv-startbanner h2{font-size:clamp(1.8rem,3.4vw,2.5rem);margin:0 0 10px}
+.hv-startbanner p:not(.hv-startkicker){font-size:1.2rem;line-height:1.55;max-width:680px}
+.hv-startactions{gap:16px}
+.hv-startactions .hv-btn{font-size:1.2rem;font-weight:700;padding:18px 36px;min-width:170px;text-align:center;border-width:2px}
+@media(max-width:860px){.hv-startbanner-inner{padding-block:32px}.hv-startactions{width:100%}.hv-startactions .hv-btn{flex:1;padding:16px 20px;min-width:0}}

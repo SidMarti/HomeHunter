@@ -16,6 +16,7 @@ Anything marked **ASK** is something Claude should raise with Sid again before l
 - [x] `migrations/0002_add_lead_details.sql`
 - [x] `migrations/0003_accounts.sql`
 - [ ] `migrations/0004_listing_stats.sql` (listing views and saves)
+- [ ] `migrations/0009_listing_events.sql` (24-hour views and saves for the home page "Trending homes" section; without it the section keeps its plain heading)
 - [ ] `migrations/0005_email.sql`
 - [x] `migrations/0006_chat_usage.sql` (AI helper daily caps and rate limits)
 

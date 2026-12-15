@@ -82,3 +82,9 @@ CREATE TABLE IF NOT EXISTS agent_accounts (
   terms_accepted_at TEXT
 );
 -- (existing databases: run migrations/0007_agents.sql to add the lead assignment columns)
+CREATE TABLE IF NOT EXISTS listing_events (
+  listing_id TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_listing_events_at ON listing_events (at);

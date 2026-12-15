@@ -41,8 +41,8 @@ const schema = {
 
   <section class="hv-section">
     <div class="hv-wrap">
-      <h2>{isRecords ? 'See what homes really sold for' : featuredHeading}</h2>
-      <p class="hv-subhead hv-subhead-center">In your local area</p>
+      <h2 id="hv-trend-h">{isRecords ? 'See what homes really sold for' : featuredHeading}</h2>
+      <p class="hv-subhead hv-subhead-center" id="hv-trend-s">In your local area</p>
       <hr class="hv-rule" />
       <div class="hv-carousel">
         <button class="hv-arrow hv-prev" type="button" aria-label="Previous homes" data-dir="-1"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -94,6 +94,19 @@ const schema = {
 </Base>
 <script>
   const track = document.getElementById('hv-track');
+  // Show "Trending" only when real views and saves from the past 24 hours exist. Otherwise the section keeps its plain heading.
+  fetch('/api/listing-stats/trending').then((r) => (r.ok ? r.json() : null)).then((d) => {
+    const ids: string[] = d && Array.isArray(d.ids) ? d.ids : [];
+    if (!track || !ids.length) return;
+    const cards = Array.from(track.querySelectorAll<HTMLElement>('.hh-card'));
+    const byId = new Map(cards.map((c) => [c.dataset.id, c]));
+    const hot = ids.map((id) => byId.get(id)).filter(Boolean) as HTMLElement[];
+    if (!hot.length) return;
+    hot.reverse().forEach((c) => track.prepend(c));
+    const h = document.getElementById('hv-trend-h'); const s = document.getElementById('hv-trend-s');
+    if (h) h.textContent = 'Trending homes in your area';
+    if (s) s.textContent = 'Viewed and saved the most in the area over the past 24 hours';
+  }).catch(() => {});
   document.querySelectorAll('.hv-arrow').forEach((b) => b.addEventListener('click', () => {
     const dir = Number((b as HTMLElement).dataset.dir);
     track?.scrollBy({ left: dir * Math.max(240, (track.clientWidth * 0.8)), behavior: 'smooth' });

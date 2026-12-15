@@ -16,16 +16,20 @@ h1,h2,h3,h4{font-family:var(--font-sans);font-weight:700;letter-spacing:0}
   :root{--hh-header-h:68px}
   .hh-vbar{display:block;background:#fff;border-bottom:1px solid var(--ink-200)}
   .hh-topbar,.hh-tabs{display:none}
-  .hh-vbar-inner{max-width:1240px;margin:0 auto;padding:0 24px;height:68px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
-  .hh-vlinks{display:flex;align-items:center;gap:22px}
-  .hh-vlinks-right{justify-content:flex-end}
+  .hh-vbar-inner{max-width:1240px;margin:0 auto;padding:0 24px;height:68px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:48px;position:relative}
+  .hh-vlinks{display:flex;align-items:center;gap:36px}
+  .hh-vlinks-left{justify-content:flex-end}
+  .hh-vlinks-right{justify-content:flex-start}
+  .hh-vutils{position:absolute;right:24px;top:0;bottom:0;display:flex;align-items:center;gap:18px}
+  .hh-vicon{position:relative;display:inline-flex;color:var(--ink-900);padding:6px}
+  .hh-vicon:hover,.hh-vicon[aria-current=page]{color:var(--blue)}
   .hh-vlink{font-weight:500;font-size:1rem;color:var(--ink-900);white-space:nowrap;padding:6px 0;border-bottom:2px solid transparent}
   .hh-vlink:hover{color:var(--blue)}
   .hh-vlink[aria-current=page]{border-bottom-color:var(--blue);color:var(--blue)}
   .hh-vcta{background:var(--blue);color:#fff;font-weight:700;font-size:.92rem;padding:10px 16px;border-radius:8px;white-space:nowrap}
   .hh-vcta:hover{background:var(--blue-dark)}
 }
-@media(max-width:1100px) and (min-width:901px){.hh-vlinks{gap:14px}.hh-vlink{font-size:.92rem}.hh-vcta{padding:9px 12px;font-size:.85rem}}
+@media(max-width:1180px) and (min-width:901px){.hh-vbar-inner{gap:26px}.hh-vlinks{gap:20px}.hh-vlink{font-size:.92rem}.hh-vutils{gap:10px;right:14px}.hh-vcta{padding:9px 12px;font-size:.82rem}.hh-vutils .hh-vicon{display:none}}
 
 /* Buttons */
 .btn-primary,.hh-hero-search .btn{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -275,3 +279,12 @@ a.section-text-link,.service-feature-card .card-kicker,.service-feature-card>.ca
 .dark-bg .section-header .eyebrow.section-eyebrow,.dark-bg .page-container .section-eyebrow{color:#9db4ff}
 .dark-bg .eyebrow,.dark-bg .section-eyebrow,.dark-bg p.eyebrow{color:#9db4ff!important}
 a.section-text-link{color:#2347c9!important}
+
+/* Phone: four tabs share the row, no sideways scrolling */
+.hh-lab-short{display:none}
+@media(max-width:900px){
+  .hh-tabs-inner{overflow:visible;gap:8px}
+  .hh-tab{flex:1 1 0;justify-content:center;padding:0 6px;font-size:.74rem;letter-spacing:.03em;min-width:0}
+  .hh-tab .hh-caret{display:none}
+  .hh-lab-full{display:none}.hh-lab-short{display:inline}
+}

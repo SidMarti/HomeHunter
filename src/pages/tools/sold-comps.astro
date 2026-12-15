@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import site from '../../data/site.json';
+const isRecords = site.dataset === 'records';
+---
+<Base title="Recent Sales Near You (Sold Comps)" description="Find recently sold homes similar to yours in Cary, Apex and Raleigh and see the price range they point to.">
+  <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Recent sales near you' }]} />
+  <section class="page-hero section-pad-sm">
+    <div class="container"><p class="eyebrow">Tools</p><h1>Recent sales near you</h1>
+      <p class="lead-dark">Sellers and buyers price a home by looking at similar homes that sold. Pick a town and describe the home. We show the closest sales and the range they point to.</p></div>
+  </section>
+  <section class="page-section">
+    <div class="page-container hh-calc">
+      <form class="contact-form contact-form-card" id="comps" onsubmit="return false">
+        <label for="c-town">Town
+          <select id="c-town"><option value="cary-nc">Cary</option><option value="apex-nc">Apex</option><option value="raleigh-nc">Raleigh</option><option value="">Any of the three</option></select></label>
+        <label for="c-sqft">Living area (sq ft)<input type="number" id="c-sqft" value="2200" min="300" step="50" /></label>
+        <label for="c-year">Year built (optional)<input type="number" id="c-year" placeholder="e.g. 1998" min="1800" max="2100" /></label>
+        <label for="c-zip">ZIP code (optional)<input type="text" id="c-zip" placeholder="e.g. 27511" inputmode="numeric" maxlength="5" /></label>
+        <p class="hh-hint" style="font-size:.9rem;opacity:.8">Homes within about 25% of your size come first, then we rank by ZIP code and age.</p>
+      </form>
+      <div>
+        <div class="hh-calc-results">
+          <div class="stat-card" style="grid-column:1/-1"><div class="stat-value" id="c-range">&mdash;</div><div class="stat-label" id="c-sub">Loading recent sales&hellip;</div></div>
+          <div class="stat-card"><div class="stat-value" id="c-med">&mdash;</div><div class="stat-label">Median price of closest sales</div></div>
+          <div class="stat-card"><div class="stat-value" id="c-ppsf">&mdash;</div><div class="stat-label">Median price per sq ft</div></div>
+        </div>
+        <div id="c-list" class="hh-comps" aria-live="polite" style="margin-top:1rem"></div>
+        <div class="hv-box hv-box-watch" style="margin-top:1rem"><h3>Be careful with this number</h3>
+          <ul>
+            <li>This is a rough range from a small set of sales, not an appraisal or a price opinion.</li>
+            {isRecords && <li>Today these come from a sample of Wake County public sales records. They do not show bedrooms, bathrooms, condition, updates or lot. Those change value a lot.</li>}
+            <li>Each result links to its record. Check the sale date, because prices move.</li>
+            <li>For a real opinion of value, ask a local agent to walk through the home.</li>
+          </ul>
+        </div>
+        <p style="margin-top:1rem"><a class="btn btn-primary" href="/tools/home-value/">Ask an agent for a value opinion</a> <a class="btn btn-secondary" href="/tools/seller-net/">See what you would keep</a></p>
+      </div>
+    </div>
+  </section>
+  <script>
+    import { loadListings } from '../../lib/loadListings.js';
+    const $ = (id) => document.getElementById(id);
+    const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
+    const median = (a) => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : 0; };
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    let all = [];
+    function render() {
+      const town = $('c-town').value, sqft = parseFloat($('c-sqft').value) || 0;
+      const year = parseInt($('c-year').value, 10) || 0, zip = $('c-zip').value.trim();
+      // Closed sales only, in the chosen town, with a price and a size.
+      const pool = all.filter((l) => l.status === 'Sold' && l.price > 0 && l.sqft > 0 && (!town || l.town === town));
+      const scored = pool.map((l) => {
+        const size = Math.abs(l.sqft - sqft) / Math.max(sqft, 1);
+        let score = size * 100;
+        if (zip && l.zip !== zip) score += 15;
+        if (year && l.yearBuilt) score += Math.min(Math.abs(l.yearBuilt - year), 40) * 0.4;
+        return { l, score, size };
+      }).filter((x) => x.size <= 0.25).sort((a, b) => a.score - b.score).slice(0, 8);
+      const list = $('c-list');
+      if (scored.length < 3) {
+        $('c-range').textContent = 'Not enough similar sales';
+        $('c-sub').textContent = scored.length ? 'Only ' + scored.length + ' close match' + (scored.length > 1 ? 'es' : '') + '. Try another size or town.' : 'No close matches in this sample. Try another size or town.';
+        $('c-med').textContent = '—'; $('c-ppsf').textContent = '—';
+      } else {
+        const prices = scored.map((x) => x.l.price), med = median(prices);
+        const ppsf = median(scored.map((x) => x.l.price / x.l.sqft));
+        const low = Math.min(ppsf * sqft, med), high = Math.max(ppsf * sqft, med);
+        $('c-range').textContent = money(Math.min(low, high) * 0.97) + ' to ' + money(Math.max(low, high) * 1.03);
+        $('c-sub').textContent = 'Range from the ' + scored.length + ' closest sales (median price and price per sq ft, widened by 3%)';
+        $('c-med').textContent = money(med); $('c-ppsf').textContent = money(ppsf);
+      }
+      list.innerHTML = scored.map(({ l }) => {
+        const d = l.soldDate ? new Date(l.soldDate + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+        return '<a class="hh-comp" href="/homes/' + encodeURIComponent(l.id) + '/" style="display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid rgba(0,0,0,.1);text-decoration:none;color:inherit">'
+          + '<span><b>' + esc(l.address) + '</b><br><small>' + esc(l.zip) + ' &middot; ' + Number(l.sqft).toLocaleString('en-US') + ' sq ft' + (l.yearBuilt ? ' &middot; built ' + esc(l.yearBuilt) : '') + '</small></span>'
+          + '<span style="text-align:right"><b>' + money(l.price) + '</b><br><small>sold ' + esc(d) + '</small></span></a>';
+      }).join('');
+    }
+    document.querySelectorAll('#comps input, #comps select').forEach((el) => el.addEventListener('input', render));
+    loadListings().then((l) => { all = Array.isArray(l) ? l : []; render(); });
+  </script>
+</Base>

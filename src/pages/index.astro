@@ -39,18 +39,6 @@ const schema = {
     </div>
   </section>
 
-  <section class="hv-path" aria-labelledby="path-h">
-    <div class="hv-wrap">
-      <h2 id="path-h">Your path, one step at a time</h2>
-      <ol class="hv-pathlist">
-        <li><a href="/learn/true-cost-of-buying/"><span class="hv-pathnum">1</span><b>Learn the true costs</b><span>What buying really costs beyond the price.</span></a></li>
-        <li><a href="/buy/what-you-can-afford/"><span class="hv-pathnum">2</span><b>See what you can afford</b><span>Payment, down payment and cash to close.</span></a></li>
-        <li><a href="/buy/"><span class="hv-pathnum">3</span><b>Follow the 10 steps</b><span>From "am I ready?" to the keys, in NC.</span></a></li>
-        <li><a href="/how-we-choose-agents/"><span class="hv-pathnum">4</span><b>Talk to the right agent</b><span>How we choose agents, and how they get paid.</span></a></li>
-      </ol>
-    </div>
-  </section>
-
   <section class="hv-section">
     <div class="hv-wrap">
       <h2>{isRecords ? 'See what homes really sold for' : featuredHeading}</h2>
@@ -65,29 +53,15 @@ const schema = {
     </div>
   </section>
 
-  <section class="hv-truecost" id="true-cost">
-    <div class="hv-wrap hv-truecost-inner">
-      <div>
-        <p class="hv-startkicker">Try it now. No sign-up.</p>
-        <h2>What would your monthly payment really be?</h2>
-        <p>The price is only part of it. Property tax, insurance and mortgage insurance (PMI) are added on top. Change the numbers to see.</p>
-        <p class="hv-tcnote">Starting values are examples. Estimates only, not a loan offer.</p>
-        <p><a class="hv-btn" href="/tools/mortgage-calculator/">Open the full calculator</a> <a class="hv-btn" href="/tools/cash-to-close/">Cash needed at closing</a></p>
-      </div>
-      <form class="hv-tcform" id="tc" onsubmit="return false" aria-label="Monthly payment estimate">
-        <label for="tc-price">Home price<input type="number" id="tc-price" value="450000" min="0" step="5000" inputmode="numeric" /></label>
-        <label for="tc-down">Down payment (%)<input type="number" id="tc-down" value="5" min="0" max="100" step="1" inputmode="decimal" /></label>
-        <label for="tc-rate">Interest rate (%)<input type="number" id="tc-rate" value="6.5" min="0" step="0.05" inputmode="decimal" /></label>
-        <div class="hv-tcout" aria-live="polite">
-          <div class="hv-tctotal"><span id="tc-total">&mdash;</span><small>per month, estimated</small></div>
-          <ul>
-            <li><span>Principal and interest</span><b id="tc-pi">&mdash;</b></li>
-            <li><span>Property tax</span><b id="tc-tx">&mdash;</b></li>
-            <li><span>Insurance</span><b id="tc-in">&mdash;</b></li>
-            <li><span>Mortgage insurance (PMI)</span><b id="tc-pm">&mdash;</b></li>
-          </ul>
-        </div>
-      </form>
+  <section class="hv-path" aria-labelledby="path-h">
+    <div class="hv-wrap">
+      <h2 id="path-h">Your path, one step at a time</h2>
+      <ol class="hv-pathlist">
+        <li><a href="/learn/true-cost-of-buying/"><span class="hv-pathnum">1</span><b>Learn the true costs</b><span>What buying really costs beyond the price.</span></a></li>
+        <li><a href="/buy/what-you-can-afford/"><span class="hv-pathnum">2</span><b>See what you can afford</b><span>Payment, down payment and cash to close.</span></a></li>
+        <li><a href="/buy/"><span class="hv-pathnum">3</span><b>Follow the 10 steps</b><span>From "am I ready?" to the keys, in NC.</span></a></li>
+        <li><a href="/how-we-choose-agents/"><span class="hv-pathnum">4</span><b>Talk to the right agent</b><span>How we choose agents, and how they get paid.</span></a></li>
+      </ol>
     </div>
   </section>
 
@@ -124,23 +98,6 @@ const schema = {
     </div>
   </section>
 </Base>
-<script is:inline>
-  (function () {
-    var $ = function (id) { return document.getElementById(id); };
-    if (!$('tc')) return;
-    var fmt = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
-    function calc() {
-      var price = Math.max(0, +$('tc-price').value || 0), down = Math.min(100, Math.max(0, +$('tc-down').value || 0)) / 100;
-      var loan = price * (1 - down), r = (+$('tc-rate').value || 0) / 100 / 12, n = 360;
-      var pi = r === 0 ? loan / n : loan * r / (1 - Math.pow(1 + r, -n));
-      var tx = price * 0.009 / 12, ins = 1800 / 12, pm = down < 0.2 ? loan * 0.005 / 12 : 0;
-      $('tc-pi').textContent = fmt(pi); $('tc-tx').textContent = fmt(tx); $('tc-in').textContent = fmt(ins); $('tc-pm').textContent = fmt(pm);
-      $('tc-total').textContent = fmt(pi + tx + ins + pm);
-    }
-    document.querySelectorAll('#tc input').forEach(function (el) { el.addEventListener('input', calc); });
-    calc();
-  })();
-</script>
 <script>
   const track = document.getElementById('hv-track');
   document.querySelectorAll('.hv-arrow').forEach((b) => b.addEventListener('click', () => {
